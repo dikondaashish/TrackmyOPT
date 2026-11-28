@@ -340,6 +340,12 @@ describe('Sentry AdSense loader and obfuscated injected script', () => {
     expect(isObfuscatedInjectedScriptEvent(obfuscated)).toBe(true);
     expect(sentryOptions('https://key@example.test/1')?.beforeSend?.(obfuscated, {})).toBeNull();
     expect(isObfuscatedInjectedScriptEvent(event([anon('render')], 'x is not defined'))).toBe(false);
+    // Playwright UtilityScript.evaluate from an automated browser (TRACKMYOPT-3S).
+    const automation = event(
+      [anon('UtilityScript.<anonymous>'), anon('UtilityScript.evaluate'), anon('eval'), anon('NodeList.forEach')],
+      "Failed to read a named property 'document' from 'Window'"
+    );
+    expect(isObfuscatedInjectedScriptEvent(automation)).toBe(true);
     expect(
       isObfuscatedInjectedScriptEvent(
         event([anon('_0x36684d'), { filename: 'https://www.trackmyopt.com/_next/static/chunks/a.js' }])
