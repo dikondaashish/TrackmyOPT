@@ -222,8 +222,14 @@ export function isThirdPartyScriptEvent(event: ErrorEvent): boolean {
 // is injected by an extension or host app; TrackMyOPT ships no such code and
 // its bundles always have a /_next/ URL (TRACKMYOPT-3G).
 const OBFUSCATED_NAME = /\b_0x[0-9a-f]{4,}\b/;
+// Playwright's `UtilityScript.evaluate` runs a bot's or monitor's own script in
+// the page; its errors are that automation's, not TrackMyOPT's (TRACKMYOPT-3S).
+const AUTOMATION_FUNCTION = /^UtilityScript\./;
 
-/** True when every frame is `<anonymous>` and the error names obfuscated code. */
+/**
+ * True when every frame is `<anonymous>` and the error names obfuscated code
+ * or comes from browser-automation script.
+ */
 export function isObfuscatedInjectedScriptEvent(event: ErrorEvent): boolean {
   const values = event.exception?.values ?? [];
   const frames = values.flatMap((v) => v.stacktrace?.frames ?? []);
@@ -231,7 +237,11 @@ export function isObfuscatedInjectedScriptEvent(event: ErrorEvent): boolean {
     frames.length > 0 &&
     frames.every((f) => (f.filename ?? f.abs_path) === '<anonymous>') &&
     (values.some((v) => OBFUSCATED_NAME.test(v.value ?? '')) ||
-      frames.some((f) => OBFUSCATED_NAME.test(f.function ?? '')))
+      frames.some(
+        (f) =>
+          OBFUSCATED_NAME.test(f.function ?? '') ||
+          AUTOMATION_FUNCTION.test(f.function ?? '')
+      ))
   );
 }
 
