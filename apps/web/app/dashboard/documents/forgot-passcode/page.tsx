@@ -90,7 +90,7 @@ export default function ForgotPasscodePage() {
 
     return (
         <div className="max-w-md mx-auto py-10 px-4 space-y-6" role="main" aria-labelledby="forgot-title">
-            <h1 id="forgot-title" className="text-2xl font-bold text-gray-900 dark:text-foreground">
+            <h1 id="forgot-title" className="text-2xl font-semibold text-foreground">
                 Reset Document Vault Passcode
             </h1>
 
@@ -138,7 +138,7 @@ export default function ForgotPasscodePage() {
                             maxLength={6}
                             value={otp}
                             onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
-                            className="w-full px-4 py-3 border border-gray-300 dark:border-border rounded-lg text-center text-xl tracking-widest"
+                            className="w-full px-4 py-3 border border-gray-300 dark:border-border rounded-lg text-center text-xl"
                             placeholder="● ● ● ● ● ●"
                             autoComplete="one-time-code"
                         />

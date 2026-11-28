@@ -5,14 +5,10 @@ import {
     Heart,
     Shield,
     DollarSign,
-    Clock,
     AlertTriangle,
     CheckCircle2,
     ArrowRight,
     Building,
-    Calendar,
-    MapPin,
-    FileText,
     ExternalLink,
     BookOpen,
 } from "lucide-react";
@@ -91,7 +87,7 @@ const faqItems = [
 
 export default function OPTHealthInsurancePillarGuide() {
     return (
-        <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <article>
             {/* Schema Markup */}
             <script type="application/ld+json" dangerouslySetInnerHTML={{__html: safeSerializeJsonLd({
                 "@context": "https://schema.org",
@@ -177,31 +173,28 @@ export default function OPTHealthInsurancePillarGuide() {
                 ]
             })}} />
 
+            <div className="border-b border-border bg-surface">
+                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-12 sm:pb-14">
             {/* Breadcrumb */}
-            <nav className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-8">
+            <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-8">
                 <Link href="/" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Home</Link>
                 <span>/</span>
                 <Link href="/blog" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Guides</Link>
                 <span>/</span>
-                <span className="text-gray-900 dark:text-white">OPT Health Insurance</span>
+                <span className="text-foreground">OPT Health Insurance</span>
             </nav>
 
             {/* Hero */}
-            <header className="mb-12">
-                <div className="flex items-center gap-3 mb-4">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 text-xs font-semibold">
-                        <Heart className="w-3 h-3" />
-                        Pillar Guide
-                    </span>
-                    <span className="text-sm text-gray-500 dark:text-gray-400 flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5" />
-                        25 min read
-                    </span>
-                </div>
-                <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
+            <header>
+                <p className="flex flex-wrap items-center gap-2 mb-4 text-sm text-gray-500 dark:text-gray-400">
+                    <span className="font-medium text-primary">Pillar Guide</span>
+                    <span aria-hidden>·</span>
+                    <span>25 min read</span>
+                </p>
+                <h1 className="text-4xl sm:text-5xl font-bold text-foreground mb-6 leading-tight">
                     OPT Health Insurance Guide 2026: Everything You Need to Know
                 </h1>
-                <p className="text-xl text-gray-600 dark:text-gray-300 leading-relaxed">
+                <p className="text-xl text-muted-foreground leading-relaxed">
                     The definitive health insurance resource for F-1 students on OPT. From ACA marketplace enrollment to employer plans, COBRA, state-by-state options, and free resources — this guide covers every decision you need to make to stay covered and protected.
                 </p>
                 <div className="mt-6 flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
@@ -210,22 +203,27 @@ export default function OPTHealthInsurancePillarGuide() {
                     <span>Written by Vinay Kumar</span>
                 </div>
             </header>
+                </div>
+            </div>
+
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
 
             {/* Key Takeaway */}
-            <div className="bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-800 rounded-2xl p-6 mb-10">
-                <h2 className="text-lg font-bold text-rose-900 dark:text-rose-100 mb-3 flex items-center gap-2">
-                    <BookOpen className="w-5 h-5" />
+            <div className="rounded-xl border border-primary-muted bg-primary-soft p-6 mb-10">
+                <h2 className="text-lg font-bold text-blue-900 dark:text-blue-100 mb-3">
+                    
                     Key Takeaway
                 </h2>
-                <p className="text-rose-800 dark:text-rose-200 font-medium leading-relaxed">
+                <p className="text-blue-800 dark:text-blue-200 font-medium leading-relaxed">
                     F-1 students on OPT are <strong>legally eligible to buy ACA marketplace health insurance</strong> (HealthCare.gov). Losing your university plan triggers a <strong>60-day Special Enrollment Period</strong>. With income-based subsidies, many OPT students qualify for plans starting at <strong>$0/month</strong>. If your employer offers coverage, that&apos;s almost always the best deal — but plan ahead for the 30–90 day waiting period.
                 </p>
             </div>
 
             {/* Table of Contents */}
-            <div className="bg-gray-50 dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 p-6 mb-10">
-                <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-                    <FileText className="w-5 h-5 text-gray-500" />
+            <div className="border rounded-xl border-border p-6 mb-10 bg-surface">
+                <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4">
+                    
                     In This Guide
                 </h2>
                 <nav className="grid sm:grid-cols-2 gap-2">
@@ -242,8 +240,8 @@ export default function OPTHealthInsurancePillarGuide() {
 
                 {/* Section 1: Why Health Insurance Is Critical */}
                 <section id="why-critical" className="mb-14">
-                    <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-3">
-                        <Heart className="w-7 h-7 text-rose-500 flex-shrink-0" />
+                    <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+                        
                         Why Health Insurance Is Critical on OPT
                     </h2>
                     <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
@@ -258,7 +256,7 @@ export default function OPTHealthInsurancePillarGuide() {
                         ].map((item) => {
                             const Icon = item.icon;
                             return (
-                                <div key={item.label} className="bg-red-50 dark:bg-red-900/20 rounded-xl border border-red-100 dark:border-red-800 p-4 text-center">
+                                <div key={item.label} className="bg-red-50 dark:bg-red-950 rounded-xl border border-red-100 dark:border-red-800 p-4 text-center">
                                     <Icon className="w-5 h-5 text-red-500 mx-auto mb-2" />
                                     <p className="text-2xl font-black text-red-700 dark:text-red-300">{item.cost}</p>
                                     <p className="text-xs text-red-600 dark:text-red-400 mt-1">{item.label}</p>
@@ -271,7 +269,7 @@ export default function OPTHealthInsurancePillarGuide() {
                         There is <strong>no federal legal requirement</strong> to carry health insurance (the individual mandate penalty has been $0 since 2019). However, some states — including California, Massachusetts, New Jersey, Rhode Island, and DC — still impose their own penalties for being uninsured. Beyond legal requirements, the financial risk of going without coverage in the US is extreme. A single unexpected medical event can result in debt that takes years to pay off and can damage your credit score.
                     </p>
 
-                    <div className="flex items-start gap-3 p-4 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl border border-emerald-100 dark:border-emerald-800 mb-4">
+                    <div className="flex items-start gap-3 p-4 bg-emerald-50 dark:bg-emerald-950 rounded-xl border border-emerald-100 dark:border-emerald-800 mb-4">
                         <CheckCircle2 className="w-5 h-5 text-emerald-600 mt-0.5 flex-shrink-0" />
                         <div>
                             <h3 className="font-semibold text-emerald-900 dark:text-emerald-100">The Good News</h3>
@@ -284,42 +282,42 @@ export default function OPTHealthInsurancePillarGuide() {
 
                 {/* Section 2: Understanding Your Coverage Options */}
                 <section id="coverage-options" className="mb-14">
-                    <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-3">
-                        <Shield className="w-7 h-7 text-blue-500 flex-shrink-0" />
+                    <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+                        
                         Understanding Your Coverage Options
                     </h2>
                     <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
                         There are six primary health insurance options available to F-1 students on OPT. Each has different costs, coverage levels, and eligibility requirements. Here&apos;s a side-by-side comparison.
                     </p>
 
-                    <div className="overflow-x-auto mb-6">
+                    <div className="overflow-x-auto mb-6 surface-card [&>table]:border-hidden [&>table]:my-0">
                         <table className="w-full border-collapse text-sm">
                             <thead>
-                                <tr className="bg-gray-100 dark:bg-zinc-800">
-                                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border dark:border-zinc-700">Plan Type</th>
-                                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border dark:border-zinc-700">Cost Range</th>
-                                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border dark:border-zinc-700">Duration</th>
-                                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border dark:border-zinc-700">Network</th>
-                                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border dark:border-zinc-700">Pros</th>
-                                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border dark:border-zinc-700">Cons</th>
+                                <tr className="bg-surface-strong">
+                                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border border-border">Plan Type</th>
+                                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border border-border">Cost Range</th>
+                                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border border-border">Duration</th>
+                                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border border-border">Network</th>
+                                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border border-border">Pros</th>
+                                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border border-border">Cons</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {coverageOptionsTable.map((row, i) => (
                                     <tr key={row.type} className={i % 2 === 0 ? "bg-gray-50 dark:bg-zinc-900" : "bg-white dark:bg-zinc-950"}>
-                                        <td className="p-3 border dark:border-zinc-700 font-medium text-gray-900 dark:text-white">{row.type}</td>
-                                        <td className="p-3 border dark:border-zinc-700 text-gray-700 dark:text-gray-300">{row.cost}</td>
-                                        <td className="p-3 border dark:border-zinc-700 text-gray-600 dark:text-gray-400">{row.duration}</td>
-                                        <td className="p-3 border dark:border-zinc-700 text-gray-600 dark:text-gray-400">{row.network}</td>
-                                        <td className="p-3 border dark:border-zinc-700 text-green-700 dark:text-green-400 text-xs">{row.pros}</td>
-                                        <td className="p-3 border dark:border-zinc-700 text-red-600 dark:text-red-400 text-xs">{row.cons}</td>
+                                        <td className="p-3 border border-border font-medium text-gray-900 dark:text-white">{row.type}</td>
+                                        <td className="p-3 border border-border text-gray-700 dark:text-gray-300">{row.cost}</td>
+                                        <td className="p-3 border border-border text-gray-600 dark:text-gray-400">{row.duration}</td>
+                                        <td className="p-3 border border-border text-gray-600 dark:text-gray-400">{row.network}</td>
+                                        <td className="p-3 border border-border text-emerald-700 dark:text-emerald-400 text-xs">{row.pros}</td>
+                                        <td className="p-3 border border-border text-red-600 dark:text-red-400 text-xs">{row.cons}</td>
                                     </tr>
                                 ))}
                             </tbody>
                         </table>
                     </div>
 
-                    <div className="bg-blue-50 dark:bg-blue-900/20 border-l-4 border-blue-500 p-4 rounded-r-xl">
+                    <div className="bg-blue-50 dark:bg-blue-950 border-l-4 border-l-blue-500 p-4 rounded-r-xl">
                         <p className="text-blue-900 dark:text-blue-100 text-sm">
                             <strong>Not sure where to start?</strong> If you have employer coverage available, start there — it&apos;s typically the best value. Otherwise, the ACA marketplace is your most comprehensive option. Use <Link href="/dashboard/opt-health-insurance-finder" className="underline font-medium">TrackMyOPT&apos;s Health Insurance Finder</Link> to get personalized recommendations.
                         </p>
@@ -328,8 +326,8 @@ export default function OPTHealthInsurancePillarGuide() {
 
                 {/* Section 3: ACA Marketplace Plans */}
                 <section id="aca-marketplace" className="mb-14">
-                    <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-3">
-                        <Shield className="w-7 h-7 text-emerald-500 flex-shrink-0" />
+                    <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+                        
                         ACA Marketplace Plans: Complete Enrollment Guide
                     </h2>
                     <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
@@ -367,9 +365,9 @@ export default function OPTHealthInsurancePillarGuide() {
                             { step: "Check for subsidies", detail: "If you're a resident alien for tax purposes with income between 100–400% of the Federal Poverty Level ($15,060–$60,240 for a single person), you may qualify for premium tax credits." },
                             { step: "Enroll and pay your first premium", detail: "Coverage typically starts the first of the month following enrollment. Pay your first premium to activate — unpaid first premiums cancel your enrollment." },
                         ].map((item, i) => (
-                            <div key={i} className="p-4 bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800">
+                            <div key={i} className="border p-4 rounded-xl border-border bg-card shadow-card">
                                 <h4 className="font-semibold text-gray-900 dark:text-white mb-1 flex items-center gap-2">
-                                    <div className="w-7 h-7 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center text-emerald-700 dark:text-emerald-300 text-sm font-bold flex-shrink-0">{i + 1}</div>
+                                    <div className="w-7 h-7 rounded-full bg-emerald-100 dark:bg-emerald-950 flex items-center justify-center text-emerald-700 dark:text-emerald-300 text-sm font-bold flex-shrink-0">{i + 1}</div>
                                     {item.step}
                                 </h4>
                                 <p className="text-sm text-gray-600 dark:text-gray-400 ml-9">{item.detail}</p>
@@ -378,34 +376,34 @@ export default function OPTHealthInsurancePillarGuide() {
                     </div>
 
                     <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">Metal Tiers Comparison</h3>
-                    <div className="overflow-x-auto mb-6">
+                    <div className="overflow-x-auto mb-6 surface-card [&>table]:border-hidden [&>table]:my-0">
                         <table className="w-full border-collapse text-sm">
                             <thead>
-                                <tr className="bg-gray-100 dark:bg-zinc-800">
-                                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border dark:border-zinc-700">Tier</th>
-                                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border dark:border-zinc-700">Monthly Premium</th>
-                                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border dark:border-zinc-700">Deductible</th>
-                                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border dark:border-zinc-700">Out-of-Pocket Max</th>
-                                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border dark:border-zinc-700">Cost Split</th>
-                                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border dark:border-zinc-700">Best For</th>
+                                <tr className="bg-surface-strong">
+                                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border border-border">Tier</th>
+                                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border border-border">Monthly Premium</th>
+                                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border border-border">Deductible</th>
+                                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border border-border">Out-of-Pocket Max</th>
+                                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border border-border">Cost Split</th>
+                                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border border-border">Best For</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {metalTiers.map((row, i) => (
                                     <tr key={row.tier} className={i % 2 === 0 ? "bg-gray-50 dark:bg-zinc-900" : "bg-white dark:bg-zinc-950"}>
-                                        <td className="p-3 border dark:border-zinc-700 font-medium text-gray-900 dark:text-white">{row.tier}</td>
-                                        <td className="p-3 border dark:border-zinc-700 text-gray-700 dark:text-gray-300">{row.premium}</td>
-                                        <td className="p-3 border dark:border-zinc-700 text-gray-600 dark:text-gray-400">{row.deductible}</td>
-                                        <td className="p-3 border dark:border-zinc-700 text-gray-600 dark:text-gray-400">{row.oopMax}</td>
-                                        <td className="p-3 border dark:border-zinc-700 text-gray-600 dark:text-gray-400">{row.coverage}</td>
-                                        <td className="p-3 border dark:border-zinc-700 text-gray-600 dark:text-gray-400 text-xs">{row.bestFor}</td>
+                                        <td className="p-3 border border-border font-medium text-gray-900 dark:text-white">{row.tier}</td>
+                                        <td className="p-3 border border-border text-gray-700 dark:text-gray-300">{row.premium}</td>
+                                        <td className="p-3 border border-border text-gray-600 dark:text-gray-400">{row.deductible}</td>
+                                        <td className="p-3 border border-border text-gray-600 dark:text-gray-400">{row.oopMax}</td>
+                                        <td className="p-3 border border-border text-gray-600 dark:text-gray-400">{row.coverage}</td>
+                                        <td className="p-3 border border-border text-gray-600 dark:text-gray-400 text-xs">{row.bestFor}</td>
                                     </tr>
                                 ))}
                             </tbody>
                         </table>
                     </div>
 
-                    <div className="bg-emerald-50 dark:bg-emerald-900/20 border-l-4 border-emerald-500 p-4 rounded-r-xl">
+                    <div className="bg-emerald-50 dark:bg-emerald-950 border-l-4 border-l-emerald-500 p-4 rounded-r-xl">
                         <p className="text-emerald-900 dark:text-emerald-100 font-semibold">
                             &quot;F-1 students on valid OPT are considered lawfully present and can purchase ACA marketplace plans. The 60-day SEP after losing university coverage is your best window to enroll.&quot;
                         </p>
@@ -417,8 +415,8 @@ export default function OPTHealthInsurancePillarGuide() {
 
                 {/* Section 4: Employer Health Insurance */}
                 <section id="employer-insurance" className="mb-14">
-                    <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-3">
-                        <Building className="w-7 h-7 text-indigo-500 flex-shrink-0" />
+                    <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+                        
                         Employer Health Insurance
                     </h2>
                     <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
@@ -440,14 +438,14 @@ export default function OPTHealthInsurancePillarGuide() {
                             { q: "What's the deductible and OOP max?", detail: "Ask for the Summary of Benefits (SBC)" },
                             { q: "What happens if I leave?", detail: "COBRA eligibility and continuation options" },
                         ].map((item) => (
-                            <div key={item.q} className="p-3 bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800">
+                            <div key={item.q} className="border p-3 rounded-xl border-border bg-card shadow-card">
                                 <p className="font-semibold text-gray-900 dark:text-white text-sm">{item.q}</p>
                                 <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{item.detail}</p>
                             </div>
                         ))}
                     </div>
 
-                    <div className="p-4 bg-amber-50 dark:bg-amber-900/20 rounded-xl border border-amber-200 dark:border-amber-800">
+                    <div className="p-4 bg-amber-50 dark:bg-amber-950 rounded-xl border border-amber-200 dark:border-amber-800">
                         <p className="text-amber-800 dark:text-amber-200 text-sm flex items-start gap-2">
                             <AlertTriangle className="w-4 h-4 mt-0.5 flex-shrink-0" />
                             <span><strong>COBRA When Leaving:</strong> If you leave your job, you have 60 days to elect COBRA continuation coverage. This lets you keep the same plan for up to 18 months, but you pay the full premium (employer + employee share) plus a 2% admin fee.</span>
@@ -457,8 +455,8 @@ export default function OPTHealthInsurancePillarGuide() {
 
                 {/* Section 5: COBRA */}
                 <section id="cobra" className="mb-14">
-                    <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-3">
-                        <Clock className="w-7 h-7 text-orange-500 flex-shrink-0" />
+                    <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+                        
                         COBRA: Extending University Coverage
                     </h2>
                     <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
@@ -472,14 +470,14 @@ export default function OPTHealthInsurancePillarGuide() {
                             { title: "Cost reality", desc: "COBRA is expensive. If your employer was paying $500/month and you were paying $100/month, your COBRA cost would be approximately $612/month (($500 + $100) × 1.02). For many OPT students, a marketplace plan is more affordable." },
                             { title: "Duration limits", desc: "COBRA typically lasts up to 18 months for job loss. Some qualifying events allow 36 months. University SHIP plans generally do NOT offer COBRA — it only applies to employer-sponsored group plans." },
                         ].map((item) => (
-                            <div key={item.title} className="p-4 bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800">
+                            <div key={item.title} className="border p-4 rounded-xl border-border bg-card shadow-card">
                                 <h3 className="font-semibold text-gray-900 dark:text-white mb-1">{item.title}</h3>
                                 <p className="text-sm text-gray-600 dark:text-gray-400">{item.desc}</p>
                             </div>
                         ))}
                     </div>
 
-                    <div className="bg-orange-50 dark:bg-orange-900/20 border-l-4 border-orange-500 p-4 rounded-r-xl">
+                    <div className="bg-orange-50 dark:bg-orange-950 border-l-4 border-orange-500 p-4 rounded-r-xl">
                         <p className="text-orange-900 dark:text-orange-100 text-sm">
                             <strong>COBRA vs. Marketplace:</strong> In most cases, an ACA marketplace plan is cheaper and offers comparable coverage. COBRA only makes sense if you&apos;re mid-treatment with a specific provider, have already met your deductible, or need coverage for a very short gap (1–2 months).
                         </p>
@@ -488,8 +486,8 @@ export default function OPTHealthInsurancePillarGuide() {
 
                 {/* Section 6: Short-Term Health Insurance */}
                 <section id="short-term" className="mb-14">
-                    <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-3">
-                        <Calendar className="w-7 h-7 text-purple-500 flex-shrink-0" />
+                    <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+                        
                         Short-Term Health Insurance
                     </h2>
                     <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
@@ -497,19 +495,19 @@ export default function OPTHealthInsurancePillarGuide() {
                     </p>
 
                     <div className="grid md:grid-cols-2 gap-4 mb-6">
-                        <div className="p-4 bg-green-50 dark:bg-green-900/20 rounded-xl border border-green-100 dark:border-green-800">
-                            <h3 className="font-semibold text-green-900 dark:text-green-100 mb-2 flex items-center gap-2">
+                        <div className="p-4 bg-emerald-50 dark:bg-emerald-950 rounded-xl border border-emerald-100 dark:border-emerald-800">
+                            <h3 className="font-semibold text-emerald-900 dark:text-emerald-100 mb-2 flex items-center gap-2">
                                 <CheckCircle2 className="w-4 h-4" />
                                 When Short-Term Works
                             </h3>
-                            <ul className="space-y-1 text-sm text-green-800 dark:text-green-200">
+                            <ul className="space-y-1 text-sm text-emerald-800 dark:text-emerald-200">
                                 <li>• Bridging a 1–3 month gap before employer coverage</li>
                                 <li>• You missed the marketplace enrollment window</li>
                                 <li>• You&apos;re healthy with no pre-existing conditions</li>
                                 <li>• You need coverage starting immediately (next-day enrollment)</li>
                             </ul>
                         </div>
-                        <div className="p-4 bg-red-50 dark:bg-red-900/20 rounded-xl border border-red-100 dark:border-red-800">
+                        <div className="p-4 bg-red-50 dark:bg-red-950 rounded-xl border border-red-100 dark:border-red-800">
                             <h3 className="font-semibold text-red-900 dark:text-red-100 mb-2 flex items-center gap-2">
                                 <AlertTriangle className="w-4 h-4" />
                                 Key Limitations
@@ -532,8 +530,8 @@ export default function OPTHealthInsurancePillarGuide() {
 
                 {/* Section 7: Catastrophic Health Plans */}
                 <section id="catastrophic" className="mb-14">
-                    <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-3">
-                        <DollarSign className="w-7 h-7 text-teal-500 flex-shrink-0" />
+                    <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+                        
                         Catastrophic Health Plans
                     </h2>
                     <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
@@ -556,7 +554,7 @@ export default function OPTHealthInsurancePillarGuide() {
                         ))}
                     </div>
 
-                    <div className="bg-teal-50 dark:bg-teal-900/20 border-l-4 border-teal-500 p-4 rounded-r-xl">
+                    <div className="bg-teal-50 dark:bg-teal-950 border-l-4 border-teal-500 p-4 rounded-r-xl">
                         <p className="text-teal-900 dark:text-teal-100 text-sm">
                             <strong>Think of it as emergency insurance.</strong> You pay very little monthly, but if something major happens (accident, surgery, hospitalization), the plan protects you from financial ruin after you meet the high deductible. For day-to-day care, you pay out of pocket except for 3 primary care visits.
                         </p>
@@ -565,8 +563,8 @@ export default function OPTHealthInsurancePillarGuide() {
 
                 {/* Section 8: Coverage Transition Timeline */}
                 <section id="transition-timeline" className="mb-14">
-                    <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-3">
-                        <Calendar className="w-7 h-7 text-pink-500 flex-shrink-0" />
+                    <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+                        
                         Coverage Transition Timeline
                     </h2>
                     <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
@@ -628,21 +626,21 @@ export default function OPTHealthInsurancePillarGuide() {
                         ].map((item, i) => (
                             <div key={i} className={`p-5 rounded-xl border ${
                                 item.status === "critical"
-                                    ? "bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800"
+                                    ? "bg-red-50 dark:bg-red-950 border-red-200 dark:border-red-800"
                                     : item.status === "action"
-                                    ? "bg-amber-50 dark:bg-amber-900/20 border-amber-200 dark:border-amber-800"
+                                    ? "bg-amber-50 dark:bg-amber-950 border-amber-200 dark:border-amber-800"
                                     : item.status === "covered"
-                                    ? "bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800"
+                                    ? "bg-green-50 dark:bg-green-950 border-green-200 dark:border-green-800"
                                     : "bg-white dark:bg-zinc-900 border-gray-200 dark:border-zinc-800"
                             }`}>
                                 <h3 className="font-bold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
                                     <div className={`w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0 ${
                                         item.status === "critical"
-                                            ? "bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300"
+                                            ? "bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-300"
                                             : item.status === "action"
-                                            ? "bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300"
+                                            ? "bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300"
                                             : item.status === "covered"
-                                            ? "bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300"
+                                            ? "bg-green-100 dark:bg-green-950 text-green-700 dark:text-green-300"
                                             : "bg-gray-100 dark:bg-zinc-800 text-gray-700 dark:text-gray-300"
                                     }`}>{i + 1}</div>
                                     {item.period}
@@ -662,43 +660,43 @@ export default function OPTHealthInsurancePillarGuide() {
 
                 {/* Section 9: State-by-State Guide */}
                 <section id="state-guide" className="mb-14">
-                    <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-3">
-                        <MapPin className="w-7 h-7 text-violet-500 flex-shrink-0" />
+                    <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+                        
                         State-by-State Health Insurance Guide
                     </h2>
                     <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
                         Health insurance rules, marketplaces, and available programs vary significantly by state. Here are the 15 states where F-1 students are most concentrated, with their marketplace names, Medicaid expansion status, and special considerations.
                     </p>
 
-                    <div className="overflow-x-auto mb-6">
+                    <div className="overflow-x-auto mb-6 surface-card [&>table]:border-hidden [&>table]:my-0">
                         <table className="w-full border-collapse text-sm">
                             <thead>
-                                <tr className="bg-gray-100 dark:bg-zinc-800">
-                                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border dark:border-zinc-700">State</th>
-                                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border dark:border-zinc-700">Marketplace</th>
-                                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border dark:border-zinc-700">Medicaid Expanded?</th>
-                                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border dark:border-zinc-700">Notes for F-1 Students</th>
+                                <tr className="bg-surface-strong">
+                                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border border-border">State</th>
+                                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border border-border">Marketplace</th>
+                                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border border-border">Medicaid Expanded?</th>
+                                    <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border border-border">Notes for F-1 Students</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {stateGuideData.map((row, i) => (
                                     <tr key={row.state} className={i % 2 === 0 ? "bg-gray-50 dark:bg-zinc-900" : "bg-white dark:bg-zinc-950"}>
-                                        <td className="p-3 border dark:border-zinc-700 font-medium text-gray-900 dark:text-white">{row.state}</td>
-                                        <td className="p-3 border dark:border-zinc-700 text-gray-700 dark:text-gray-300">{row.marketplace}</td>
-                                        <td className="p-3 border dark:border-zinc-700">
+                                        <td className="p-3 border border-border font-medium text-gray-900 dark:text-white">{row.state}</td>
+                                        <td className="p-3 border border-border text-gray-700 dark:text-gray-300">{row.marketplace}</td>
+                                        <td className="p-3 border border-border">
                                             <span className={`inline-flex items-center gap-1 text-xs font-medium ${row.expansion ? "text-green-700 dark:text-green-400" : "text-red-600 dark:text-red-400"}`}>
                                                 {row.expansion ? <CheckCircle2 className="w-3 h-3" /> : <AlertTriangle className="w-3 h-3" />}
                                                 {row.expansion ? "Yes" : "No"}
                                             </span>
                                         </td>
-                                        <td className="p-3 border dark:border-zinc-700 text-gray-600 dark:text-gray-400 text-xs">{row.notes}</td>
+                                        <td className="p-3 border border-border text-gray-600 dark:text-gray-400 text-xs">{row.notes}</td>
                                     </tr>
                                 ))}
                             </tbody>
                         </table>
                     </div>
 
-                    <div className="bg-violet-50 dark:bg-violet-900/20 border-l-4 border-violet-500 p-4 rounded-r-xl">
+                    <div className="bg-violet-50 dark:bg-violet-950 border-l-4 border-violet-500 p-4 rounded-r-xl">
                         <p className="text-violet-900 dark:text-violet-100 text-sm">
                             <strong>Important:</strong> F-1 students are generally NOT eligible for Medicaid in most states, regardless of income. Medicaid expansion primarily helps US citizens and lawful permanent residents. Always verify your specific eligibility through your state&apos;s marketplace.
                         </p>
@@ -707,8 +705,8 @@ export default function OPTHealthInsurancePillarGuide() {
 
                 {/* Section 10: How to Compare Plans */}
                 <section id="compare-plans" className="mb-14">
-                    <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-3">
-                        <DollarSign className="w-7 h-7 text-cyan-500 flex-shrink-0" />
+                    <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+                        
                         How to Compare Health Insurance Plans
                     </h2>
                     <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
@@ -723,9 +721,9 @@ export default function OPTHealthInsurancePillarGuide() {
                             { step: "Network Type (HMO vs PPO vs EPO)", desc: "HMO: cheapest, need referrals, in-network only. PPO: most flexible, higher cost, any doctor. EPO: in-network only but no referrals needed. Check if your preferred doctors are in-network BEFORE enrolling." },
                             { step: "Prescription Formulary", desc: "Every plan has a list of covered medications organized into tiers. Check that any medications you take regularly are on the formulary and at what tier (Tier 1 = cheapest, Tier 4 = most expensive)." },
                         ].map((item, i) => (
-                            <div key={i} className="p-4 bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800">
+                            <div key={i} className="border p-4 rounded-xl border-border bg-card shadow-card">
                                 <h3 className="font-semibold text-gray-900 dark:text-white mb-1 flex items-center gap-2">
-                                    <div className="w-7 h-7 rounded-full bg-cyan-100 dark:bg-cyan-900/30 flex items-center justify-center text-cyan-700 dark:text-cyan-300 text-sm font-bold flex-shrink-0">{i + 1}</div>
+                                    <div className="w-7 h-7 rounded-full bg-cyan-100 dark:bg-cyan-950 flex items-center justify-center text-cyan-700 dark:text-cyan-300 text-sm font-bold flex-shrink-0">{i + 1}</div>
                                     {item.step}
                                 </h3>
                                 <p className="text-sm text-gray-600 dark:text-gray-400 ml-9">{item.desc}</p>
@@ -747,8 +745,8 @@ export default function OPTHealthInsurancePillarGuide() {
 
                 {/* Section 11: Common Mistakes */}
                 <section id="common-mistakes" className="mb-14">
-                    <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-3">
-                        <AlertTriangle className="w-7 h-7 text-amber-500 flex-shrink-0" />
+                    <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+                        
                         Common Health Insurance Mistakes on OPT
                     </h2>
                     <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
@@ -764,7 +762,7 @@ export default function OPTHealthInsurancePillarGuide() {
                             { mistake: "Not understanding deductible vs. copay vs. coinsurance", fix: "Deductible: what you pay before insurance kicks in. Copay: flat fee per visit ($20–$50). Coinsurance: your percentage share after deductible (usually 20–40%). Know all three before enrolling." },
                             { mistake: "Going uninsured to save money", fix: "One ER visit ($2,200+) or a hospital stay ($13,000/day) will cost far more than a year of insurance premiums. Even a catastrophic plan ($100–$250/month) provides critical protection." },
                         ].map((item, i) => (
-                            <div key={i} className="p-4 bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800">
+                            <div key={i} className="border p-4 rounded-xl border-border bg-card shadow-card">
                                 <h3 className="font-semibold text-red-700 dark:text-red-400 mb-1 flex items-center gap-2">
                                     <AlertTriangle className="w-4 h-4 flex-shrink-0" />
                                     {item.mistake}
@@ -779,8 +777,8 @@ export default function OPTHealthInsurancePillarGuide() {
 
                 {/* Section 12: Free & Low-Cost Resources */}
                 <section id="free-resources" className="mb-14">
-                    <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-3">
-                        <Heart className="w-7 h-7 text-rose-500 flex-shrink-0" />
+                    <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+                        
                         Free &amp; Low-Cost Health Resources
                     </h2>
                     <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
@@ -822,7 +820,7 @@ export default function OPTHealthInsurancePillarGuide() {
                         ].map((item) => {
                             const Icon = item.icon;
                             return (
-                                <div key={item.title} className="p-4 bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800">
+                                <div key={item.title} className="border p-4 rounded-xl border-border bg-card shadow-card">
                                     <h3 className="font-semibold text-gray-900 dark:text-white mb-2 flex items-center gap-2">
                                         <Icon className="w-4 h-4 text-rose-500 flex-shrink-0" />
                                         {item.title}
@@ -833,7 +831,7 @@ export default function OPTHealthInsurancePillarGuide() {
                         })}
                     </div>
 
-                    <div className="bg-rose-50 dark:bg-rose-900/20 rounded-xl p-5 flex items-start gap-3">
+                    <div className="bg-rose-50 dark:bg-rose-950 rounded-xl p-5 flex items-start gap-3">
                         <Heart className="w-5 h-5 text-rose-600 mt-0.5 flex-shrink-0" />
                         <p className="text-rose-800 dark:text-rose-200 text-sm">
                             <strong>Remember:</strong> These resources help with immediate healthcare needs, but they are not a substitute for comprehensive health insurance. An uninsured hospital stay can still result in $10,000+ in bills. Use these resources while you find and enroll in a proper insurance plan.
@@ -849,7 +847,7 @@ export default function OPTHealthInsurancePillarGuide() {
                     </h2>
                     <div className="space-y-4">
                         {faqItems.map((faq, i) => (
-                            <div key={i} className="p-5 bg-gray-50 dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800" itemScope itemType="https://schema.org/Question">
+                            <div key={i} className="border p-5 rounded-xl border-border bg-card shadow-card" itemScope itemType="https://schema.org/Question">
                                 <h3 className="font-bold text-gray-900 dark:text-white mb-2" itemProp="name">{faq.q}</h3>
                                 <div itemScope itemType="https://schema.org/Answer" itemProp="acceptedAnswer">
                                     <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed" itemProp="text">{faq.a}</p>
@@ -861,7 +859,7 @@ export default function OPTHealthInsurancePillarGuide() {
             </div>
 
             {/* Related Guides */}
-            <div className="bg-gray-50 dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 p-6 mt-10">
+            <div className="border rounded-xl border-border p-6 mt-10 bg-surface">
                 <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Related Guides</h2>
                 <div className="grid sm:grid-cols-2 gap-3">
                     <Link href="/blog/opt-health-insurance-guide-2026" className="text-blue-600 dark:text-blue-400 hover:underline text-sm flex items-center gap-1">
@@ -896,16 +894,16 @@ export default function OPTHealthInsurancePillarGuide() {
             <AuthorBio />
 
             {/* CTA Box */}
-            <div className="bg-gradient-to-r from-rose-600 to-pink-600 rounded-2xl p-8 text-center text-white mt-12">
+            <div className="not-prose rounded-xl p-8 text-center text-ink-foreground mt-12 bg-ink border border-ink-border shadow-elevated">
                 <h2 className="text-2xl font-bold mb-3">Find the Right Health Insurance Plan</h2>
-                <p className="text-rose-100 mb-6 max-w-lg mx-auto">
+                <p className="text-ink-muted mb-6 max-w-lg mx-auto">
                     TrackMyOPT&apos;s Health Insurance Finder compares marketplace, employer, short-term, and catastrophic plans based on your state, income, and health needs — so you get the best coverage at the right price.
                 </p>
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-                    <Link href="/features/health-insurance" className="inline-flex items-center gap-2 px-6 py-3 bg-white text-rose-600 rounded-xl font-semibold hover:bg-rose-50 transition-colors">
+                    <Link href="/features/health-insurance" className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold transition-colors bg-blue-600 text-white hover:bg-blue-500 shadow-button">
                         Compare Plans Free <ArrowRight className="w-4 h-4" />
                     </Link>
-                    <Link href="/dashboard/opt-health-insurance-finder" className="inline-flex items-center gap-2 px-6 py-3 bg-rose-700 text-white rounded-xl font-semibold hover:bg-rose-800 transition-colors border border-rose-500">
+                    <Link href="/dashboard/opt-health-insurance-finder" className="inline-flex items-center gap-2 px-6 py-3 border border-ink-border text-ink-foreground rounded-lg font-semibold hover:bg-white hover:text-ink transition-colors">
                         Open Insurance Finder <ArrowRight className="w-4 h-4" />
                     </Link>
                 </div>
@@ -955,6 +953,7 @@ export default function OPTHealthInsurancePillarGuide() {
                     }),
                 }}
             />
+        </div>
         </article>
     );
 }

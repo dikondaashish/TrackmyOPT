@@ -60,7 +60,7 @@ export function MonitorHealthStrip({
   return (
     <section
       aria-label="Case monitoring"
-      className="rounded-xl border border-border bg-muted/20 p-4 text-xs text-muted-foreground"
+      className="rounded-xl border border-border bg-muted p-4 text-xs text-muted-foreground"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="flex items-center gap-1 font-medium">
@@ -113,7 +113,8 @@ export function MonitorHealthStrip({
           No recent successful check. Refresh manually to retry.
         </div>
       )}
-      <dl className="mt-3 grid gap-4 border-t border-border pt-3 sm:grid-cols-3">
+      {/* One column from xl up, where this sits in the case page side rail. */}
+      <dl className="mt-3 grid gap-4 border-t border-border pt-3 sm:grid-cols-3 xl:grid-cols-1">
         <div className="min-w-0">
           <dt>Last successful check</dt>
           <dd className="mt-1 font-medium text-foreground tabular-nums">

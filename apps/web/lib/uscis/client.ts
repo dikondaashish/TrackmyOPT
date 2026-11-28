@@ -1,7 +1,11 @@
 /** Sole USCIS HTTP entry point: enrollment, shared pacing/quota, timeouts and safe errors. */
 import * as Sentry from '@sentry/nextjs';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import { assertReceiptEnrolledByUser } from '@/lib/uscis/enrollment-guard';
+import {
+  assertReceiptEnrolledByPartner,
+  assertReceiptEnrolledByUser,
+  type PartnerSource,
+} from '@/lib/uscis/enrollment-guard';
 import { UnauthorizedReceiptLookupError } from '@/lib/uscis/errors';
 import type { USCISResult, USCISStatus } from '@/lib/immigration/uscis-checker';
 import {
@@ -55,7 +59,8 @@ async function upstreamFetch(
   db: SupabaseClient,
   environment: string,
   url: string,
-  init: RequestInit
+  init: RequestInit,
+  { retryWithNewToken = false } = {}
 ) {
   await acquireUSCISRequest(db, environment);
   const response = await fetch(url, {
@@ -65,6 +70,10 @@ async function upstreamFetch(
   });
   if (!response.ok) {
     if (response.status === 401) cachedToken = null;
+    // A cached token USCIS revoked early: the caller retries once with a new
+    // one instead of pausing every lookup for five minutes (TRACKMYOPT-20).
+    if (response.status === 401 && retryWithNewToken)
+      throw new ProviderError(401);
     const seconds = providerRetryAfter(
       response,
       response.status === 401 || response.status === 403 ? 300 : 60
@@ -171,21 +180,45 @@ export function parseUSCISResponse(
     modifiedDate: modified,
   };
 }
-export async function fetchCaseStatus(
-  input: FetchCaseStatusInput
-): Promise<USCISResult> {
-  const db =
-    input.supabase ??
+function serviceClient(supabase?: SupabaseClient) {
+  return (
+    supabase ??
     createClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
       process.env.SUPABASE_SERVICE_ROLE_KEY!
-    );
+    )
+  );
+}
+export async function fetchCaseStatus(
+  input: FetchCaseStatusInput
+): Promise<USCISResult> {
+  const db = serviceClient(input.supabase);
   // Authorization failure propagates to callers; credentials remain untouched.
   const receipt = await assertReceiptEnrolledByUser(db, {
     userId: input.userId,
     receiptNumber: input.receiptNumber,
     callSite: input.callSite,
   });
+  return requestEnrolledCaseStatus(db, receipt);
+}
+/** A receipt enrolled by a signed-in user of a partner product (partner_cases). */
+export async function fetchPartnerCaseStatus(input: {
+  receiptNumber: string;
+  source: PartnerSource;
+  supabase?: SupabaseClient;
+}): Promise<USCISResult> {
+  const db = serviceClient(input.supabase);
+  const receipt = await assertReceiptEnrolledByPartner(db, {
+    source: input.source,
+    receiptNumber: input.receiptNumber,
+  });
+  return requestEnrolledCaseStatus(db, receipt);
+}
+/** Only call after an enrollment guard has passed for this receipt. */
+async function requestEnrolledCaseStatus(
+  db: SupabaseClient,
+  receipt: string
+): Promise<USCISResult> {
   try {
     const baseUrl = approvedEndpoint(
       process.env.USCIS_API_BASE_URL || 'https://api.uscis.gov/case-status'
@@ -196,19 +229,31 @@ export async function fetchCaseStatus(
     if (new URL(baseUrl).hostname !== new URL(tokenUrl).hostname)
       throw new Error('USCIS endpoint environments differ');
     const environment = uscisEnvironment(baseUrl);
-    const token = await accessToken(db, environment, tokenUrl);
-    const response = await upstreamFetch(
-      db,
-      environment,
-      `${baseUrl}/${receipt}`,
-      {
-        method: 'GET',
-        headers: {
-          Authorization: `Bearer ${token}`,
-          Accept: 'application/json',
+    const lookup = async (retryWithNewToken: boolean) =>
+      upstreamFetch(
+        db,
+        environment,
+        `${baseUrl}/${receipt}`,
+        {
+          method: 'GET',
+          headers: {
+            Authorization: `Bearer ${await accessToken(db, environment, tokenUrl)}`,
+            Accept: 'application/json',
+          },
         },
-      }
+        { retryWithNewToken }
+      );
+    const tokenWasCached = Boolean(
+      cachedToken && cachedToken.expiresAt > Date.now()
     );
+    let response: Response;
+    try {
+      response = await lookup(tokenWasCached);
+    } catch (error) {
+      if (!(tokenWasCached && error instanceof ProviderError && error.code === 401))
+        throw error;
+      response = await lookup(false);
+    }
     return {
       success: true,
       data: parseUSCISResponse(await response.json(), receipt),

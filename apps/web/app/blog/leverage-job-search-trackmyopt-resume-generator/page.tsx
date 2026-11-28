@@ -4,6 +4,7 @@ import { CheckCircle2, Clock, ArrowRight, Target, FileText, Wand2 } from "lucide
 import { AuthorBio } from "@/components/blog/AuthorBio";
 import { BlogPostSchema } from "@/components/blog/BlogPostSchema";
 import { BreadcrumbSchema } from "@/components/BreadcrumbSchema";
+import { BlogProductCTA } from "@/components/blog/BlogProductCTA";
 
 export const metadata: Metadata = {
     title: "Leverage Your Job Search with TrackMyOPT Resume Generator (2026)",
@@ -95,9 +96,8 @@ export default function LeverageResumeGeneratorBlogPage() {
 
             <header className="mb-12">
                 <div className="flex items-center gap-3 mb-4">
-                    <span className="inline-flex items-center px-3 py-1 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 text-xs font-semibold">
-                        CAREERS
-                    </span>
+                    <span className="text-sm text-gray-500 dark:text-gray-400">Careers</span>
+                    <span className="text-sm text-gray-400 dark:text-gray-500" aria-hidden="true">·</span>
                     <span className="text-sm text-gray-500 flex items-center gap-1">
                         <Clock className="w-3.5 h-3.5" />
                         9 min read
@@ -117,8 +117,10 @@ export default function LeverageResumeGeneratorBlogPage() {
             </header>
 
             <div className="prose prose-lg dark:prose-invert max-w-none">
+                <BlogProductCTA variant="resume" sourcePage="/blog/leverage-job-search-trackmyopt-resume-generator" placement="top" />
+
                 <section className="mb-10">
-                    <div className="p-5 rounded-xl border border-blue-200 dark:border-blue-900 bg-blue-50 dark:bg-blue-900/20">
+                    <div className="p-5 rounded-xl border border-primary-muted bg-primary-soft">
                         <h2 className="text-2xl font-bold text-gray-900 dark:text-white mt-0 mb-3">Quick Answer</h2>
                         <p className="text-gray-700 dark:text-gray-300 mb-0">
                             TrackMyOPT Resume Generator helps you build one strong base resume, tailor it per role in minutes, and keep ATS-friendly formatting. This reduces low-quality applications and improves your odds of getting recruiter callbacks.
@@ -166,7 +168,7 @@ export default function LeverageResumeGeneratorBlogPage() {
                                 desc: "Maintain separate versions by role family (SWE, Data, PM, Analyst) and reuse efficiently.",
                             },
                         ].map((item, i) => (
-                            <div key={i} className="p-5 bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800">
+                            <div key={i} className="border p-5 rounded-xl border-border bg-card shadow-card">
                                 <h3 className="font-bold text-gray-900 dark:text-white mb-2 flex items-center gap-2">
                                     <item.icon className="w-4 h-4 text-blue-600" />
                                     {item.title}
@@ -199,7 +201,7 @@ export default function LeverageResumeGeneratorBlogPage() {
                             "Overloading resume with unrelated tools",
                             "Sending old resume versions without role alignment",
                         ].map((m, i) => (
-                            <div key={i} className="p-4 rounded-xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-900/20 text-sm text-red-800 dark:text-red-300">
+                            <div key={i} className="p-4 rounded-xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950 text-sm text-red-800 dark:text-red-300">
                                 {m}
                             </div>
                         ))}
@@ -211,8 +213,8 @@ export default function LeverageResumeGeneratorBlogPage() {
                     <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
                         Use a repeatable system: shortlist roles, generate tailored resume versions, apply, then track outcomes.
                     </p>
-                    <div className="p-5 rounded-xl border border-green-200 dark:border-green-900 bg-green-50 dark:bg-green-900/20">
-                        <ul className="space-y-2 text-green-900 dark:text-green-200 text-sm">
+                    <div className="p-5 rounded-xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950">
+                        <ul className="space-y-2 text-emerald-900 dark:text-emerald-200 text-sm">
                             <li>Monday: Identify 10-15 high-fit roles.</li>
                             <li>Tuesday-Thursday: Generate and submit 3-5 tailored applications per day.</li>
                             <li>Friday: Review response rate, refine bullets/keywords, and improve weak sections.</li>
@@ -225,7 +227,7 @@ export default function LeverageResumeGeneratorBlogPage() {
                     <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">Frequently Asked Questions</h2>
                     <div className="space-y-4">
                         {faqItems.map((faq, i) => (
-                            <div key={i} className="p-5 bg-gray-50 dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800" itemScope itemType="https://schema.org/Question">
+                            <div key={i} className="border p-5 rounded-xl border-border bg-card shadow-card" itemScope itemType="https://schema.org/Question">
                                 <h3 className="font-bold text-gray-900 dark:text-white mb-2" itemProp="name">{faq.question}</h3>
                                 <div itemScope itemType="https://schema.org/Answer" itemProp="acceptedAnswer">
                                     <p className="text-gray-600 dark:text-gray-400 text-sm" itemProp="text">{faq.answer}</p>
@@ -236,7 +238,7 @@ export default function LeverageResumeGeneratorBlogPage() {
                 </section>
             </div>
 
-            <div className="bg-gray-50 dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 p-6 mt-10">
+            <div className="border rounded-xl border-border p-6 mt-10 bg-surface">
                 <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Related Guides</h2>
                 <div className="grid sm:grid-cols-2 gap-3">
                     <Link href="/blog/ats-resume-international-students-2026" className="text-blue-600 dark:text-blue-400 hover:underline text-sm">→ ATS Resume for International Students 2026</Link>
@@ -252,15 +254,7 @@ export default function LeverageResumeGeneratorBlogPage() {
 
             <AuthorBio />
 
-            <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl p-8 text-center text-white mt-12">
-                <h2 className="text-2xl font-bold mb-3">Build Better Resumes in Minutes</h2>
-                <p className="text-blue-100 mb-6 max-w-lg mx-auto">
-                    Use TrackMyOPT Resume Generator to tailor each application, improve ATS compatibility, and increase interview calls.
-                </p>
-                <Link href="/login" className="inline-flex items-center gap-2 px-6 py-3 bg-white text-blue-700 rounded-xl font-semibold hover:bg-blue-50 transition-colors">
-                    Try Resume Generator <ArrowRight className="w-4 h-4" />
-                </Link>
-            </div>
+            <BlogProductCTA variant="resume" sourcePage="/blog/leverage-job-search-trackmyopt-resume-generator" placement="bottom" />
         </article>
     );
 }

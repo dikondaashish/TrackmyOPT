@@ -21,26 +21,19 @@ const CloudflareLogo = () => (
 );
 
 const StripeBadge = () => (
-  <div className="flex items-center gap-1.5 bg-violet-50 dark:bg-violet-900/20 border border-violet-200 dark:border-violet-800 px-2.5 py-1 rounded-full">
-    <span className="text-[9px] font-semibold text-violet-800 dark:text-violet-200 uppercase tracking-wide">
-      Payments by Stripe
-    </span>
-  </div>
+  <span className="text-xs text-ink-muted">
+    Payments by Stripe
+  </span>
 );
 
 const SslLogo = () => (
-  <div className="flex items-center gap-1.5 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 px-2 py-1 rounded-full">
-    <svg viewBox="0 0 24 24" className="w-3 h-3 text-green-600 dark:text-green-400" fill="currentColor">
-      <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z" />
-    </svg>
-    <span className="text-[9px] font-bold text-green-700 dark:text-green-300 uppercase tracking-wide">
-      SSL Secure
-    </span>
-  </div>
+  <span className="text-xs text-ink-muted">
+    SSL secure
+  </span>
 );
 
 const linkClass =
-  "inline-flex min-h-[44px] items-center text-base text-gray-600 transition-colors hover:text-gray-900 max-md:py-1 md:min-h-0 md:inline md:text-sm dark:text-gray-400 dark:hover:text-white";
+  "inline-flex min-h-[44px] items-center text-base text-ink-muted transition-colors hover:text-white max-md:py-1 md:min-h-0 md:inline md:text-sm";
 
 export function LandingFooter() {
   const footerLinks = {
@@ -89,7 +82,7 @@ export function LandingFooter() {
   };
 
   return (
-    <footer className="bg-gray-50 dark:bg-zinc-900 border-t border-gray-200 dark:border-zinc-800">
+    <footer className="bg-ink text-ink-foreground border-t border-ink-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-5 md:gap-8 lg:gap-12">
           <div className="md:col-span-1">
@@ -101,15 +94,15 @@ export function LandingFooter() {
                 height={40}
                 className="h-10 w-10 shrink-0 object-contain"
               />
-              <span className="text-xl font-bold text-gray-900 dark:text-white">TrackMyOPT</span>
+              <span className="text-xl font-bold text-white">TrackMyOPT</span>
             </Link>
-            <p className="max-w-xs text-base text-gray-600 dark:text-gray-400 md:text-sm">
-              OPT deadlines, USCIS case status, AI resumes, Document Vault, and H-1B sponsors — built for F-1 students. 3,000+ signed up · 10,000+ use free tools.
+            <p className="max-w-xs text-base text-ink-muted md:text-sm">
+              OPT deadlines, USCIS case status, AI resumes, Document Vault, and H-1B sponsors — built for F-1 students. 3,500+ signed up · 10,000+ use free tools.
             </p>
           </div>
 
           <div>
-            <h4 className="mb-4 font-semibold text-gray-900 dark:text-white">Product</h4>
+            <h4 className="mb-4 font-semibold text-white">Product</h4>
             <ul className="space-y-1 md:space-y-3">
               {footerLinks.product.map((link, index) => (
                 <li key={index}>
@@ -133,7 +126,7 @@ export function LandingFooter() {
           </div>
 
           <div>
-            <h4 className="mb-4 font-semibold text-gray-900 dark:text-white">Guides</h4>
+            <h4 className="mb-4 font-semibold text-white">Guides</h4>
             <ul className="space-y-1 md:space-y-3">
               {footerLinks.guides.map((link, index) => (
                 <li key={index}>
@@ -146,7 +139,7 @@ export function LandingFooter() {
           </div>
 
           <div>
-            <h4 className="mb-4 font-semibold text-gray-900 dark:text-white">Resources</h4>
+            <h4 className="mb-4 font-semibold text-white">Resources</h4>
             <ul className="space-y-1 md:space-y-3">
               {footerLinks.resources.map((link, index) => (
                 <li key={index}>
@@ -159,7 +152,7 @@ export function LandingFooter() {
           </div>
 
           <div>
-            <h4 className="mb-4 font-semibold text-gray-900 dark:text-white">Legal</h4>
+            <h4 className="mb-4 font-semibold text-white">Legal</h4>
             <ul className="space-y-1 md:space-y-3">
               {footerLinks.legal.map((link) => (
                 <li key={link.href}>
@@ -175,7 +168,7 @@ export function LandingFooter() {
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-gray-200 dark:border-zinc-800 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="mt-12 pt-8 border-t border-ink-border flex flex-col md:flex-row items-center justify-between gap-6">
           <FooterCopyright />
 
           <div className="flex flex-wrap justify-center items-center gap-4 opacity-90">

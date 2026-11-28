@@ -5,11 +5,9 @@ import {
   BookOpen,
   BriefcaseBusiness,
   CheckCircle2,
-  CircleHelp,
   ExternalLink,
   FileCheck2,
   FileText,
-  GraduationCap,
   Landmark,
   Search,
   ShieldCheck,
@@ -63,6 +61,11 @@ const faqs = [
       'USCIS Form I-765 instructions request the employer name as listed in E-Verify plus the employer’s E-Verify Company Identification Number or a valid E-Verify Client Company Identification Number. Ask the employer for that number; do not substitute an EIN.',
   },
   {
+    question: 'Where do I find the E-Verify Company Identification Number?',
+    answer:
+      'Ask the employer’s HR team. The public USCIS search shows fields such as the employer name, DBA, account status, and hiring-site states, but the Company ID is not among the fields USCIS lists. Use the number HR gives you on Form I-765 and Form I-983.',
+  },
+  {
     question: 'Is an EIN the same as an E-Verify Company ID?',
     answer:
       'No. An EIN is a federal tax identification number issued by the IRS. An E-Verify Company ID or Client Company ID identifies an employer’s E-Verify enrollment. These numbers serve different purposes and should not be used interchangeably on a STEM OPT application.',
@@ -84,7 +87,7 @@ const schema = {
         { '@type': 'Thing', name: 'E-Verify' },
         { '@type': 'Thing', name: 'STEM Optional Practical Training' },
       ],
-      dateModified: '2026-08-29',
+      dateModified: '2026-11-08',
       inLanguage: 'en-US',
     },
     {
@@ -144,13 +147,12 @@ const interpretationRows = [
 export default function EVerifyEmployerSearchPage() {
   return (
     <>
-      <main className="min-h-screen bg-slate-50 text-slate-950 dark:bg-zinc-950 dark:text-white">
-        <section className="relative overflow-hidden border-b border-blue-100 bg-gradient-to-br from-white via-blue-50 to-indigo-100/70 px-4 pb-16 pt-28 dark:border-blue-950 dark:from-zinc-950 dark:via-slate-950 dark:to-blue-950/40 sm:px-6 sm:pb-20 sm:pt-32 lg:px-8">
-          <div className="pointer-events-none absolute inset-0 opacity-40 [background-image:radial-gradient(circle_at_1px_1px,rgba(37,99,235,0.16)_1px,transparent_0)] [background-size:28px_28px] dark:opacity-20" />
-          <div className="relative mx-auto max-w-6xl">
+      <main className="min-h-screen bg-surface text-foreground">
+        <section className="border-b border-border bg-background px-4 pb-16 pt-28 sm:px-6 sm:pb-20 sm:pt-32 lg:px-8">
+          <div className="mx-auto max-w-6xl">
             <nav
               aria-label="Breadcrumb"
-              className="mb-8 text-sm text-slate-600 dark:text-slate-400"
+              className="mb-8 text-sm text-muted-foreground"
             >
               <ol className="flex flex-wrap items-center gap-2">
                 <li>
@@ -182,13 +184,10 @@ export default function EVerifyEmployerSearchPage() {
 
             <div className="grid items-center gap-10 lg:grid-cols-[1.25fr_.75fr]">
               <div>
-                <div className="mb-5 flex flex-wrap gap-2">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-sm font-semibold text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200">
-                    <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                    Free · No sign-in required
-                  </span>
-                </div>
-                <h1 className="max-w-4xl text-4xl font-black tracking-tight text-slate-950 dark:text-white sm:text-5xl lg:text-6xl">
+                <p className="mb-4 text-sm text-muted-foreground">
+                  Free · No sign-in required
+                </p>
+                <h1 className="max-w-4xl text-4xl font-black text-slate-950 dark:text-white sm:text-5xl lg:text-6xl">
                   E-Verify employer search
                 </h1>
                 <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-700 dark:text-slate-300 sm:text-xl">
@@ -199,7 +198,7 @@ export default function EVerifyEmployerSearchPage() {
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   <a
                     href="#employer-search"
-                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white shadow-lg shadow-blue-600/20 transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground shadow-button transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                   >
                     Search an employer
                     <Search className="h-4 w-4" aria-hidden="true" />
@@ -208,7 +207,7 @@ export default function EVerifyEmployerSearchPage() {
                     href={officialSources.search}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-800 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-zinc-900 dark:text-white dark:hover:bg-zinc-800 dark:focus-visible:ring-offset-zinc-950"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-input bg-background px-6 py-3 font-semibold text-foreground shadow-card transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                   >
                     Open directly on USCIS
                     <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -216,14 +215,14 @@ export default function EVerifyEmployerSearchPage() {
                 </div>
               </div>
 
-              <aside className="rounded-3xl border border-white/80 bg-white/85 p-6 shadow-xl shadow-blue-900/5 backdrop-blur dark:border-slate-800 dark:bg-zinc-900/85">
+              <aside className="rounded-xl border border-border bg-card p-6 shadow-elevated">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-white">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-300">
                     <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div>
                     <p className="font-bold">Quick answer</p>
-                    <p className="text-sm text-slate-500 dark:text-slate-400">
+                    <p className="text-sm text-muted-foreground">
                       What students should verify
                     </p>
                   </div>
@@ -237,7 +236,7 @@ export default function EVerifyEmployerSearchPage() {
                   ].map((item) => (
                     <li key={item} className="flex gap-3">
                       <CheckCircle2
-                        className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600"
+                        className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400"
                         aria-hidden="true"
                       />
                       <span>{item}</span>
@@ -258,11 +257,11 @@ export default function EVerifyEmployerSearchPage() {
             <div className="mb-7 max-w-3xl">
               <h2
                 id="search-section-heading"
-                className="text-3xl font-black tracking-tight sm:text-4xl"
+                className="text-3xl font-black sm:text-4xl"
               >
                 Search an employer
               </h2>
-              <p className="mt-4 text-lg leading-8 text-slate-600 dark:text-slate-300">
+              <p className="mt-4 text-lg leading-8 text-muted-foreground">
                 Search the official USCIS records by employer name.
               </p>
             </div>
@@ -270,20 +269,88 @@ export default function EVerifyEmployerSearchPage() {
           </section>
 
           <section
+            aria-labelledby="about-search-heading"
+            className="grid gap-6 lg:grid-cols-3"
+          >
+            <div className="lg:col-span-3 max-w-3xl">
+              <h2
+                id="about-search-heading"
+                className="text-3xl font-black"
+              >
+                About this E-Verify employer search
+              </h2>
+              <p className="mt-4 leading-7 text-muted-foreground">
+                What the search covers, which number to use, and how STEM OPT
+                students use the result.
+              </p>
+            </div>
+            <article className="surface-card p-6">
+              <h3 className="text-lg font-bold">What the search covers</h3>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                The search above loads USCIS’s own E-Verify Employer Search.
+                USCIS says it updates the data daily. Results show the employer
+                name, any DBA, whether the account is enrolled or terminated,
+                enrollment dates, and hiring-site states. Employers report this
+                data themselves, so a missing result is not proof either way.
+              </p>
+              <a
+                href={officialSources.search}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-blue-700 hover:text-blue-900 dark:text-blue-300 dark:hover:text-blue-100"
+              >
+                Source: e-verify.gov
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </article>
+            <article className="surface-card p-6">
+              <h3 className="text-lg font-bold">
+                Is the E-Verify number the same as an EIN?
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                No. The E-Verify Company Identification Number identifies the
+                employer’s E-Verify account. An EIN is a tax number from the
+                IRS. Form I-765 asks for the E-Verify Company ID or Client
+                Company ID for STEM OPT, so get that number from HR.
+              </p>
+              <Link
+                href="/blog/everify-number-vs-ein-i765-i983"
+                className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-blue-700 hover:text-blue-900 dark:text-blue-300 dark:hover:text-blue-100"
+              >
+                E-Verify number vs EIN on I-765 and I-983
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </article>
+            <article className="surface-card p-6">
+              <h3 className="text-lg font-bold">How STEM OPT students use it</h3>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                A STEM OPT employer must be enrolled in E-Verify. Students
+                search the employer before accepting an offer, then confirm the
+                legal name and Company ID with HR. The result is one check, not
+                a full eligibility decision.
+              </p>
+              <Link
+                href="/blog/check-employer-e-verify-stem-opt-offer"
+                className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-blue-700 hover:text-blue-900 dark:text-blue-300 dark:hover:text-blue-100"
+              >
+                Check an employer before a STEM OPT offer
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </article>
+          </section>
+
+          <section
             aria-labelledby="how-to-search-heading"
             className="grid gap-10 lg:grid-cols-[.75fr_1.25fr]"
           >
             <div>
-              <p className="text-sm font-bold uppercase tracking-widest text-blue-700 dark:text-blue-300">
-                Search smarter
-              </p>
               <h2
                 id="how-to-search-heading"
-                className="mt-2 text-3xl font-black tracking-tight"
+                className="text-3xl font-black"
               >
                 How to search an employer
               </h2>
-              <p className="mt-4 leading-7 text-slate-600 dark:text-slate-300">
+              <p className="mt-4 leading-7 text-muted-foreground">
                 Employer records are sensitive to names and locations. A careful
                 search reduces false “not found” results.
               </p>
@@ -308,13 +375,13 @@ export default function EVerifyEmployerSearchPage() {
               ].map(([step, title, text]) => (
                 <li
                   key={step}
-                  className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
+                  className="surface-card p-6"
                 >
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-blue-600 font-black text-white">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-primary-soft font-bold text-primary">
                     {step}
                   </span>
                   <h3 className="mt-5 text-lg font-bold">{title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">
                     {text}
                   </p>
                 </li>
@@ -324,23 +391,20 @@ export default function EVerifyEmployerSearchPage() {
 
           <section aria-labelledby="results-heading">
             <div className="max-w-3xl">
-              <p className="text-sm font-bold uppercase tracking-widest text-blue-700 dark:text-blue-300">
-                Understand the result
-              </p>
               <h2
                 id="results-heading"
-                className="mt-2 text-3xl font-black tracking-tight"
+                className="text-3xl font-black"
               >
                 What an E-Verify search result means
               </h2>
-              <p className="mt-4 leading-7 text-slate-600 dark:text-slate-300">
+              <p className="mt-4 leading-7 text-muted-foreground">
                 Use a result as a starting point, not a decision about STEM OPT
                 eligibility.
               </p>
             </div>
-            <div className="mt-8 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+            <div className="mt-8 overflow-x-auto surface-card">
               <table className="w-full min-w-[760px] text-left">
-                <thead className="bg-slate-100 text-sm text-slate-700 dark:bg-zinc-800 dark:text-slate-200">
+                <thead className="border-b border-border bg-muted text-sm text-foreground">
                   <tr>
                     <th scope="col" className="px-6 py-4 font-bold">
                       Search result
@@ -353,7 +417,7 @@ export default function EVerifyEmployerSearchPage() {
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 text-sm leading-6 dark:divide-zinc-800">
+                <tbody className="divide-y divide-border text-sm leading-6">
                   {interpretationRows.map((row) => (
                     <tr key={row.result}>
                       <th
@@ -362,10 +426,10 @@ export default function EVerifyEmployerSearchPage() {
                       >
                         {row.result}
                       </th>
-                      <td className="px-6 py-5 align-top text-slate-600 dark:text-slate-300">
+                      <td className="px-6 py-5 align-top text-muted-foreground">
                         {row.meaning}
                       </td>
-                      <td className="px-6 py-5 align-top text-slate-600 dark:text-slate-300">
+                      <td className="px-6 py-5 align-top text-muted-foreground">
                         {row.next}
                       </td>
                     </tr>
@@ -373,7 +437,7 @@ export default function EVerifyEmployerSearchPage() {
                 </tbody>
               </table>
             </div>
-            <div className="mt-5 flex gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-6 text-amber-950 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100">
+            <div className="mt-5 flex gap-3 rounded-lg border-l-4 border-l-amber-500 bg-amber-50 p-5 text-sm leading-6 text-amber-950 dark:bg-amber-950 dark:text-amber-100">
               <TriangleAlert
                 className="mt-0.5 h-5 w-5 shrink-0"
                 aria-hidden="true"
@@ -398,21 +462,17 @@ export default function EVerifyEmployerSearchPage() {
 
           <section
             aria-labelledby="stem-opt-heading"
-            className="overflow-hidden rounded-3xl bg-gradient-to-br from-blue-700 to-indigo-800 text-white shadow-xl shadow-blue-900/10"
+            className="overflow-hidden rounded-xl bg-ink text-ink-foreground shadow-elevated"
           >
             <div className="grid gap-10 p-7 sm:p-10 lg:grid-cols-[1fr_1.1fr] lg:p-12">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-sm font-semibold ring-1 ring-white/20">
-                  <GraduationCap className="h-4 w-4" aria-hidden="true" />
-                  STEM OPT checklist
-                </div>
                 <h2
                   id="stem-opt-heading"
-                  className="mt-5 text-3xl font-black tracking-tight sm:text-4xl"
+                  className="text-3xl font-black sm:text-4xl"
                 >
                   E-Verify is required—but it is not the only requirement
                 </h2>
-                <p className="mt-5 leading-8 text-blue-100">
+                <p className="mt-5 leading-8 text-ink-muted">
                   For the 24-month STEM OPT extension, the employer must
                   participate in E-Verify and the student and employer must
                   complete Form I-983. Your DSO recommends the STEM OPT
@@ -430,7 +490,7 @@ export default function EVerifyEmployerSearchPage() {
                 ].map((item) => (
                   <li
                     key={item}
-                    className="flex gap-3 rounded-2xl bg-white/10 p-4 ring-1 ring-white/15"
+                    className="flex gap-3 rounded-lg border border-ink-border bg-slate-800 p-4 dark:bg-slate-900"
                   >
                     <CheckCircle2
                       className="mt-0.5 h-5 w-5 shrink-0 text-emerald-300"
@@ -450,12 +510,9 @@ export default function EVerifyEmployerSearchPage() {
             className="grid gap-8 lg:grid-cols-3"
           >
             <div className="lg:col-span-3">
-              <p className="text-sm font-bold uppercase tracking-widest text-blue-700 dark:text-blue-300">
-                Avoid a common filing error
-              </p>
               <h2
                 id="numbers-heading"
-                className="mt-2 text-3xl font-black tracking-tight"
+                className="text-3xl font-black"
               >
                 Company ID, EIN, and case number are different
               </h2>
@@ -479,13 +536,13 @@ export default function EVerifyEmployerSearchPage() {
             ].map(({ icon: Icon, title, text }) => (
               <article
                 key={title}
-                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
+                className="surface-card p-6"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300">
+                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-300">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <h3 className="mt-5 text-lg font-bold">{title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
                   {text}
                 </p>
               </article>
@@ -494,36 +551,33 @@ export default function EVerifyEmployerSearchPage() {
 
           <section aria-labelledby="faq-heading">
             <div className="mx-auto max-w-3xl text-center">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300">
-                <CircleHelp className="h-6 w-6" aria-hidden="true" />
-              </div>
               <h2
                 id="faq-heading"
-                className="mt-5 text-3xl font-black tracking-tight sm:text-4xl"
+                className="text-3xl font-black sm:text-4xl"
               >
                 E-Verify employer search FAQ
               </h2>
-              <p className="mt-4 text-lg text-slate-600 dark:text-slate-300">
+              <p className="mt-4 text-lg text-muted-foreground">
                 Clear answers to the questions students ask before accepting a
                 STEM OPT role.
               </p>
             </div>
-            <div className="mx-auto mt-10 grid max-w-4xl gap-4">
+            <div className="mx-auto mt-10 max-w-4xl divide-y divide-border overflow-hidden surface-card">
               {faqs.map((faq) => (
                 <details
                   key={faq.question}
-                  className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm open:border-blue-300 dark:border-zinc-800 dark:bg-zinc-900 dark:open:border-blue-800"
+                  className="group px-6 py-4 open:bg-surface"
                 >
                   <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-bold marker:content-none">
                     {faq.question}
                     <span
                       aria-hidden="true"
-                      className="text-2xl font-light text-blue-600 transition-transform group-open:rotate-45"
+                      className="text-2xl font-light text-primary transition-transform group-open:rotate-45"
                     >
                       +
                     </span>
                   </summary>
-                  <p className="mt-4 border-t border-slate-100 pt-4 leading-7 text-slate-600 dark:border-zinc-800 dark:text-slate-300">
+                  <p className="mb-2 mt-1 leading-7 text-muted-foreground">
                     {faq.answer}
                   </p>
                 </details>
@@ -534,12 +588,9 @@ export default function EVerifyEmployerSearchPage() {
           <section aria-labelledby="next-steps-heading">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
-                <p className="text-sm font-bold uppercase tracking-widest text-blue-700 dark:text-blue-300">
-                  Keep moving
-                </p>
                 <h2
                   id="next-steps-heading"
-                  className="mt-2 text-3xl font-black tracking-tight"
+                  className="text-3xl font-black"
                 >
                   Your next OPT and career steps
                 </h2>
@@ -576,7 +627,7 @@ export default function EVerifyEmployerSearchPage() {
                 <Link
                   key={href}
                   href={href}
-                  className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-blue-800"
+                  className="group surface-card-interactive p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 >
                   <Icon
                     className="h-6 w-6 text-blue-600 dark:text-blue-400"
@@ -585,7 +636,7 @@ export default function EVerifyEmployerSearchPage() {
                   <h3 className="mt-4 text-lg font-bold group-hover:text-blue-700 dark:group-hover:text-blue-300">
                     {title}
                   </h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">
                     {text}
                   </p>
                   <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 dark:text-blue-300">
@@ -599,7 +650,7 @@ export default function EVerifyEmployerSearchPage() {
 
           <section
             aria-labelledby="sources-heading"
-            className="rounded-3xl border border-slate-200 bg-white p-7 dark:border-zinc-800 dark:bg-zinc-900 sm:p-9"
+            className="surface-card p-7 sm:p-9"
           >
             <div className="flex items-start gap-4">
               <Landmark
@@ -610,8 +661,8 @@ export default function EVerifyEmployerSearchPage() {
                 <h2 id="sources-heading" className="text-2xl font-black">
                   Official sources and review notes
                 </h2>
-                <p className="mt-2 leading-7 text-slate-600 dark:text-slate-300">
-                  Reviewed August 29, 2026. This page is educational and is not
+                <p className="mt-2 leading-7 text-muted-foreground">
+                  Reviewed November 8, 2026. This page is educational and is not
                   legal advice or a USCIS endorsement. Confirm filing decisions
                   with your DSO, employer, and official government instructions.
                 </p>

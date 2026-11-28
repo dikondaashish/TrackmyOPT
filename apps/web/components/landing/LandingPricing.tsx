@@ -11,11 +11,12 @@ import {
   shouldShowDedicatedPlanForSale,
 } from '@/lib/pricing/sales-copy';
 import {
-  LIMITED_TIME_OFFER,
+  CASE_PASS,
   PLAN_LIST_PRICES,
   PLAN_PRICES,
   annualSavingsPercent,
 } from '@/lib/pricing/plan-config';
+import Link from 'next/link';
 import { Layers, Rocket, ShieldCheck } from 'lucide-react';
 
 export function LandingPricing() {
@@ -45,7 +46,7 @@ export function LandingPricing() {
       buttonLabel: LANDING_PLAN_COPY.pro.buttonLabel,
       features: LANDING_PRO_FEATURES,
       recommended: true,
-      badge: 'Most Popular',
+      badge: 'Most popular',
     },
   ];
 
@@ -63,15 +64,13 @@ export function LandingPricing() {
       buttonLabel: LANDING_PLAN_COPY.dedicated.buttonLabel,
       features: LANDING_DEDICATED_FEATURES,
       recommended: false,
-      badge: 'Priority Support',
+      badge: 'Priority support',
     });
   }
 
   return (
-    <section id="pricing" className="py-24 relative">
-      <div className="absolute inset-0 bg-white/30 dark:bg-black/20 backdrop-blur-[2px] -z-10" />
+    <section id="pricing" className="py-24 bg-surface border-y border-border relative">
       <PricingModule
-        offerLabel={LIMITED_TIME_OFFER.label}
         title="Simple, Transparent Pricing"
         subtitle={
           shouldShowDedicatedPlanForSale()
@@ -91,6 +90,19 @@ export function LandingPricing() {
           )}`;
         }}
       />
+      <p className="mx-auto mt-8 max-w-2xl px-4 text-center text-sm text-muted-foreground">
+        Prefer to pay once? The Case Pass gives you Pro for{' '}
+        {CASE_PASS.durationLabel} for a single ${CASE_PASS.price.toFixed(2)}{' '}
+        payment. It does not renew.{' '}
+        <Link
+          href={`/login?redirect=${encodeURIComponent(
+            '/premium/checkout?planId=pro&interval=month'
+          )}`}
+          className="font-semibold text-primary underline underline-offset-4"
+        >
+          Get the Case Pass
+        </Link>
+      </p>
     </section>
   );
 }

@@ -19,7 +19,7 @@ export function OfficialProcessingComparison({
   return (
     <section
       aria-label="Official and community measures"
-      className="mt-5 rounded-xl border border-border bg-card p-4 sm:p-5"
+      className="mt-5 rounded-xl border border-border bg-card p-4 sm:p-5 shadow-card"
     >
       <h3 className="text-sm font-semibold text-foreground">
         Two ways to read processing time
@@ -33,7 +33,7 @@ export function OfficialProcessingComparison({
             />
             USCIS published measure
           </dt>
-          <dd className="mt-2 text-3xl font-semibold tracking-tight tabular-nums text-foreground">
+          <dd className="mt-2 text-3xl font-semibold tabular-nums text-foreground">
             {official ? `${official.months} months` : 'Not current'}
           </dd>
           <p className="mt-1 text-xs text-muted-foreground">
@@ -42,7 +42,7 @@ export function OfficialProcessingComparison({
               : 'Check USCIS for the applicable category and office'}
           </p>
         </div>
-        <div className="rounded-xl border border-border bg-muted/30 p-4">
+        <div className="rounded-xl border border-border bg-muted p-4">
           <dt className="flex items-center gap-2 text-xs font-semibold text-foreground">
             <UsersRound
               className="h-4 w-4 text-blue-600 dark:text-blue-400"
@@ -50,7 +50,7 @@ export function OfficialProcessingComparison({
             />
             Matched community reports
           </dt>
-          <dd className="mt-2 text-3xl font-semibold tracking-tight tabular-nums text-foreground">
+          <dd className="mt-2 text-3xl font-semibold tabular-nums text-foreground">
             {medianDays == null ? 'Not enough data' : `${medianDays} days`}
           </dd>
           <p className="mt-1 text-xs text-muted-foreground">
@@ -58,12 +58,12 @@ export function OfficialProcessingComparison({
           </p>
         </div>
       </dl>
-      <p className="mt-3 rounded-lg bg-muted/40 px-3 py-2 text-xs font-medium text-muted-foreground">
+      <p className="mt-3 rounded-lg bg-muted px-3 py-2 text-xs font-medium text-muted-foreground">
         Different measures and case groups — neither is your approval date.
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
         <a
-          className="inline-flex min-h-11 items-center gap-1.5 text-xs font-medium text-blue-600 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:text-blue-400"
+          className="inline-flex max-md:min-h-11 items-center gap-1.5 text-xs font-medium text-blue-600 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:text-blue-400"
           href="https://egov.uscis.gov/processing-times"
           target="_blank"
           rel="noopener noreferrer"
@@ -87,7 +87,7 @@ export function OfficialProcessingComparison({
               Neither is a premium-processing deadline.
             </p>
             <a
-              className="inline-flex min-h-11 items-center text-blue-600 underline dark:text-blue-400"
+              className="inline-flex max-md:min-h-11 items-center text-blue-600 underline dark:text-blue-400"
               href="https://egov.uscis.gov/processing-times/more-info"
               target="_blank"
               rel="noopener noreferrer"

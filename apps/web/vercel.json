@@ -40,6 +40,10 @@
       "schedule": "0 14 * * *"
     },
     {
+      "path": "/api/cron/check-partner-cases",
+      "schedule": "25 * * * *"
+    },
+    {
       "path": "/api/cron/ingest-community-opt",
       "schedule": "30 15 * * *"
     },
@@ -56,8 +60,16 @@
       "schedule": "0 * * * *"
     },
     {
+      "path": "/api/cron/trial-progress-emails",
+      "schedule": "10 16 * * *"
+    },
+    {
       "path": "/api/cron/retry-pending-emails",
       "schedule": "15 * * * *"
+    },
+    {
+      "path": "/api/cron/visa-bulletin-alerts",
+      "schedule": "50 * * * *"
     }
   ]
 }

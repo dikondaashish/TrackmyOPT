@@ -89,7 +89,7 @@ export function SavedOptDates({
         </h3>
         <Link
           href="/dashboard/opt-dates"
-          className="inline-flex min-h-11 items-center text-sm font-medium text-blue-700 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 dark:text-blue-300"
+          className="inline-flex max-md:min-h-11 items-center text-sm font-medium text-blue-700 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 dark:text-blue-300"
         >
           Manage OPT dates →
         </Link>
@@ -123,7 +123,7 @@ export function SavedOptDates({
                   key={phase}
                   className="border-l-2 border-blue-200 pl-3 dark:border-blue-800"
                 >
-                  <h4 className="mb-3 text-xs font-semibold tracking-wide text-blue-700 dark:text-blue-300">
+                  <h4 className="mb-3 text-xs font-semibold text-blue-700 dark:text-blue-300">
                     {phase}
                   </h4>
                   <dl data-ph-mask className="ph-mask space-y-3">

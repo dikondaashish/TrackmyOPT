@@ -19,6 +19,7 @@ const permScope = {
 export const permSuspensionArticle = defineArticle({
   ...policyPublication,
   slug: 'perm-suspension-tech-companies-october-2026',
+  hub: 'policy-news',
   title:
     'PERM Suspension at Microsoft, Adobe and IT Firms: What Workers Should Know',
   seoTitle: 'PERM Suspension October 2026: Tech Workers’ Guide',
@@ -36,7 +37,7 @@ export const permSuspensionArticle = defineArticle({
     'H-1B green card sponsorship',
   ],
   readTime: '8 min read',
-  cta: 'uscis-tracking',
+  cta: 'green-card',
   image: '/blog/october-policy-2026/perm-pause.webp',
   imageAlt:
     'Fictional tech worker and attorney reviewing a paused PERM stage and later green-card document stages',

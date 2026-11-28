@@ -90,6 +90,73 @@ describe('sanitizeTemplateForPrompt', () => {
         expect(sanitized).not.toContain('Developer Tools Company');
         expect(sanitized).toContain('CANDIDATE NAME');
     });
+
+    it("keeps each template's own sections in the template's order", () => {
+        const template = String.raw`\documentclass{article}
+\def\name{Daniel Okafor}
+\begin{document}
+\section{Summary}
+Demo summary text.
+\section{Education}
+\rEdu{M.S.}{Northeastern University}{Boston, MA}{2026}
+\section{Experience}
+\rRole{Analyst}{Regional Retail Bank}{Boston, MA}{2025}
+\section{Leadership \& Activities}
+\rRole{Vice President}{Graduate Analytics Club}{Boston, MA}{2025}
+\section{Skills}
+\rSkill{Analytics}{SQL}
+\end{document}`;
+
+        const sanitized = sanitizeTemplateForPrompt(template);
+        const sections = [...sanitized.matchAll(/^\\section\{([^}]+)\}/gm)].map((m) => m[1]);
+        expect(sections).toEqual([
+            'Summary',
+            'Education',
+            'Experience',
+            String.raw`Leadership \& Activities`,
+            'Skills',
+        ]);
+        // Demo content is gone; only headings and guidance comments remain.
+        expect(sanitized).not.toContain('Regional Retail Bank');
+        expect(sanitized).not.toContain('Graduate Analytics Club');
+        expect(sanitized).not.toContain('Demo summary text');
+        expect(sanitized).toContain(String.raw`\rSkill`);
+    });
+
+    it('keeps the header block and tells the model how each section is formatted', () => {
+        const template = String.raw`\documentclass{article}
+\newcommand{\rHeader}{\name}
+\def\name{Rohan Mehta}
+\def\email{rohan.mehta@example.com}
+\begin{document}
+
+%-----------  HEADER  ---------------------------------------------
+\rHeader
+
+%-----------  PROFESSIONAL SUMMARY  -------------------------------
+\section{Professional Summary}
+\begin{rBullets}
+  \item Demo summary bullet about Atlantic Federal Bank.
+\end{rBullets}
+
+\section{Professional Experience}
+\rRole{Engineer}{Atlantic Federal Bank}{New York, NY}{2024}
+\begin{rBullets}
+  \item Demo bullet.
+\end{rBullets}
+\end{document}`;
+
+        const sanitized = sanitizeTemplateForPrompt(template);
+        const body = sanitized.slice(sanitized.indexOf(String.raw`\begin{document}`));
+        // The header macro call survives so the model reproduces the layout.
+        expect(body).toMatch(/^\\rHeader$/m);
+        // A bulleted summary is described as bullets, not as a paragraph.
+        expect(body).toContain('% This template formats the section as: rBullets');
+        expect(body).toContain(String.raw`% This template formats the section as: \rRole + rBullets`);
+        expect(sanitized).not.toContain('Atlantic Federal Bank');
+        expect(sanitized).not.toContain('Rohan Mehta');
+        expect(sanitized).not.toContain('Demo summary bullet');
+    });
 });
 
 describe('extractResumeStructuralAnchors', () => {

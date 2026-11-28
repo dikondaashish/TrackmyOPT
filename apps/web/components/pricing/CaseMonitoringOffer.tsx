@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, Bell, CalendarCheck, Clock3, Zap } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { ArrowRight, Bell, CalendarCheck, Clock3 } from 'lucide-react';
 import { PLAN_PRICES } from '@/lib/pricing/plan-config';
 import {
   PRO_PAID_INTRO_PRICE,
@@ -20,12 +21,27 @@ type Props = {
   onYearlyChange: (yearly: boolean) => void;
   onConsentChange: (accepted: boolean) => void;
   onContinue: () => void;
+  /** Continue was pressed before the consent box was ticked. */
+  onConsentMissing?: () => void;
   onCompare: () => void;
   onClose: () => void;
 };
 
 export function CaseMonitoringOffer(props: Props) {
   const { eligible, yearly, consent, loading, eligibilityError } = props;
+  const [consentPrompt, setConsentPrompt] = useState(false);
+  const consentRef = useRef<HTMLInputElement>(null);
+  const showConsentPrompt = consentPrompt && !consent;
+  // Checkout still cannot start without consent; an unticked box gets a prompt.
+  const handleContinue = () => {
+    if (!consent) {
+      setConsentPrompt(true);
+      consentRef.current?.focus();
+      props.onConsentMissing?.();
+      return;
+    }
+    props.onContinue();
+  };
   const renewal = yearly
     ? `$${PLAN_PRICES.pro.year.toFixed(2)}/year`
     : `$${PLAN_PRICES.pro.month.toFixed(2)}/month`;
@@ -37,7 +53,7 @@ export function CaseMonitoringOffer(props: Props) {
       <h2
         id="case-monitoring-offer-title"
         tabIndex={0}
-        className={`px-5 text-center text-2xl font-bold tracking-tight sm:text-3xl ${styles.title}`}
+        className={`px-5 text-center text-2xl font-bold sm:text-3xl ${styles.title}`}
       >
         {eligible ? 'Special one-time offer' : 'Upgrade to Pro'}
       </h2>
@@ -45,16 +61,12 @@ export function CaseMonitoringOffer(props: Props) {
         Let Pro handle your daily USCIS checks.
       </p>
       <div
-        className={`my-3 rounded-3xl bg-white px-5 py-3 text-slate-900 shadow-lg sm:px-6 ${styles.ticket}`}
+        className={`my-3 rounded-xl bg-white px-5 py-3 text-slate-900 sm:px-6 ${styles.ticket}`}
       >
         <div className="flex items-center justify-center gap-2 text-sm font-semibold">
-          <Zap
-            aria-hidden="true"
-            className={`h-5 w-5 fill-amber-400 text-amber-500 ${styles.spark}`}
-          />
           <span>TrackMyOPT Pro</span>
-          <span className="rounded-lg bg-amber-300 px-2 py-1 text-xs font-bold">
-            {eligible ? `${PRO_TRIAL_DAYS} DAYS` : yearly ? 'ANNUAL' : 'MONTHLY'}
+          <span className="rounded-md bg-amber-200 px-2 py-0.5 text-xs font-medium">
+            {eligible ? `${PRO_TRIAL_DAYS} days` : yearly ? 'Annual' : 'Monthly'}
           </span>
         </div>
         <div className="mt-3 text-center" role="status">
@@ -67,7 +79,7 @@ export function CaseMonitoringOffer(props: Props) {
           ) : eligible ? (
             <>
               <span className="block text-xs text-slate-500">Just</span>{' '}
-              <span className="block text-6xl font-bold tracking-tighter">
+              <span className="block text-6xl font-bold">
                 {intro}
               </span>{' '}
               <span className="mt-1 block text-xs text-slate-600">
@@ -149,8 +161,12 @@ export function CaseMonitoringOffer(props: Props) {
       {eligible !== null && !eligibilityError && (
         <label className="flex min-h-11 cursor-pointer items-start gap-3 text-xs leading-[18px] text-slate-700">
           <input
-            className="mt-1 h-4 w-4 shrink-0"
+            ref={consentRef}
+            className={`mt-1 h-4 w-4 shrink-0 ${showConsentPrompt ? 'outline outline-2 outline-offset-2 outline-red-700' : ''}`}
             type="checkbox"
+            aria-describedby={
+              showConsentPrompt ? 'case-offer-consent-prompt' : undefined
+            }
             checked={consent}
             disabled={loading}
             onChange={(e) => props.onConsentChange(e.target.checked)}
@@ -162,6 +178,15 @@ export function CaseMonitoringOffer(props: Props) {
           </span>
         </label>
       )}
+      {showConsentPrompt && (
+        <p
+          id="case-offer-consent-prompt"
+          role="alert"
+          className="mt-2 text-sm font-medium text-red-900"
+        >
+          Tick the box above to continue.
+        </p>
+      )}
       {props.error && (
         <p role="alert" className="mt-3 text-sm text-red-900">
           {props.error}
@@ -169,8 +194,8 @@ export function CaseMonitoringOffer(props: Props) {
       )}
       <button
         type="button"
-        disabled={loading || !consent || eligible === null || eligibilityError}
-        onClick={props.onContinue}
+        disabled={loading || eligible === null || eligibilityError}
+        onClick={handleContinue}
         className={`mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#5846d9] px-4 text-base font-semibold text-white transition-colors hover:bg-[#4935c4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-800 disabled:cursor-not-allowed disabled:bg-[#7565c7] ${styles.button}`}
       >
         {loading
@@ -203,7 +228,7 @@ export function CaseMonitoringOffer(props: Props) {
           type="button"
           disabled={loading}
           onClick={props.onClose}
-          className="min-h-11 text-slate-700 underline decoration-slate-700/30 underline-offset-4 hover:text-slate-950"
+          className="min-h-11 text-slate-700 underline decoration-slate-700 underline-offset-4 hover:text-slate-950"
         >
           Keep manual checks free
         </button>
@@ -211,7 +236,7 @@ export function CaseMonitoringOffer(props: Props) {
           type="button"
           disabled={loading}
           onClick={props.onCompare}
-          className="min-h-11 text-slate-700 underline decoration-slate-700/30 underline-offset-4 hover:text-slate-950"
+          className="min-h-11 text-slate-700 underline decoration-slate-700 underline-offset-4 hover:text-slate-950"
         >
           Compare all plans
         </button>

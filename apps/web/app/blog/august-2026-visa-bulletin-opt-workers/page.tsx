@@ -1,20 +1,13 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import {
-  AlertTriangle,
-  ArrowRight,
-  CalendarDays,
-  CheckCircle2,
-  Clock,
-  ExternalLink,
-  FileClock,
-} from 'lucide-react';
+import { AlertTriangle, CalendarDays, CheckCircle2, Clock, ExternalLink, FileClock } from 'lucide-react';
 import { AuthorBio } from '@/components/blog/AuthorBio';
 import { RelatedPosts } from "@/components/blog/RelatedPosts";
 import { getRelatedPostsForSlug } from "@/lib/blog/related-posts";
 import { BlogPostSchema } from '@/components/blog/BlogPostSchema';
 import { BreadcrumbSchema } from '@/components/BreadcrumbSchema';
+import { BlogProductCTA } from '@/components/blog/BlogProductCTA';
 
 const CANONICAL =
   'https://www.trackmyopt.com/blog/august-2026-visa-bulletin-opt-workers';
@@ -137,14 +130,6 @@ export default function August2026VisaBulletinPage() {
       />
 
       <header className="mb-10">
-        <div className="flex flex-wrap items-center gap-2 text-sm font-semibold mb-4">
-          <span className="bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 px-3 py-1 rounded-full">
-            Green Card Update
-          </span>
-          <span className="bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300 px-3 py-1 rounded-full">
-            EB-2 India Unavailable
-          </span>
-        </div>
         <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white leading-tight mb-6">
           August 2026 Visa Bulletin: EB-2 India Unavailable and EB-1 at Risk
         </h1>
@@ -156,6 +141,8 @@ export default function August2026VisaBulletinPage() {
           charts.
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
+          <span>Green Card Update</span>
+          <span>•</span>
           <span className="flex items-center gap-1">
             <Clock className="w-4 h-4" /> 10 min read
           </span>
@@ -167,7 +154,7 @@ export default function August2026VisaBulletinPage() {
       </header>
 
       <figure className="mb-12">
-        <div className="relative w-full h-[400px] md:h-[500px] rounded-2xl overflow-hidden shadow-xl">
+        <div className="relative w-full h-[400px] md:h-[500px] rounded-xl overflow-hidden border border-border shadow-card">
           <Image
             src="/blog/august-2026-visa-bulletin-opt-workers.png"
             alt="Calendar and abstract employment-based priority-date timelines showing a stopped category"
@@ -183,8 +170,8 @@ export default function August2026VisaBulletinPage() {
         </figcaption>
       </figure>
 
-      <div className="bg-gradient-to-r from-red-50 to-amber-50 dark:from-red-900/20 dark:to-amber-900/20 border border-red-200 dark:border-red-800 rounded-2xl p-6 mb-10">
-        <p className="text-xs font-semibold text-red-700 dark:text-red-300 uppercase tracking-wider mb-2">
+      <div className="border-l-4 border-l-red-500 bg-red-50 dark:bg-red-950 rounded-r-xl p-6 mb-10">
+        <p className="text-xs font-semibold text-red-700 dark:text-red-300 mb-2">
           Direct Answer
         </p>
         <p className="text-lg text-gray-800 dark:text-gray-100 font-medium leading-relaxed mb-0">
@@ -198,7 +185,7 @@ export default function August2026VisaBulletinPage() {
       </div>
 
       <nav
-        className="bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-xl p-6 mb-12"
+        className="border border-border rounded-xl p-6 mb-12 bg-surface"
         aria-label="Table of contents"
       >
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4">
@@ -239,6 +226,8 @@ export default function August2026VisaBulletinPage() {
       </nav>
 
       <div className="prose prose-lg prose-longform dark:prose-invert max-w-none prose-a:text-blue-600 dark:prose-a:text-blue-400">
+        <BlogProductCTA variant="green-card" sourcePage="/blog/august-2026-visa-bulletin-opt-workers" placement="top" />
+
         <section id="snapshot" className="scroll-mt-24">
           <h2>August 2026 Employment-Based Visa Bulletin: India Snapshot</h2>
           <p>
@@ -255,20 +244,20 @@ export default function August2026VisaBulletinPage() {
             students and early-career workers moving from F-1 status toward
             permanent residence.
           </p>
-          <div className="not-prose overflow-x-auto my-6">
+          <div className="not-prose overflow-x-auto my-6 surface-card [&>table]:border-hidden [&>table]:my-0">
             <table className="w-full border-collapse text-sm">
               <thead>
-                <tr className="bg-gray-100 dark:bg-zinc-800">
-                  <th className="text-left p-4 border border-gray-200 dark:border-zinc-700">
+                <tr className="bg-surface-strong">
+                  <th className="text-left p-4 border border-border">
                     Category
                   </th>
-                  <th className="text-left p-4 border border-gray-200 dark:border-zinc-700">
+                  <th className="text-left p-4 border border-border">
                     Final Action
                   </th>
-                  <th className="text-left p-4 border border-gray-200 dark:border-zinc-700">
+                  <th className="text-left p-4 border border-border">
                     Dates for Filing
                   </th>
-                  <th className="text-left p-4 border border-gray-200 dark:border-zinc-700">
+                  <th className="text-left p-4 border border-border">
                     August 2026 note
                   </th>
                 </tr>
@@ -277,9 +266,9 @@ export default function August2026VisaBulletinPage() {
                 {indiaSnapshot.map(([category, finalAction, filing, note]) => (
                   <tr
                     key={category}
-                    className="odd:bg-white even:bg-gray-50/60 dark:odd:bg-zinc-950 dark:even:bg-zinc-900/50"
+                    className="odd:bg-white even:bg-gray-50 dark:odd:bg-zinc-950 dark:even:bg-zinc-900"
                   >
-                    <td className="p-4 border border-gray-200 dark:border-zinc-700 font-semibold">
+                    <td className="p-4 border border-border font-semibold">
                       {category}
                     </td>
                     <td
@@ -287,10 +276,10 @@ export default function August2026VisaBulletinPage() {
                     >
                       {finalAction}
                     </td>
-                    <td className="p-4 border border-gray-200 dark:border-zinc-700">
+                    <td className="p-4 border border-border">
                       {filing}
                     </td>
-                    <td className="p-4 border border-gray-200 dark:border-zinc-700">
+                    <td className="p-4 border border-border">
                       {note}
                     </td>
                   </tr>
@@ -312,7 +301,7 @@ export default function August2026VisaBulletinPage() {
             to a premature filing or an incorrect expectation about approval.
           </p>
           <div className="not-prose grid md:grid-cols-2 gap-5 my-8">
-            <div className="p-6 border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-900/20 rounded-xl">
+            <div className="p-6 border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950 rounded-xl">
               <CalendarDays className="w-7 h-7 text-indigo-600 mb-3" />
               <h3 className="font-bold text-indigo-900 dark:text-indigo-200 mb-2">
                 Dates for Filing
@@ -323,12 +312,12 @@ export default function August2026VisaBulletinPage() {
                 chart only when USCIS says so for that month.
               </p>
             </div>
-            <div className="p-6 border border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-900/20 rounded-xl">
-              <FileClock className="w-7 h-7 text-green-600 mb-3" />
-              <h3 className="font-bold text-green-900 dark:text-green-200 mb-2">
+            <div className="p-6 border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950 rounded-xl">
+              <FileClock className="w-7 h-7 text-emerald-600 mb-3" />
+              <h3 className="font-bold text-emerald-900 dark:text-emerald-200 mb-2">
                 Final Action Dates
               </h3>
-              <p className="text-sm text-green-800 dark:text-green-300 mb-0">
+              <p className="text-sm text-emerald-800 dark:text-emerald-300 mb-0">
                 Indicates when a visa number may be used for final approval or
                 immigrant-visa issuance, subject to eligibility and continued
                 number availability.
@@ -383,14 +372,14 @@ export default function August2026VisaBulletinPage() {
               while waiting.
             </li>
           </ul>
-          <div className="not-prose bg-amber-50 dark:bg-amber-900/20 border-l-4 border-amber-500 p-6 rounded-r-xl my-8">
+          <div className="not-prose bg-amber-50 dark:bg-amber-950 border-l-4 border-l-amber-500 p-6 rounded-r-xl my-8">
             <div className="flex gap-3">
               <AlertTriangle className="w-6 h-6 text-amber-600 flex-shrink-0 mt-0.5" />
               <div>
                 <p className="font-bold text-amber-900 dark:text-amber-200 mb-1">
                   October is a reset, not a guaranteed jump
                 </p>
-                <p className="text-amber-800 dark:text-amber-200/80 text-sm mb-0">
+                <p className="text-amber-800 dark:text-amber-200 text-sm mb-0">
                   The fiscal-year limit resets October 1, 2026, and DOS
                   previously said issuance may resume for qualified applicants.
                   The exact cutoff movement will depend on FY 2027 allocation
@@ -476,9 +465,9 @@ export default function August2026VisaBulletinPage() {
             ].map(([title, description]) => (
               <div
                 key={title}
-                className="flex gap-3 p-5 bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-xl"
+                className="border flex gap-3 p-5 border-border rounded-xl bg-card shadow-card"
               >
-                <CheckCircle2 className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
                 <div>
                   <h3 className="font-bold text-gray-900 dark:text-white mb-1">
                     {title}
@@ -498,7 +487,7 @@ export default function August2026VisaBulletinPage() {
             {faqItems.map((faq) => (
               <div
                 key={faq.question}
-                className="p-5 bg-gray-50 dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800"
+                className="border p-5 rounded-xl border-border bg-card shadow-card"
               >
                 <h3 className="font-bold text-gray-900 dark:text-white mb-2">
                   {faq.question}
@@ -524,27 +513,7 @@ export default function August2026VisaBulletinPage() {
           </p>
         </section>
 
-        <section className="not-prose bg-gradient-to-br from-indigo-600 to-blue-700 rounded-2xl p-8 text-white my-12 shadow-xl">
-          <div className="flex items-start gap-4">
-            <CalendarDays className="w-9 h-9 text-indigo-100 flex-shrink-0" />
-            <div>
-              <h2 className="text-2xl font-bold text-white mb-3 mt-0">
-                Keep Today’s Status Separate From Tomorrow’s Queue
-              </h2>
-              <p className="text-indigo-100 mb-6 text-lg">
-                TrackMyOPT helps F-1 students monitor OPT milestones,
-                unemployment days, employment changes, and document deadlines
-                while long-term immigration plans develop.
-              </p>
-              <Link
-                href="/login"
-                className="inline-flex items-center gap-2 bg-white text-indigo-700 px-6 py-3 rounded-xl font-bold hover:bg-indigo-50 transition-colors"
-              >
-                Create Your Free Account <ArrowRight className="w-5 h-5" />
-              </Link>
-            </div>
-          </div>
-        </section>
+        <BlogProductCTA variant="green-card" sourcePage="/blog/august-2026-visa-bulletin-opt-workers" placement="bottom" />
 
         <section className="text-sm">
           <h2>Official Sources</h2>

@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react";
 import { Header } from "./Header";
 import { Sidebar } from "./Sidebar";
-import { ResumePromoBanner } from "@/components/promo/ResumePromoBanner";
 import { supabase } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 import { safeStorageGet, safeStorageSet } from "@/lib/safe-storage";
@@ -108,7 +107,7 @@ function DashboardLayoutInner({ children }: DashboardLayoutClientProps) {
     };
 
     return (
-        <div className="h-screen overflow-hidden bg-[#e8edf5] dark:bg-gray-950">
+        <div className="h-screen overflow-hidden bg-surface">
             <PostHogIdentify />
             <ExtensionAnalyticsTracker />
             <DashboardViewTracker />
@@ -118,8 +117,7 @@ function DashboardLayoutInner({ children }: DashboardLayoutClientProps) {
             <PolicyUpdateConsentModal />
             <PastDueBillingBanner />
             <DedicatedMigrationBanner />
-            <ResumePromoBanner variant="dashboard" />
-            {/* Fixed Header — below promo banner */}
+            {/* Fixed Header */}
             <Header
                 userEmail={user.email}
                 userName={user.name}
@@ -153,14 +151,13 @@ function DashboardLayoutInner({ children }: DashboardLayoutClientProps) {
                     "left-0"
                 )}
             >
-                {/* Outer Padding Container */}
-                <div className="h-full p-1 sm:p-4 overflow-hidden">
-                    {/* White Container - THIS IS THE SCROLLABLE AREA */}
-                    <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm h-full overflow-x-hidden overflow-y-auto">
-                        {/* Inner Padding */}
-                        <div className="p-3 sm:p-6 min-w-0">
-                            {children}
-                        </div>
+                {/* App canvas — THIS IS THE SCROLLABLE AREA. White cards sit flat on
+                    the tinted surface with a border only (shadow-card is turned off
+                    here), and page titles use the compact 24px size. */}
+                <div className="h-full overflow-x-hidden overflow-y-auto bg-surface">
+                    {/* Inner Padding */}
+                    <div className="min-w-0 px-3 py-4 sm:px-5 sm:py-5 lg:px-6 [--tmopt-font-title-wide:1.5rem] [--tmopt-shadow-card:0_0_#0000]">
+                        {children}
                     </div>
                 </div>
             </main>

@@ -11,6 +11,7 @@ import {
   PRO_PAID_INTRO_PRICE,
   PRO_TRIAL_DAYS,
 } from "@/lib/legal/legal-config";
+import { CASE_PASS } from "@/lib/pricing/plan-config";
 
 export const metadata: Metadata = {
   title: 'Terms & Conditions | TrackMyOPT',
@@ -22,48 +23,37 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <main className="min-h-screen bg-background text-foreground overflow-x-hidden selection:bg-blue-100 selection:text-blue-900 dark:selection:bg-blue-900/30 dark:selection:text-blue-100 relative">
-      {/* Careerflow-inspired Vignette Background */}
-      <div className="fixed inset-0 z-0 pointer-events-none">
-        {/* 1. Base Layer: Soft White/Zinc */}
-        <div className="absolute inset-0 bg-slate-50 dark:bg-zinc-950" />
-
-        {/* 2. Top-Center Highlights (Sunlight effect) */}
-        <div className="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[80%] h-[500px] bg-blue-100/40 dark:bg-blue-900/10 blur-[120px] rounded-full mix-blend-multiply dark:mix-blend-screen" />
-
-        {/* 3. Vignette Edges (Depth) */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(255,255,255,0.8)_100%)] dark:bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.4)_100%)]" />
-      </div>
-
-      <div className="relative z-10">
+    <main className="min-h-screen bg-background text-foreground overflow-x-hidden selection:bg-blue-100 selection:text-blue-900 dark:selection:bg-blue-950 dark:selection:text-blue-100">
+      <div>
         <LandingNavbar />
 
-        <div className="max-w-4xl mx-auto pt-8 pb-20 px-4">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-sm font-medium text-gray-500 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400 transition-colors mb-8 group"
-          >
-            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
-            Back to Home
-          </Link>
+        <header className="border-b border-border bg-surface">
+          <div className="mx-auto max-w-3xl px-4 pb-10 pt-8 sm:pb-12">
+            <Link
+              href="/"
+              className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Back to Home
+            </Link>
+            <h1 className="text-4xl font-bold text-foreground sm:text-5xl">Terms & Conditions</h1>
 
-          <div className="bg-white/80 dark:bg-zinc-900/80 backdrop-blur-sm rounded-[2.5rem] border border-gray-200 dark:border-white/10 shadow-2xl p-8 md:p-12">
-            <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white mb-4 tracking-tight">Terms & Conditions</h1>
-
-            <p className="text-sm font-mono text-blue-600 dark:text-blue-400 mb-4 uppercase tracking-widest">
+            <p className="mt-4 text-sm text-muted-foreground">
               Last Updated: {LEGAL_EFFECTIVE_DATE} · Version {LEGAL_VERSION_ID}
             </p>
+          </div>
+        </header>
 
-
-
-            <div className="prose prose-lg prose-longform dark:prose-invert max-w-none 
-              prose-headings:text-gray-900 dark:prose-headings:text-white 
-              prose-headings:font-bold prose-headings:tracking-tight
-              prose-p:text-gray-600 dark:prose-p:text-gray-400
-              prose-li:text-gray-600 dark:prose-li:text-gray-400
-              prose-strong:text-gray-900 dark:prose-strong:text-white
-              prose-a:text-blue-600 dark:prose-a:text-blue-400 prose-a:no-underline hover:prose-a:underline
-              prose-hr:border-gray-200 dark:prose-hr:border-white/10">
+        <div className="mx-auto max-w-3xl px-4 pb-20 pt-10">
+            <div className="prose prose-lg prose-longform dark:prose-invert max-w-none
+              prose-headings:text-foreground
+              prose-headings:font-bold
+              prose-h2:mt-12
+              prose-p:text-muted-foreground
+              prose-li:text-muted-foreground
+              prose-strong:text-foreground
+              prose-a:text-primary prose-a:font-medium prose-a:no-underline hover:prose-a:underline
+              prose-hr:border-border">
 
               <h2>1. Acceptance of Terms</h2>
               <p>
@@ -85,8 +75,8 @@ export default function TermsPage() {
               </ul>
 
               <h2 id="immigration-disclaimer" className="direct-answer">2A. Important immigration and legal notice</h2>
-              <div className="bg-yellow-50 dark:bg-yellow-900/20 border-l-4 border-yellow-400 p-5 rounded-xl my-6">
-                <p className="m-0 text-yellow-900 dark:text-yellow-100">
+              <div className="my-6 rounded-lg border-l-4 border-l-amber-500 bg-amber-50 p-5 dark:bg-amber-950">
+                <p className="m-0 text-amber-900 dark:text-amber-100">
                   <strong>TrackMyOPT is not a law firm and does not provide legal or immigration advice.</strong> We are not affiliated with USCIS, DHS, SEVP, ICE, any university, any DSO, or any government agency. We do not guarantee any immigration outcome, approval, or deadline accuracy. You must verify all requirements with official sources, your DSO, your employer, and/or a licensed immigration attorney. See our <Link href="/disclaimer">Disclaimer</Link>.
                 </p>
               </div>
@@ -108,6 +98,7 @@ export default function TermsPage() {
               <ul>
                 <li><strong>Pro:</strong> An eligible account may use the paid introductory offer once: ${PRO_PAID_INTRO_PRICE.toFixed(2)} charged at checkout for the first {PRO_TRIAL_DAYS} days, followed by automatic renewal at the selected monthly or annual price unless canceled before the introduction ends. The ${PRO_PAID_INTRO_PRICE.toFixed(2)} charge is refundable only during those first {PRO_TRIAL_DAYS} days. Pro renewal charges are not refundable for change of mind. Accounts that already used the offer are charged the regular price immediately. Any legacy free trial remains governed by its original checkout terms.</li>
                 <li><strong>Dedicated:</strong> Billed immediately when you subscribe. A 3-day money-back guarantee applies only to your first Dedicated subscription charge, whether monthly or annual, as described in our <Link href="/refund-policy">Refund Policy</Link>.</li>
+                <li><strong>Case Pass:</strong> A one-time payment of ${CASE_PASS.price.toFixed(2)} for Pro access for {CASE_PASS.durationDays} days. It is not a subscription, it does not renew, and there is nothing to cancel. Case Pass purchases are final and non-refundable, except where required by law or for confirmed billing errors or unauthorized charges as stated in the <Link href="/refund-policy">Refund Policy</Link>.</li>
                 <li><strong>After the applicable refund window:</strong> No refunds for change of mind, except where required by law or for confirmed billing errors or unauthorized charges as stated in the Refund Policy.</li>
                 <li><strong>Cancellation:</strong> Use Settings → Subscription → Cancel subscription to open Stripe&apos;s Customer Portal. Cancellation stops future renewals only; access continues through the end of the current paid period.</li>
                 <li><strong>Material changes:</strong> We will provide advance notice by email and/or in-app notice when we materially change subscription price, renewal, cancellation, or refund terms.</li>
@@ -154,7 +145,7 @@ export default function TermsPage() {
 
               <h2>6. User Data and Privacy</h2>
               <p>
-                Your use of TrackMyOPT is also governed by our <a href="/privacy" className="text-blue-600 hover:text-blue-700">Privacy Policy</a>. By using our Service, you consent to our collection and use of your information as described in the Privacy Policy.
+                Your use of TrackMyOPT is also governed by our <a href="/privacy" className="text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300">Privacy Policy</a>. By using our Service, you consent to our collection and use of your information as described in the Privacy Policy.
               </p>
 
               <h3>6.1 Personal Identifiable Information (PII)</h3>
@@ -191,7 +182,7 @@ export default function TermsPage() {
 
               <h2>8. Disclaimer of Warranties</h2>
 
-              <p className="font-semibold text-gray-900 dark:text-white">
+              <p className="font-semibold text-foreground">
                 IMPORTANT: TRACKMYOPT IS PROVIDED "AS IS" WITHOUT WARRANTIES OF ANY KIND.
               </p>
 
@@ -227,7 +218,7 @@ export default function TermsPage() {
 
               <h2>9. Limitation of Liability</h2>
 
-              <p className="font-semibold text-gray-900 dark:text-white">
+              <p className="font-semibold text-foreground">
                 TO THE MAXIMUM EXTENT PERMITTED BY LAW, TRACKMYOPT AND ITS DEVELOPERS SHALL NOT BE LIABLE FOR:
               </p>
               <ul>
@@ -275,7 +266,7 @@ export default function TermsPage() {
               <ul>
                 <li><strong>Supabase</strong>: Database and authentication</li>
                 <li><strong>Google OAuth</strong>: Sign-in option</li>
-                <li><strong>Hostinger SMTP</strong>: Email notifications via our own domain (emails sent from @trackmyopt.com)</li>
+                <li><strong>Zoho ZeptoMail</strong>: Transactional email delivery (emails sent from @trackmyopt.com)</li>
                 <li><strong>USCIS Case Status Online</strong>: We query the public USCIS case status system (egov.uscis.gov) on your behalf to retrieve your case status. We do not store or share any data with USCIS.</li>
               </ul>
               <p>
@@ -334,21 +325,20 @@ export default function TermsPage() {
 
               <hr className="my-8" />
 
-              <div className="bg-yellow-50 dark:bg-yellow-900/20 border-l-4 border-yellow-400 p-4 my-8 rounded-xl">
-                <p className="text-sm font-semibold text-yellow-800 dark:text-yellow-200 flex items-center gap-2">
+              <div className="my-8 rounded-lg border-l-4 border-l-amber-500 bg-amber-50 p-5 dark:bg-amber-950">
+                <p className="m-0 flex items-center gap-2 text-sm font-semibold text-amber-900 dark:text-amber-100">
                   <AlertTriangle className="w-4 h-4 shrink-0" />
-                  DISCLAIMER
+                  Disclaimer
                 </p>
-                <p className="text-sm text-yellow-700 dark:text-yellow-300 mt-2 leading-relaxed">
+                <p className="mb-0 mt-2 text-sm leading-relaxed text-amber-900 dark:text-amber-100">
                   TrackMyOPT is an independent tool and is NOT affiliated with, endorsed by, or associated with the U.S. Citizenship and Immigration Services (USCIS), Department of Homeland Security (DHS), or any educational institution. Always verify information with your DSO and official USCIS resources.
                 </p>
               </div>
 
-              <p className="text-sm text-gray-600 dark:text-gray-400">
+              <p className="text-sm text-muted-foreground">
                 By creating an account and using TrackMyOPT, you acknowledge that you have read, understood, and agree to be bound by these Terms and Conditions.
               </p>
             </div>
-          </div>
         </div>
 
         <LandingFooter />

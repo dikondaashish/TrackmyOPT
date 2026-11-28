@@ -4,11 +4,14 @@ import * as Sentry from '@sentry/nextjs';
 import type { ErrorEvent } from '@sentry/nextjs';
 import {
   applyApiErrorFingerprint,
+  isAnalyticsHostNetworkFailure,
   isAnalyticsTransportFailure,
   isExpectedAuthRefreshEvent,
   isPageUnloadAbortEvent,
   isInAppBrowserBridgeEvent,
   isProviderOutageHttpEvent,
+  isRscStreamClosedEvent,
+  isInjectedHostNoiseEvent,
   isBrowserFeatureConsoleEvent,
   isNodeRuntimeNoticeEvent,
   isBrowserNetworkError,
@@ -17,6 +20,7 @@ import {
   isInjectedPageScriptEvent,
   isOriginReachable,
   isThirdPartyScriptEvent,
+  isObfuscatedInjectedScriptEvent,
   networkFailureOrigin,
   resetNetworkFailureReporting,
   sentryOptions,
@@ -292,6 +296,61 @@ describe('Sentry ad and third-party script filtering', () => {
     ).toBe(false);
     expect(isThirdPartyScriptEvent(withFrames(sdk))).toBe(false);
     expect(isThirdPartyScriptEvent(withFrames('app:///_next/executors/200.js.map'))).toBe(false);
+  });
+});
+
+describe('Sentry AdSense loader and obfuscated injected script', () => {
+  const listener = 'auto.browser.browserapierrors.addEventListener';
+  const sdk =
+    'node_modules/.pnpm/@sentry+browser@11.6.0/node_modules/@sentry/browser/src/helpers.ts';
+  const event = (frames: { filename: string; function?: string }[], value = 'x'): ErrorEvent => ({
+    type: undefined,
+    exception: {
+      values: [
+        {
+          type: 'SyntaxError',
+          value,
+          mechanism: { type: listener, handled: false },
+          stacktrace: { frames },
+        },
+      ],
+    },
+  });
+
+  it('drops AdSense ca-pub and ads-contributor frames, ignoring native calls (TRACKMYOPT-3H, 3J)', () => {
+    const caPub = 'app:///i/ca-pub-4262248775973692';
+    const boq =
+      '/_/mss/boq-content-ads-contributor/_/js/k=boq-content-ads-contributor.ContributorServingResponseClientJs.en_US.x.es5.O/d=1/m=kernel_loader';
+    const beforeSend = sentryOptions('https://key@example.test/1')?.beforeSend;
+    const caPubEvent = event([{ filename: sdk }, { filename: caPub }, { filename: caPub }, { filename: '[native code]' }]);
+    expect(isThirdPartyScriptEvent(caPubEvent)).toBe(true);
+    expect(beforeSend?.(caPubEvent, {})).toBeNull();
+    expect(isThirdPartyScriptEvent(event([{ filename: sdk }, { filename: boq }]))).toBe(true);
+    expect(isThirdPartyScriptEvent(event([{ filename: '[native code]' }]))).toBe(false);
+    expect(
+      isThirdPartyScriptEvent(
+        event([{ filename: caPub }, { filename: 'https://www.trackmyopt.com/_next/static/chunks/a.js' }])
+      )
+    ).toBe(false);
+  });
+
+  it('drops obfuscated anonymous script but keeps other anonymous errors (TRACKMYOPT-3G)', () => {
+    const anon = (fn?: string) => ({ filename: '<anonymous>', function: fn });
+    const obfuscated = event([anon(), anon('_0x36684d')], '_0x19cafa is not defined');
+    expect(isObfuscatedInjectedScriptEvent(obfuscated)).toBe(true);
+    expect(sentryOptions('https://key@example.test/1')?.beforeSend?.(obfuscated, {})).toBeNull();
+    expect(isObfuscatedInjectedScriptEvent(event([anon('render')], 'x is not defined'))).toBe(false);
+    // Playwright UtilityScript.evaluate from an automated browser (TRACKMYOPT-3S).
+    const automation = event(
+      [anon('UtilityScript.<anonymous>'), anon('UtilityScript.evaluate'), anon('eval'), anon('NodeList.forEach')],
+      "Failed to read a named property 'document' from 'Window'"
+    );
+    expect(isObfuscatedInjectedScriptEvent(automation)).toBe(true);
+    expect(
+      isObfuscatedInjectedScriptEvent(
+        event([anon('_0x36684d'), { filename: 'https://www.trackmyopt.com/_next/static/chunks/a.js' }])
+      )
+    ).toBe(false);
   });
 });
 
@@ -651,21 +710,33 @@ describe('caught browser network failures', () => {
       Promise.resolve(false)
     );
     // A caught failure during the probe is coalesced with it.
-    expect(shouldReportCaughtNetworkFailure(online)).toBe(false);
+    await expect(shouldReportCaughtNetworkFailure(online)).resolves.toBe(false);
     await expect(pending).resolves.toBe(false);
-    expect(shouldReportCaughtNetworkFailure(online)).toBe(false);
+    await expect(shouldReportCaughtNetworkFailure(online)).resolves.toBe(false);
   });
 
-  it('skips offline or hidden pages and reports the first visible failure', () => {
-    expect(
-      shouldReportCaughtNetworkFailure({ offline: true, hidden: false })
-    ).toBe(false);
-    expect(
-      shouldReportCaughtNetworkFailure({ offline: false, hidden: true })
-    ).toBe(false);
-    expect(shouldReportCaughtNetworkFailure(online)).toBe(true);
-    expect(shouldReportCaughtNetworkFailure(online)).toBe(false);
-    expect(shouldReportCaughtNetworkFailure(null)).toBe(true);
+  it('skips offline or hidden pages and reports the first visible failure while unreachable', async () => {
+    const unreachable = vi.fn(() => Promise.resolve(false));
+    await expect(
+      shouldReportCaughtNetworkFailure({ offline: true, hidden: false }, unreachable)
+    ).resolves.toBe(false);
+    await expect(
+      shouldReportCaughtNetworkFailure({ offline: false, hidden: true }, unreachable)
+    ).resolves.toBe(false);
+    expect(unreachable).not.toHaveBeenCalled();
+    await expect(shouldReportCaughtNetworkFailure(online, unreachable)).resolves.toBe(true);
+    await expect(shouldReportCaughtNetworkFailure(online, unreachable)).resolves.toBe(false);
+    await expect(shouldReportCaughtNetworkFailure(null)).resolves.toBe(true);
+  });
+
+  it('drops a transient failure when TrackMyOPT still answers (TRACKMYOPT-N)', async () => {
+    const page = { ...online, origin: 'https://www.trackmyopt.com' };
+    const reachable = vi.fn(() => Promise.resolve(true));
+    await expect(shouldReportCaughtNetworkFailure(page, reachable)).resolves.toBe(false);
+    await expect(shouldReportCaughtNetworkFailure(page, reachable)).resolves.toBe(false);
+    expect(reachable).toHaveBeenCalledWith('https://www.trackmyopt.com');
+    // Failures that keep coming while the origin answers are persistent.
+    await expect(shouldReportCaughtNetworkFailure(page, reachable)).resolves.toBe(true);
   });
 });
 
@@ -821,6 +892,31 @@ describe('Sentry grouping and expected outcomes (2026-10-19 review)', () => {
     expect(isInAppBrowserBridgeEvent(thrown)).toBe(false);
   });
 
+  it("drops Safari's frameless runtime.sendMessage tab rejection only (TRACKMYOPT-9)", () => {
+    const rejection: ErrorEvent = {
+      type: undefined,
+      exception: {
+        values: [
+          {
+            type: 'Error',
+            value: 'Invalid call to runtime.sendMessage(). Tab not found.',
+            mechanism: { type: 'auto.browser.global_handlers.onunhandledrejection', handled: false },
+          },
+        ],
+      },
+    };
+    expect(isInAppBrowserBridgeEvent(rejection)).toBe(true);
+    expect(beforeSend()?.(rejection, {})).toBeNull();
+    const withFrames = structuredClone(rejection);
+    withFrames.exception!.values![0].stacktrace = {
+      frames: [{ filename: 'https://www.trackmyopt.com/_next/static/chunks/app.js' }],
+    };
+    expect(isInAppBrowserBridgeEvent(withFrames)).toBe(false);
+    const other = structuredClone(rejection);
+    other.exception!.values![0].value = 'Invalid call to runtime.sendMessage(). Extension not found.';
+    expect(isInAppBrowserBridgeEvent(other)).toBe(false);
+  });
+
   it("drops Supabase's console report of a reused refresh token only (TRACKMYOPT-1Z)", () => {
     const authEvent = (value: string, mechanism = 'auto.core.capture_console'): ErrorEvent => ({
       type: undefined,
@@ -828,6 +924,11 @@ describe('Sentry grouping and expected outcomes (2026-10-19 review)', () => {
     });
     expect(isExpectedAuthRefreshEvent(authEvent('Invalid Refresh Token: Already Used'))).toBe(true);
     expect(isExpectedAuthRefreshEvent(authEvent('Invalid Refresh Token: Refresh Token Not Found'))).toBe(true);
+    expect(
+      isExpectedAuthRefreshEvent(
+        authEvent('Too many concurrent token refresh requests on the same session or refresh token')
+      )
+    ).toBe(true);
     expect(isExpectedAuthRefreshEvent(authEvent('Database error saving new user'))).toBe(false);
     expect(isExpectedAuthRefreshEvent(authEvent('Invalid Refresh Token: Already Used', 'generic'))).toBe(false);
   });
@@ -871,5 +972,202 @@ describe('Sentry grouping and expected outcomes (2026-10-19 review)', () => {
       filename: 'https://www.trackmyopt.com/_next/static/chunks/app.js',
     });
     expect(isForeignScriptEvent(ours)).toBe(false);
+  });
+});
+
+describe('Sentry injected tracking script and RSC stream noise (2026-10-28 review)', () => {
+  const beforeSend = () => sentryOptions('https://key@example.test/1')?.beforeSend;
+
+  it('drops the injected tracking_script.js Jsloader failure (TRACKMYOPT-2K)', () => {
+    const event: ErrorEvent = {
+      type: undefined,
+      exception: {
+        values: [
+          {
+            type: 'CustomError',
+            value: 'Jsloader error (code #0): Error while loading script https://apis.google.com/js/client.js',
+            mechanism: { type: 'auto.browser.browserapierrors.setTimeout', handled: false },
+            stacktrace: {
+              frames: [
+                { filename: 'app:///tracking_script.js', lineno: 70, colno: 278 },
+                { filename: 'app:///tracking_script.js', lineno: 68, colno: 887 },
+              ],
+            },
+          },
+        ],
+      },
+    };
+    expect(isForeignScriptEvent(event)).toBe(true);
+    expect(beforeSend()?.(event, {})).toBeNull();
+    const withOurs = structuredClone(event);
+    withOurs.exception!.values![0].stacktrace!.frames!.push({ filename: 'app:///_next/static/chunks/app.js' });
+    expect(isForeignScriptEvent(withOurs)).toBe(false);
+  });
+
+  const rscClosed = (): ErrorEvent => ({
+    type: undefined,
+    exception: {
+      values: [
+        {
+          type: 'Error',
+          value: 'Connection closed.',
+          mechanism: { type: 'auto.browser.global_handlers.onunhandledrejection', handled: false },
+          stacktrace: {
+            frames: [
+              {
+                filename:
+                  'node_modules/.pnpm/next@16.3.3_x/node_modules/next/dist/compiled/react-server-dom-turbopack/cjs/react-server-dom-turbopack-client.browser.production.js',
+                lineno: 1855,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  });
+
+  it('drops the RSC client "Connection closed." stream rejection (TRACKMYOPT-2J)', () => {
+    expect(isRscStreamClosedEvent(rscClosed())).toBe(true);
+    expect(beforeSend()?.(rscClosed(), {})).toBeNull();
+  });
+
+  it('keeps look-alikes: other messages, handled errors, and our own frames', () => {
+    const other = rscClosed();
+    other.exception!.values![0].value = 'Connection closed';
+    expect(isRscStreamClosedEvent(other)).toBe(false);
+    const handled = rscClosed();
+    handled.exception!.values![0].mechanism = { type: 'generic', handled: true };
+    expect(isRscStreamClosedEvent(handled)).toBe(false);
+    const ours = rscClosed();
+    ours.exception!.values![0].stacktrace!.frames!.push({ filename: 'app:///_next/static/chunks/app.js' });
+    expect(isRscStreamClosedEvent(ours)).toBe(false);
+    const frameless = rscClosed();
+    frameless.exception!.values![0].stacktrace = undefined;
+    expect(isRscStreamClosedEvent(frameless)).toBe(false);
+  });
+});
+
+describe('Sentry injected extension and link-scanner noise (2026-11-07 review)', () => {
+  const beforeSend = () => sentryOptions('https://public@example.ingest.sentry.io/1').beforeSend;
+
+  const foreignContentScript = (): ErrorEvent => ({
+    type: undefined,
+    exception: {
+      values: [
+        {
+          type: 'Error',
+          value: 'chrome.runtime is not available.',
+          mechanism: { type: 'auto.core.capture_console', handled: true },
+          stacktrace: {
+            frames: [
+              { filename: 'node_modules/.pnpm/@sentry+core@11.6.0/node_modules/@sentry/core/src/integrations/captureconsole.ts', lineno: 38 },
+              { filename: 'node_modules/.pnpm/@sentry+browser-utils@11.6.0/node_modules/@sentry/browser-utils/src/instrumentation/performanceObserver.ts', lineno: 245 },
+              { filename: 'node_modules/.pnpm/@sentry+core@11.6.0/node_modules/@sentry/core/src/instrument/console.ts', lineno: 86 },
+              { filename: 'app:///contentScript/inject.js', lineno: 543, function: 'sendErrorMessageToExtensionUI' },
+              { filename: 'app:///contentScript/inject.js', lineno: 522 },
+            ],
+          },
+        },
+      ],
+    },
+  });
+
+  it("drops another extension's contentScript/inject.js console error (TRACKMYOPT-2Z)", () => {
+    expect(isForeignScriptEvent(foreignContentScript())).toBe(true);
+    expect(beforeSend()?.(foreignContentScript(), {})).toBeNull();
+  });
+
+  it('keeps it when one of our bundle frames is involved, or only SDK frames remain', () => {
+    const ours = foreignContentScript();
+    ours.exception!.values![0].stacktrace!.frames!.push({ filename: 'app:///_next/static/chunks/app.js' });
+    expect(isForeignScriptEvent(ours)).toBe(false);
+    const sdkOnly = foreignContentScript();
+    sdkOnly.exception!.values![0].stacktrace!.frames = sdkOnly.exception!.values![0].stacktrace!.frames!.slice(0, 3);
+    expect(isForeignScriptEvent(sdkOnly)).toBe(false);
+  });
+
+  const walletError = (): ErrorEvent => ({
+    type: undefined,
+    exception: {
+      values: [
+        {
+          type: 'TypeError',
+          value: "undefined is not an object (evaluating 'window.ethereum.selectedAddress = undefined')",
+          mechanism: { type: 'auto.browser.global_handlers.onerror', handled: false },
+          stacktrace: {
+            frames: [{ filename: 'app:///blog/real-id-domestic-flights-international-students', lineno: 1, colno: 16 }],
+          },
+        },
+      ],
+    },
+  });
+
+  it("drops a wallet extension's inline window.ethereum error (TRACKMYOPT-2X)", () => {
+    expect(isInjectedHostNoiseEvent(walletError())).toBe(true);
+    expect(beforeSend()?.(walletError(), {})).toBeNull();
+  });
+
+  it('keeps a window.ethereum error from a bundle, or a frameless one', () => {
+    const bundled = walletError();
+    bundled.exception!.values![0].stacktrace!.frames = [{ filename: 'app:///_next/static/chunks/app.js', lineno: 1 }];
+    expect(isInjectedHostNoiseEvent(bundled)).toBe(false);
+    const frameless = walletError();
+    frameless.exception!.values![0].stacktrace = undefined;
+    expect(isInjectedHostNoiseEvent(frameless)).toBe(false);
+    const otherError = walletError();
+    otherError.exception!.values![0].value = "undefined is not an object (evaluating 'window.trackmyopt.x')";
+    expect(isInjectedHostNoiseEvent(otherError)).toBe(false);
+  });
+
+  const scannerRejection = (): ErrorEvent => ({
+    type: undefined,
+    exception: {
+      values: [
+        {
+          type: 'UnhandledRejection',
+          value:
+            'Non-Error promise rejection captured with value: Object Not Found Matching Id:4, MethodName:update, ParamCount:4',
+          mechanism: { type: 'auto.browser.global_handlers.onunhandledrejection', handled: false },
+        },
+      ],
+    },
+  });
+
+  it("drops a link scanner's frameless bridge rejection (TRACKMYOPT-2W)", () => {
+    expect(isInjectedHostNoiseEvent(scannerRejection())).toBe(true);
+    expect(beforeSend()?.(scannerRejection(), {})).toBeNull();
+  });
+
+  it('keeps other unhandled rejections and ones with our frames', () => {
+    const other = scannerRejection();
+    other.exception!.values![0].value = 'Non-Error promise rejection captured with value: Object Not Found';
+    expect(isInjectedHostNoiseEvent(other)).toBe(false);
+    const framed = scannerRejection();
+    framed.exception!.values![0].stacktrace = { frames: [{ filename: 'app:///_next/static/chunks/app.js' }] };
+    expect(isInjectedHostNoiseEvent(framed)).toBe(false);
+  });
+});
+
+describe('2026-11-13 triage', () => {
+  it("drops posthog-js's client rate-limit console message (TRACKMYOPT-38)", () => {
+    const event = (message: string): ErrorEvent => ({ type: undefined, message });
+    expect(
+      isAnalyticsTransportFailure(
+        event('[PostHog.js] This capture call is ignored due to client rate limiting.')
+      )
+    ).toBe(true);
+    expect(isAnalyticsTransportFailure(event('[PostHog.js] Something else broke'))).toBe(false);
+  });
+
+  it('drops network failures to Google analytics hosts only (TRACKMYOPT-37)', () => {
+    const failure = (value: string): ErrorEvent => ({
+      type: undefined,
+      exception: { values: [{ type: 'TypeError', value }] },
+    });
+    expect(isAnalyticsHostNetworkFailure(failure('Failed to fetch (www.google-analytics.com)'))).toBe(true);
+    expect(isAnalyticsHostNetworkFailure(failure('Load failed (www.googletagmanager.com)'))).toBe(true);
+    expect(isAnalyticsHostNetworkFailure(failure('Failed to fetch (www.trackmyopt.com)'))).toBe(false);
+    expect(isAnalyticsHostNetworkFailure(failure('Failed to fetch'))).toBe(false);
+    expect(isAnalyticsHostNetworkFailure(failure('Failed to fetch (evilgoogle-analytics.com)'))).toBe(false);
   });
 });

@@ -67,13 +67,13 @@ export default function NotGettingInterviewsPage() {
       <p>Same work, two ways of writing it:</p>
 
       <p>
-        <em>Does not count:</em> &quot;Architected 12 endpoints across authentication and CRUD.
+        <strong>Does not count:</strong> &quot;Architected 12 endpoints across authentication and CRUD.
         Increased signups 100%.&quot; Impressive to another engineer. A recruiter cannot tell which
         required skills this proves.
       </p>
 
       <p>
-        <em>Counts:</em> &quot;Built REST APIs in Python with FastAPI and PostgreSQL on AWS so
+        <strong>Counts:</strong> &quot;Built REST APIs in Python with FastAPI and PostgreSQL on AWS so
         customers could schedule email briefings without asking our team to pull data manually.&quot;
         Their words, a real stack, a reason a non-engineer understands, inside a real role.
       </p>
@@ -166,7 +166,7 @@ export default function NotGettingInterviewsPage() {
       <h2>What we are building next</h2>
       <p>
         We are wiring sponsor-aware checks and clearer resume feedback into TrackMyOPT so the tool
-        tells you <em>what is missing</em> instead of handing you a meaningless score. We also want
+        tells you <strong>what is missing</strong> instead of handing you a meaningless score. We also want
         to publish side-by-side resume breakdowns — what a recruiter actually sees in the ones that
         get calls vs the ones that do not.
       </p>
@@ -178,19 +178,19 @@ export default function NotGettingInterviewsPage() {
       <div className="not-prose mt-10 flex flex-wrap gap-3">
         <Link
           href="/features/job-tracker"
-          className="inline-flex items-center rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+          className="inline-flex h-11 items-center rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-button transition-colors hover:bg-primary-hover"
         >
           Open Job Tracker
         </Link>
         <Link
           href="/features/resume-ai"
-          className="inline-flex items-center rounded-xl border border-gray-300 px-5 py-2.5 text-sm font-semibold text-gray-900 hover:bg-gray-50 dark:border-zinc-700 dark:text-white dark:hover:bg-zinc-800"
+          className="inline-flex h-11 items-center rounded-lg border border-border bg-background px-5 text-sm font-semibold text-foreground shadow-card transition-colors hover:bg-muted"
         >
           Resume tools
         </Link>
         <Link
           href="/dashboard/career/h1b-sponsors"
-          className="inline-flex items-center rounded-xl border border-gray-300 px-5 py-2.5 text-sm font-semibold text-gray-900 hover:bg-gray-50 dark:border-zinc-700 dark:text-white dark:hover:bg-zinc-800"
+          className="inline-flex h-11 items-center rounded-lg border border-border bg-background px-5 text-sm font-semibold text-foreground shadow-card transition-colors hover:bg-muted"
         >
           H-1B sponsor search
         </Link>

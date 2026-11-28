@@ -15,6 +15,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { usePremiumStatus } from "@/lib/premium/usePremiumStatus";
 import { resolveDashboardNextStep } from "@/lib/dashboard/resolve-dashboard-next-step";
+import { isOptFilingCategory } from "@/lib/case-status/filing-category";
 import {
   captureDashboardNextStepClicked,
   captureDashboardNextStepShown,
@@ -24,6 +25,7 @@ type CaseStatusSnapshot = {
   receipt_number: string | null;
   current_status: string | null;
   last_checked_at: string | null;
+  filing_category: string | null;
 };
 
 export function DashboardNextStepCard() {
@@ -48,6 +50,7 @@ export function DashboardNextStepCard() {
             receipt_number: payload.data.receipt_number ?? null,
             current_status: payload.data.current_status ?? null,
             last_checked_at: payload.data.last_checked_at ?? null,
+            filing_category: payload.data.filing_category ?? null,
           });
         }
       } catch {
@@ -69,6 +72,7 @@ export function DashboardNextStepCard() {
       hasReceipt: Boolean(caseStatus?.receipt_number),
       lastCheckedAt: caseStatus?.last_checked_at ?? null,
       currentStatus: caseStatus?.current_status ?? null,
+      isOptCase: isOptFilingCategory(caseStatus?.filing_category),
     });
   }, [premium.isLoading, premium.isPremium, isLoading, caseStatus]);
 
@@ -101,10 +105,19 @@ export function DashboardNextStepCard() {
 
   const content = (() => {
     switch (step.state) {
+      case "after_approval":
+        return {
+          icon: BadgeCheck,
+          iconClass: "text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950",
+          title: "Approved. Set up what comes next",
+          description:
+            "Save your EAD dates, start your unemployment clock, add your job. Free.",
+          cta: "See my next steps",
+        };
       case "no_receipt":
         return {
           icon: ClipboardList,
-          iconClass: "text-blue-600 dark:text-blue-400 bg-blue-100 dark:bg-blue-900/30",
+          iconClass: "text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950",
           title: "Add your USCIS receipt",
           description:
             "Track your case in one place — Free includes manual refresh with plain-English updates; Pro adds daily auto-checks.",
@@ -113,7 +126,7 @@ export function DashboardNextStepCard() {
       case "free_upsell":
         return {
           icon: Crown,
-          iconClass: "text-purple-600 dark:text-purple-400 bg-purple-100 dark:bg-purple-900/30",
+          iconClass: "text-violet-700 dark:text-violet-300 bg-violet-50 dark:bg-violet-950",
           title: "Don't wait to refresh — get daily Pro auto-checks",
           description:
             "Your receipt is saved. Free includes manual refresh. Pro checks USCIS every morning and emails you when anything changes.",
@@ -122,7 +135,7 @@ export function DashboardNextStepCard() {
       case "status_live":
         return {
           icon: BadgeCheck,
-          iconClass: "text-emerald-600 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-900/30",
+          iconClass: "text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950",
           title: "Your case is up to date",
           description: `Last checked ${step.lastCheckedLabel}. Status: ${step.plainEnglishStatus}.`,
           cta: "View case status",
@@ -130,7 +143,7 @@ export function DashboardNextStepCard() {
       case "pro_active":
         return {
           icon: CheckCircle2,
-          iconClass: "text-emerald-600 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-900/30",
+          iconClass: "text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950",
           title: "Auto-checks on",
           description: step.lastCheckedLabel
             ? `We check USCIS daily and email you when your status changes. Last checked ${step.lastCheckedLabel}.`
@@ -143,16 +156,16 @@ export function DashboardNextStepCard() {
   const Icon = content.icon;
 
   return (
-    <Card className="p-4 sm:p-5 border-border bg-gradient-to-r from-card to-muted/30">
+    <Card className="p-4 sm:p-5 border-border bg-card border-l-[3px] border-l-primary">
       <div className="flex flex-col sm:flex-row sm:items-center gap-4">
         <div className="flex items-start gap-3 flex-1 min-w-0">
           <div
-            className={`p-2.5 rounded-lg shrink-0 ${content.iconClass}`}
+            className={`flex h-10 w-10 items-center justify-center rounded-lg shrink-0 ${content.iconClass}`}
           >
             <Icon className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground mb-1">
+            <p className="text-xs font-medium text-muted-foreground mb-1">
               Next step
             </p>
             <h2 className="text-base font-semibold text-foreground">{content.title}</h2>
@@ -172,7 +185,7 @@ export function DashboardNextStepCard() {
           variant={step.state === "free_upsell" ? "default" : "outline"}
           className={
             step.state === "free_upsell"
-              ? "bg-purple-600 hover:bg-purple-700 text-white shrink-0 w-full sm:w-auto"
+              ? "bg-violet-600 hover:bg-violet-700 text-white shrink-0 w-full sm:w-auto"
               : "shrink-0 w-full sm:w-auto"
           }
           onClick={handleClick}

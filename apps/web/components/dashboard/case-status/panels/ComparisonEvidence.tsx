@@ -20,7 +20,7 @@ export function ComparisonEvidence({
   return (
     <section
       aria-label="Comparison sources and coverage"
-      className="mt-5 rounded-xl border border-border bg-card p-4 text-xs text-muted-foreground sm:p-5"
+      className="mt-5 rounded-xl border border-border bg-card p-4 text-xs text-muted-foreground sm:p-5 shadow-card"
     >
       <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground">
         <Database
@@ -36,13 +36,13 @@ export function ComparisonEvidence({
             {evidence.includedReports.toLocaleString()}
           </dd>
         </div>
-        <div className="rounded-lg bg-muted/40 p-3">
+        <div className="rounded-lg bg-muted p-3">
           <dt>Stored reports</dt>
           <dd className="mt-1 text-xl font-semibold tabular-nums text-foreground">
             {evidence.totalReports.toLocaleString()}
           </dd>
         </div>
-        <div className="col-span-2 rounded-lg bg-muted/40 p-3 sm:col-span-1">
+        <div className="col-span-2 rounded-lg bg-muted p-3 sm:col-span-1">
           <dt>Sources</dt>
           <dd className="mt-1 text-xl font-semibold tabular-nums text-foreground">
             {evidence.sources.length}
@@ -122,8 +122,10 @@ export function ComparisonEvidence({
             {evidence.freshnessDays} days; {evidence.excludedOlderImport} absent
             from the latest import; {evidence.excludedUnknownFreshness}{' '}
             without valid refresh evidence; {evidence.duplicateIdsRemoved}{' '}
-            repeated record IDs. Missing approvals are not treated as pending
-            cases.
+            repeated record IDs
+            {evidence.crossSourceDuplicatesRemoved > 0 &&
+              `; ${evidence.crossSourceDuplicatesRemoved} Reddit posts reported by both sources, counted once`}
+            . Missing approvals are not treated as pending cases.
           </p>
           {evidence.possibleCrossSourceDuplicates > 0 && (
             <p>

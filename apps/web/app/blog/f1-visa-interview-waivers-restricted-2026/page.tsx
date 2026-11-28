@@ -1,12 +1,13 @@
 import { Metadata } from "next";
 import { BlogPostImage } from "@/components/blog/BlogPostImage";
 import Link from "next/link";
-import { Clock, ArrowRight, AlertTriangle, Calendar, Plane } from "lucide-react";
+import { Clock, AlertTriangle, Calendar, Plane } from "lucide-react";
 import { RelatedPosts } from "@/components/blog/RelatedPosts";
 import { getRelatedPostsForSlug } from "@/lib/blog/related-posts";
 import { BlogPostSchema } from "@/components/blog/BlogPostSchema";
 import { AuthorBio } from "@/components/blog/AuthorBio";
 import { BreadcrumbSchema } from "@/components/BreadcrumbSchema";
+import { BlogProductCTA } from "@/components/blog/BlogProductCTA";
 
 export const metadata: Metadata = {
     title: "F-1 Visa Interview Waivers Restricted in 2026: Plan Your Travel | TrackMyOPT",
@@ -71,10 +72,6 @@ export default function InterviewWaiverPage() {
             />
 
             <header className="mb-10 text-center">
-                <div className="flex items-center justify-center gap-2 text-sm text-primary font-semibold mb-4">
-                    <span className="bg-primary/10 text-primary px-3 py-1 rounded-full">Travel Update</span>
-                    <span className="bg-primary/10 text-primary px-3 py-1 rounded-full">Consular Processing</span>
-                </div>
                 <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white leading-tight mb-6">
                     F-1 Visa Renewals in 2026: Why You Now Need an In-Person Interview
                 </h1>
@@ -82,13 +79,15 @@ export default function InterviewWaiverPage() {
                     The era of easy drop-box renewals is ending. The State Department has severely restricted interview waivers. Here is what you need to know before traveling.
                 </p>
                 <div className="mt-6 flex items-center justify-center gap-4 text-sm text-gray-500 dark:text-gray-400">
+                    <span>Travel Update · Consular Processing</span>
+                    <span>•</span>
                     <span className="flex items-center gap-1"><Clock className="w-4 h-4" /> 6 min read</span>
                     <span>•</span>
                     <span>July 15, 2026</span>
                 </div>
             </header>
 
-            <div className="relative w-full h-[400px] md:h-[500px] rounded-2xl overflow-hidden mb-12 shadow-xl">
+            <div className="relative w-full h-[400px] md:h-[500px] rounded-xl overflow-hidden mb-12 border border-border shadow-card">
                 <BlogPostImage src="/blog/f1-visa-interview-waivers-restricted-2026.png" alt="Exterior of a US Embassy or Consulate building" className="w-full h-full object-cover" sizes="(max-width: 768px) 100vw, 768px" priority />
             </div>
 
@@ -100,15 +99,17 @@ export default function InterviewWaiverPage() {
                     Following policy updates rolled out in late 2025 and early 2026, the U.S. State Department has severely restricted the eligibility criteria for nonimmigrant visa interview waivers (commonly known as drop-box appointments). 
                 </p>
 
-                <div className="bg-amber-50 dark:bg-amber-900/20 border-l-4 border-amber-500 p-6 my-8 rounded-r-xl">
+                <div className="bg-amber-50 dark:bg-amber-950 border-l-4 border-l-amber-500 p-6 my-8 rounded-r-xl">
                     <h3 className="text-amber-800 dark:text-amber-300 m-0 mb-2 flex items-center gap-2">
                         <AlertTriangle className="w-5 h-5" />
                         The Bottom Line
                     </h3>
-                    <p className="text-amber-900 dark:text-amber-200/80 m-0">
+                    <p className="text-amber-900 dark:text-amber-200 m-0">
                         Most F-1 and J-1 students applying for a visa renewal will now be required to attend an <strong>in-person interview</strong> at the U.S. consulate or embassy. You can no longer bank on simply mailing in your documents.
                     </p>
                 </div>
+
+                <BlogProductCTA variant="dashboard" sourcePage="/blog/f1-visa-interview-waivers-restricted-2026" placement="top" />
 
                 <h2>Why the Change?</h2>
                 <p>
@@ -121,14 +122,14 @@ export default function InterviewWaiverPage() {
                 </p>
 
                 <div className="grid sm:grid-cols-2 gap-6 my-8 not-prose">
-                    <div className="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 p-6 rounded-xl shadow-sm">
+                    <div className="border border-border p-6 rounded-xl bg-card shadow-card">
                         <Calendar className="w-8 h-8 text-blue-600 mb-4" />
                         <h3 className="font-bold text-lg mb-2">Longer Wait Times</h3>
                         <p className="text-gray-600 dark:text-gray-400 text-sm">
                             Because thousands of applicants are now forced into the in-person interview queue, appointment wait times at consulates in countries like India, China, and Brazil have spiked dramatically.
                         </p>
                     </div>
-                    <div className="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 p-6 rounded-xl shadow-sm">
+                    <div className="border border-border p-6 rounded-xl bg-card shadow-card">
                         <Plane className="w-8 h-8 text-blue-600 mb-4" />
                         <h3 className="font-bold text-lg mb-2">Extended Trips Required</h3>
                         <p className="text-gray-600 dark:text-gray-400 text-sm">
@@ -144,21 +145,13 @@ export default function InterviewWaiverPage() {
                     <li><strong>Gather Strong Documentation:</strong> In-person interviews mean higher scrutiny. Bring your valid EAD card, a recent employment verification letter, your I-20 endorsed for travel, and paystubs to prove you are legitimately employed on OPT.</li>
                 </ol>
 
-                <div className="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-2xl p-8 text-white my-12 shadow-xl">
-                    <h3 className="text-2xl font-bold text-white mb-4 mt-0">Track Your OPT Compliance</h3>
-                    <p className="text-blue-100 mb-6 text-lg">
-                        Don't let a travel delay cost you your OPT status. Use TrackMyOPT to monitor your unemployment days and critical deadlines.
-                    </p>
-                    <Link href="/login" className="inline-flex items-center gap-2 bg-white text-blue-700 px-6 py-3 rounded-xl font-bold hover:bg-blue-50 transition-colors">
-                        Get Started <ArrowRight className="w-5 h-5" />
-                    </Link>
-                </div>
+                <BlogProductCTA variant="dashboard" sourcePage="/blog/f1-visa-interview-waivers-restricted-2026" placement="bottom" />
 
                 <section className="mb-12 mt-12 not-prose">
                     <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">Frequently Asked Questions</h2>
                     <div className="space-y-4">
                         {faqItems.map((faq, i) => (
-                            <div key={i} className="p-5 bg-gray-50 dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800" itemScope itemType="https://schema.org/Question">
+                            <div key={i} className="border p-5 rounded-xl border-border bg-card shadow-card" itemScope itemType="https://schema.org/Question">
                                 <h3 className="font-bold text-gray-900 dark:text-white mb-2" itemProp="name">{faq.question}</h3>
                                 <div itemScope itemType="https://schema.org/Answer" itemProp="acceptedAnswer">
                                     <p className="text-gray-600 dark:text-gray-400 text-sm" itemProp="text">{faq.answer}</p>

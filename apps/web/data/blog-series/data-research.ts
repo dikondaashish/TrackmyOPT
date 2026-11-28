@@ -1,4 +1,5 @@
 import { defineArticle, source } from './shared';
+import { communityTimelinesNovember2026 } from './community-timelines-november-2026';
 
 const communitySources = [
   {
@@ -11,10 +12,13 @@ const communitySources = [
 ];
 
 export const dataResearchArticles = [
+  communityTimelinesNovember2026,
   defineArticle({
     slug: 'monthly-opt-ead-processing-times-receipt-date',
+    hub: 'processing-times',
     title:
-      'Monthly OPT EAD Processing Times by Receipt Date: TrackMyOPT Community Data',
+      'OPT EAD Processing Times by Receipt Month: August 2026 Community Snapshot',
+    seoTitle: 'OPT Processing Times by Receipt Month (August 2026 Data)',
     description:
       'A transparent August 2026 snapshot of anonymized community timelines, grouped by receipt month—with sample sizes, filters, and the limits of self-reported data.',
     category: 'TrackMyOPT Data',
@@ -110,6 +114,7 @@ export const dataResearchArticles = [
   }),
   defineArticle({
     slug: 'opt-premium-processing-real-case-timelines-2026',
+    hub: 'processing-times',
     title:
       'OPT Premium Processing: Approval, Card Production, and Delivery Times from Real 2026 Cases',
     description:

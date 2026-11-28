@@ -1,12 +1,13 @@
 import { Metadata } from "next";
 import { BlogPostImage } from "@/components/blog/BlogPostImage";
 import Link from "next/link";
-import { Clock, ArrowRight, AlertTriangle, FileText, CheckCircle, Download, ShieldCheck, XCircle } from "lucide-react";
+import { Clock, AlertTriangle, CheckCircle, ShieldCheck, XCircle } from "lucide-react";
 import { RelatedPosts } from "@/components/blog/RelatedPosts";
 import { getRelatedPostsForSlug } from "@/lib/blog/related-posts";
 import { BlogPostSchema } from "@/components/blog/BlogPostSchema";
 import { BreadcrumbSchema } from "@/components/BreadcrumbSchema";
 import { AuthorBio } from "@/components/blog/AuthorBio";
+import { BlogProductCTA } from "@/components/blog/BlogProductCTA";
 
 export const metadata: Metadata = {
     title: "Form I-9 Complete Guide: What It Is, Who Needs It & How to Fill It Out (2026)",
@@ -63,7 +64,8 @@ export default function FormI9GuidePage() {
 
             <header className="mb-12">
                 <div className="flex items-center gap-3 mb-4">
-                    <span className="inline-flex items-center px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-xs font-semibold">Immigration Forms</span>
+                    <span className="text-sm text-gray-500 dark:text-gray-400">Immigration Forms</span>
+                    <span className="text-sm text-gray-400 dark:text-gray-500" aria-hidden="true">·</span>
                     <span className="text-sm text-gray-500 flex items-center gap-1"><Clock className="w-3.5 h-3.5" />10 min read</span>
                 </div>
                 <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
@@ -75,7 +77,7 @@ export default function FormI9GuidePage() {
                 <div className="mt-6 text-sm text-gray-500">Published: February 23, 2026 • Written by Vinay Kumar</div>
             </header>
 
-            <div className="relative w-full h-[400px] rounded-2xl overflow-hidden mb-12 shadow-lg border border-gray-200 dark:border-zinc-800">
+            <div className="relative w-full h-[400px] rounded-xl overflow-hidden mb-12 border border-border shadow-card">
                 <BlogPostImage src="/blog/form-i9.png" alt="Form I-9 Employment Eligibility Verification on a corporate desk with a US passport" className="object-cover" sizes="(max-width: 768px) 100vw, 768px" priority />
             </div>
             <figcaption className="mt-3 mb-12 text-center text-sm text-gray-500 dark:text-gray-400">
@@ -83,7 +85,7 @@ export default function FormI9GuidePage() {
             </figcaption>
 
             {/* TL;DR */}
-            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 border border-blue-200 dark:border-blue-800 rounded-2xl p-6 mb-10">
+            <div className="border rounded-xl p-6 mb-10 border-primary-muted bg-primary-soft">
                 <p className="text-sm font-semibold text-blue-600 dark:text-blue-400 mb-2">TL;DR / The Bottom Line</p>
                 <p className="text-lg text-gray-800 dark:text-gray-200 leading-relaxed font-medium">
                     Form I-9 is a federally-mandated form that every US employer must complete for every new hire. It verifies the employee&apos;s identity and work authorization. For OPT students, your EAD card (Form I-766) + passport is the standard combination. It must be completed within 3 business days of starting work.
@@ -91,9 +93,8 @@ export default function FormI9GuidePage() {
             </div>
 
             {/* Table of Contents */}
-            <div className="bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-xl p-6 mb-12">
-                <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-                    <FileText className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+            <div className="border border-border rounded-xl p-6 mb-12 bg-surface">
+                <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4">
                     Table of Contents
                 </h2>
                 <ol className="space-y-2 text-sm text-blue-600 dark:text-blue-400">
@@ -110,6 +111,8 @@ export default function FormI9GuidePage() {
             </div>
 
             {/* Section 1 */}
+            <BlogProductCTA variant="e-verify" sourcePage="/blog/form-i9-complete-guide" placement="top" />
+
             <section id="what-is-i9" className="mb-12">
                 <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">1. What Is Form I-9?</h2>
                 <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
@@ -118,7 +121,7 @@ export default function FormI9GuidePage() {
                 <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
                     Every employer in the United States — private companies, nonprofits, government agencies, and universities — must use Form I-9 to verify that <strong>every person they hire for pay after November 6, 1986</strong> is legally authorized to work in the United States.
                 </p>
-                <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-xl p-5 mb-4">
+                <div className="border-l-4 border-l-amber-500 bg-amber-50 dark:bg-amber-950 rounded-r-xl p-5 mb-4">
                     <div className="flex gap-3">
                         <AlertTriangle className="w-5 h-5 text-yellow-600 dark:text-yellow-400 shrink-0 mt-0.5" />
                         <div>
@@ -147,8 +150,8 @@ export default function FormI9GuidePage() {
                         { title: "H-1B, L-1, O-1 Workers", desc: "All nonimmigrant visa holders authorized to work" },
                         { title: "J-1 Exchange Visitors", desc: "J-1 scholars and researchers with work authorization" },
                     ].map((item) => (
-                        <div key={item.title} className="flex gap-3 p-4 bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl">
-                            <CheckCircle className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
+                        <div key={item.title} className="border flex gap-3 p-4 border-border rounded-xl bg-card shadow-card">
+                            <CheckCircle className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
                             <div>
                                 <p className="font-semibold text-gray-900 dark:text-white text-sm">{item.title}</p>
                                 <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{item.desc}</p>
@@ -177,8 +180,8 @@ export default function FormI9GuidePage() {
                         </ul>
                     </div>
 
-                    <div className="border border-green-200 dark:border-green-800 rounded-xl p-6">
-                        <h3 className="text-xl font-bold text-green-700 dark:text-green-400 mb-3">Section 2: Employer Review and Verification</h3>
+                    <div className="border border-emerald-200 dark:border-emerald-800 rounded-xl p-6">
+                        <h3 className="text-xl font-bold text-emerald-700 dark:text-emerald-400 mb-3">Section 2: Employer Review and Verification</h3>
                         <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-3"><strong>Completed by:</strong> The employer or their authorized representative. <strong>Deadline:</strong> Within 3 business days of the employee&apos;s first day of work.</p>
                         <p className="text-gray-700 dark:text-gray-300 leading-relaxed">The employer physically examines the original documents the employee presents. The employer records the document title, issuing authority, document number, and expiration date in Section 2. The employer then signs and dates the form, attesting that the documents appeared genuine and related to the employee.</p>
                     </div>
@@ -198,7 +201,7 @@ export default function FormI9GuidePage() {
                     Employees must present <strong>original, unexpired</strong> documents. They may choose to present either <strong>one List A document</strong> OR <strong>one List B + one List C document</strong>.
                 </p>
                 <div className="grid sm:grid-cols-3 gap-4 mb-6">
-                    <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-5">
+                    <div className="border rounded-xl p-5 border-primary-muted bg-primary-soft">
                         <h3 className="text-base font-bold text-blue-800 dark:text-blue-300 mb-3">List A — Identity + Work Auth</h3>
                         <ul className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
                             <li>• U.S. Passport or Passport Card</li>
@@ -208,8 +211,8 @@ export default function FormI9GuidePage() {
                             <li>• Passport from a Federated State of Micronesia or the Marshall Islands with I-94</li>
                         </ul>
                     </div>
-                    <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-xl p-5">
-                        <h3 className="text-base font-bold text-green-800 dark:text-green-300 mb-3">List B — Identity Only</h3>
+                    <div className="bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 rounded-xl p-5">
+                        <h3 className="text-base font-bold text-emerald-800 dark:text-emerald-300 mb-3">List B — Identity Only</h3>
                         <ul className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
                             <li>• State driver&apos;s license</li>
                             <li>• ID card issued by state/local government</li>
@@ -219,7 +222,7 @@ export default function FormI9GuidePage() {
                             <li>• Native American tribal document</li>
                         </ul>
                     </div>
-                    <div className="bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800 rounded-xl p-5">
+                    <div className="bg-purple-50 dark:bg-purple-950 border border-purple-200 dark:border-purple-800 rounded-xl p-5">
                         <h3 className="text-base font-bold text-purple-800 dark:text-purple-300 mb-3">List C — Work Auth Only</h3>
                         <ul className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
                             <li>• Social Security Account Number card</li>
@@ -231,7 +234,7 @@ export default function FormI9GuidePage() {
                         </ul>
                     </div>
                 </div>
-                <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-xl p-5">
+                <div className="border-l-4 border-l-amber-500 bg-amber-50 dark:bg-amber-950 rounded-r-xl p-5">
                     <div className="flex gap-3">
                         <AlertTriangle className="w-5 h-5 text-yellow-600 shrink-0 mt-0.5" />
                         <p className="text-sm text-yellow-800 dark:text-yellow-300">Employers <strong>cannot</strong> specify which documents an employee must present, as long as the documents are on the accepted list. Requiring specific documents (e.g., demanding a green card from a non-citizen) is discriminatory and violates federal law (8 U.S.C. § 1324b).</p>
@@ -247,13 +250,13 @@ export default function FormI9GuidePage() {
                 </p>
                 <div className="space-y-4 mb-8">
                     {[
-                        { step: "01", title: "Section 1 — Choose the correct box", desc: "Select 'A noncitizen authorized to work until...' Enter the expiration date printed on your EAD card and your USCIS number (10-digit number on the front of your EAD card)." },
-                        { step: "02", title: "Documents to bring on Day 1 or Day 3", desc: "Bring your EAD card (Form I-766). This alone satisfies both the identity AND work authorization requirement as a single List A document. You do NOT need your passport additionally, though you may also bring your passport + I-94 as an alternative." },
-                        { step: "03", title: "Your employer examines the originals in person", desc: "The employer must physically look at the original document(s). Photocopies or scans are not acceptable for verification (remote verification rules apply separately — see Section 7)." },
-                        { step: "04", title: "STEM OPT Re-verification (Section 3)", desc: "When you transition from standard 12-month OPT to the 24-month STEM OPT extension, you will receive a new EAD card. Your employer MUST complete Section 3 of the I-9 using your new EAD card details before your old EAD expires." },
-                        { step: "05", title: "Keep a copy for your records", desc: "Although employers are required to retain the I-9, you should also keep a personal copy for your own compliance records. TrackMyOPT can help you track when your re-verification is due." },
+                        { step: "1", title: "Section 1 — Choose the correct box", desc: "Select 'A noncitizen authorized to work until...' Enter the expiration date printed on your EAD card and your USCIS number (10-digit number on the front of your EAD card)." },
+                        { step: "2", title: "Documents to bring on Day 1 or Day 3", desc: "Bring your EAD card (Form I-766). This alone satisfies both the identity AND work authorization requirement as a single List A document. You do NOT need your passport additionally, though you may also bring your passport + I-94 as an alternative." },
+                        { step: "3", title: "Your employer examines the originals in person", desc: "The employer must physically look at the original document(s). Photocopies or scans are not acceptable for verification (remote verification rules apply separately — see Section 7)." },
+                        { step: "4", title: "STEM OPT Re-verification (Section 3)", desc: "When you transition from standard 12-month OPT to the 24-month STEM OPT extension, you will receive a new EAD card. Your employer MUST complete Section 3 of the I-9 using your new EAD card details before your old EAD expires." },
+                        { step: "5", title: "Keep a copy for your records", desc: "Although employers are required to retain the I-9, you should also keep a personal copy for your own compliance records. TrackMyOPT can help you track when your re-verification is due." },
                     ].map((item) => (
-                        <div key={item.step} className="flex gap-4 p-5 bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl">
+                        <div key={item.step} className="border flex gap-4 p-5 border-border rounded-xl bg-card shadow-card">
                             <div className="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm shrink-0">{item.step}</div>
                             <div>
                                 <p className="font-semibold text-gray-900 dark:text-white mb-1">{item.title}</p>
@@ -262,7 +265,7 @@ export default function FormI9GuidePage() {
                         </div>
                     ))}
                 </div>
-                <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-5">
+                <div className="border rounded-xl p-5 border-primary-muted bg-primary-soft">
                     <div className="flex gap-3">
                         <ShieldCheck className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
                         <div>
@@ -276,34 +279,34 @@ export default function FormI9GuidePage() {
             {/* Section 6 */}
             <section id="deadlines" className="mb-12">
                 <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">6. Deadlines & Retention Requirements</h2>
-                <div className="overflow-x-auto mb-6">
+                <div className="overflow-x-auto mb-6 surface-card [&>table]:border-hidden [&>table]:my-0">
                     <table className="w-full text-sm border-collapse">
                         <thead>
-                            <tr className="bg-gray-100 dark:bg-zinc-800">
-                                <th className="text-left p-4 border border-gray-200 dark:border-zinc-700 font-semibold text-gray-900 dark:text-white">Requirement</th>
-                                <th className="text-left p-4 border border-gray-200 dark:border-zinc-700 font-semibold text-gray-900 dark:text-white">Deadline</th>
+                            <tr className="bg-surface-strong">
+                                <th className="text-left p-4 border border-border font-semibold text-gray-900 dark:text-white">Requirement</th>
+                                <th className="text-left p-4 border border-border font-semibold text-gray-900 dark:text-white">Deadline</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-gray-100 dark:divide-zinc-800">
                             <tr>
-                                <td className="p-4 border border-gray-200 dark:border-zinc-700 text-gray-700 dark:text-gray-300">Section 1 completion</td>
-                                <td className="p-4 border border-gray-200 dark:border-zinc-700 text-gray-700 dark:text-gray-300 font-medium">No later than the first day of employment</td>
+                                <td className="p-4 border border-border text-gray-700 dark:text-gray-300">Section 1 completion</td>
+                                <td className="p-4 border border-border text-gray-700 dark:text-gray-300 font-medium">No later than the first day of employment</td>
                             </tr>
                             <tr>
-                                <td className="p-4 border border-gray-200 dark:border-zinc-700 text-gray-700 dark:text-gray-300">Section 2 completion</td>
-                                <td className="p-4 border border-gray-200 dark:border-zinc-700 text-gray-700 dark:text-gray-300 font-medium">Within 3 business days of the first day of work</td>
+                                <td className="p-4 border border-border text-gray-700 dark:text-gray-300">Section 2 completion</td>
+                                <td className="p-4 border border-border text-gray-700 dark:text-gray-300 font-medium">Within 3 business days of the first day of work</td>
                             </tr>
                             <tr>
-                                <td className="p-4 border border-gray-200 dark:border-zinc-700 text-gray-700 dark:text-gray-300">Re-verification (Section 3)</td>
-                                <td className="p-4 border border-gray-200 dark:border-zinc-700 text-gray-700 dark:text-gray-300 font-medium">Before the employee&apos;s current authorization expires</td>
+                                <td className="p-4 border border-border text-gray-700 dark:text-gray-300">Re-verification (Section 3)</td>
+                                <td className="p-4 border border-border text-gray-700 dark:text-gray-300 font-medium">Before the employee&apos;s current authorization expires</td>
                             </tr>
                             <tr>
-                                <td className="p-4 border border-gray-200 dark:border-zinc-700 text-gray-700 dark:text-gray-300">Employer document retention (active employee)</td>
-                                <td className="p-4 border border-gray-200 dark:border-zinc-700 text-gray-700 dark:text-gray-300 font-medium">Duration of employment</td>
+                                <td className="p-4 border border-border text-gray-700 dark:text-gray-300">Employer document retention (active employee)</td>
+                                <td className="p-4 border border-border text-gray-700 dark:text-gray-300 font-medium">Duration of employment</td>
                             </tr>
                             <tr>
-                                <td className="p-4 border border-gray-200 dark:border-zinc-700 text-gray-700 dark:text-gray-300">Employer document retention (after termination)</td>
-                                <td className="p-4 border border-gray-200 dark:border-zinc-700 text-gray-700 dark:text-gray-300 font-medium">Longer of: 3 years from hire date OR 1 year from termination</td>
+                                <td className="p-4 border border-border text-gray-700 dark:text-gray-300">Employer document retention (after termination)</td>
+                                <td className="p-4 border border-border text-gray-700 dark:text-gray-300 font-medium">Longer of: 3 years from hire date OR 1 year from termination</td>
                             </tr>
                         </tbody>
                     </table>
@@ -318,15 +321,15 @@ export default function FormI9GuidePage() {
                 </p>
                 <ul className="space-y-3 mb-6">
                     <li className="flex gap-3 text-gray-700 dark:text-gray-300">
-                        <CheckCircle className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
+                        <CheckCircle className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
                         <span>Employers who are enrolled in <strong>E-Verify</strong> may use the <strong>E-Verify Identity Document Examination (IDEx)</strong> procedure to examine documents remotely via video call</span>
                     </li>
                     <li className="flex gap-3 text-gray-700 dark:text-gray-300">
-                        <CheckCircle className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
+                        <CheckCircle className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
                         <span>The employee must upload images of their documents and participate in a live video session with an authorized HR representative</span>
                     </li>
                     <li className="flex gap-3 text-gray-700 dark:text-gray-300">
-                        <CheckCircle className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
+                        <CheckCircle className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
                         <span>Employers not enrolled in E-Verify must continue to physically examine original documents in person (or use an authorized representative to do so on-site)</span>
                     </li>
                 </ul>
@@ -349,7 +352,7 @@ export default function FormI9GuidePage() {
                     ].map((item, i) => (
                         <div key={i} className="border border-red-200 dark:border-red-900 rounded-xl p-5">
                             <p className="font-semibold text-red-700 dark:text-red-400 mb-2 flex items-center gap-1.5"><XCircle className="w-4 h-4" /> Mistake: {item.mistake}</p>
-                            <p className="text-sm text-gray-700 dark:text-gray-300 flex items-start gap-1.5"><CheckCircle className="w-4 h-4 text-green-500 shrink-0 mt-0.5" /> <span><strong>Fix:</strong> {item.fix}</span></p>
+                            <p className="text-sm text-gray-700 dark:text-gray-300 flex items-start gap-1.5"><CheckCircle className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" /> <span><strong>Fix:</strong> {item.fix}</span></p>
                         </div>
                     ))}
                 </div>
@@ -373,20 +376,11 @@ export default function FormI9GuidePage() {
             <AuthorBio />
 
             {/* CTA */}
-            <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl p-8 text-white text-center">
-                <h2 className="text-2xl font-bold mb-3">Track Your OPT Compliance Deadlines Automatically</h2>
-                <p className="text-blue-100 mb-6 max-w-2xl mx-auto">
-                    Never miss an I-9 re-verification deadline again. TrackMyOPT automatically alerts you when your EAD is expiring, when you need a STEM OPT extension, and when your employer needs to complete Section 3.
-                </p>
-                <Link href="/login" className="inline-flex items-center gap-2 bg-white text-blue-700 font-semibold px-6 py-3 rounded-xl hover:bg-blue-50 transition-colors">
-                    Get Free OPT Alerts <ArrowRight className="w-4 h-4" />
-                </Link>
-            </div>
+            <BlogProductCTA variant="e-verify" sourcePage="/blog/form-i9-complete-guide" placement="bottom" />
 
             {/* Official Sources */}
-            <div className="mt-12 p-6 bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-xl">
-                <h3 className="text-base font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-                    <Download className="w-4 h-4 text-blue-600" />
+            <div className="border mt-12 p-6 border-border rounded-xl bg-surface">
+                <h3 className="text-base font-bold text-gray-900 dark:text-white mb-4">
                     Official Resources & Sources
                 </h3>
                 <ul className="space-y-2 text-sm">

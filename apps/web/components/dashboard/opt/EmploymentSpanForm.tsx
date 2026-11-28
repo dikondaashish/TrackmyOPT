@@ -100,7 +100,7 @@ export function EmploymentSpanForm({
             onChange={(event) => onEmployerDomainChange(event.target.value)}
             aria-describedby={`${websiteId}-help`}
             placeholder="example.com"
-            className="w-full min-h-11 px-3 py-2 text-sm border border-border rounded-md bg-background"
+            className="w-full max-md:min-h-11 px-3 py-2 text-sm border border-border rounded-md bg-background"
           />
           <p
             id={`${websiteId}-help`}
@@ -134,7 +134,7 @@ export function EmploymentSpanForm({
           type="button"
           onClick={onSubmit}
           disabled={saving}
-          className="px-3 py-1.5 text-xs font-medium bg-primary text-primary-foreground rounded-md hover:bg-primary/90 disabled:opacity-60"
+          className="px-3 py-1.5 text-xs font-medium bg-primary text-primary-foreground rounded-md hover:bg-primary-hover disabled:opacity-60"
         >
           {saving ? 'Saving...' : submitLabel}
         </button>

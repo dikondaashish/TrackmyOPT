@@ -5,6 +5,7 @@ import {
   Logger,
   Optional,
   OnModuleDestroy,
+  OnApplicationBootstrap,
   OnModuleInit,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
@@ -18,6 +19,7 @@ import {
 import { EmployerMatchService } from './employer-match.service';
 import { JobVisaSignalService } from './job-visa-signal.service';
 import {
+  AMBIGUOUS_EMPTY_RESPONSE,
   planListingReconciliation,
   type PersistedJobListing,
 } from './job-listing-reconciliation';
@@ -86,7 +88,9 @@ type IncrementalJobStore = JobDataStore &
 const STAGE_WATCHDOG_INTERVAL_MS = 60_000;
 
 @Injectable()
-export class JobBoardService implements OnModuleInit, OnModuleDestroy {
+export class JobBoardService
+  implements OnModuleInit, OnApplicationBootstrap, OnModuleDestroy
+{
   private readonly logger = new Logger(JobBoardService.name);
   private readonly supabase: SupabaseClient;
   private readonly schedulerRuns: SupabaseSchedulerRunStore;
@@ -166,6 +170,21 @@ export class JobBoardService implements OnModuleInit, OnModuleDestroy {
     // or resume while this process is being inspected/restarted.
     await Promise.all([this.queue.pause(), this.slowQueue.pause()]);
     this.logger.warn('Job-board Bull queues paused by boot safety guard');
+  }
+
+  /**
+   * Builds the shared filter options right after boot, so the first visitor
+   * after a deploy does not wait for the slow scans behind them.
+   */
+  onApplicationBootstrap() {
+    if (process.env.NODE_ENV === 'test') return;
+    this.jobStore.listJobFacets().catch((error: unknown) => {
+      this.logger.warn(
+        `Job board filter options warm-up failed: ${
+          error instanceof Error ? error.message : String(error)
+        }`,
+      );
+    });
   }
 
   /** Bull job keys must never be evicted; report any other policy loudly. */
@@ -997,6 +1016,38 @@ export class JobBoardService implements OnModuleInit, OnModuleDestroy {
       : null;
   }
 
+  /**
+   * True when this source's latest finished run before the current one also
+   * saw an empty board: it failed only on the empty-response guard, or it
+   * succeeded with no US jobs. A second empty response in a row is then
+   * authoritative, so the listings can go stale and later be removed
+   * (TRACKMYOPT-27). A retry within the same run never confirms itself.
+   */
+  private async previousRunReturnedEmptyBoard(
+    sourceId: string,
+    runStartedAt?: string,
+  ): Promise<boolean> {
+    let query = this.supabase
+      .from('ingestion_audit_log')
+      .select('status,error_message,jobs_found')
+      .eq('source_id', sourceId)
+      .in('status', ['succeeded', 'failed']);
+    if (runStartedAt) query = query.lt('run_at', runStartedAt);
+    const { data, error } = await query
+      .order('run_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (error) throw new Error('Could not read the previous source audit');
+    const previous = data as {
+      status: string;
+      error_message: string | null;
+      jobs_found: number | null;
+    } | null;
+    if (!previous) return false;
+    if (previous.status === 'succeeded') return previous.jobs_found === 0;
+    return (previous.error_message ?? '').startsWith(AMBIGUOUS_EMPTY_RESPONSE);
+  }
+
   private async persistSourceJobs(
     source: AtsSource,
     scraped: ScrapedAtsJob[],
@@ -1040,11 +1091,23 @@ export class JobBoardService implements OnModuleInit, OnModuleDestroy {
     const existingByExternalId = new Map(
       persistedStoreJobs.map((job) => [job.externalJobId, job]),
     );
+    const confirmedEmpty =
+      responseComplete &&
+      ids.length === 0 &&
+      outsideUs.size === 0 &&
+      persistedJobs.some((job) => job.listing_status !== 'removed') &&
+      (await this.runStage(source.id, 'empty-board-check', () =>
+        this.previousRunReturnedEmptyBoard(source.id, runStartedAt),
+      ));
     const reconciliation = planListingReconciliation(persistedJobs, ids, {
       complete: responseComplete,
       runStartedAt,
       nonEmptyResponse: outsideUs.size > 0,
+      confirmedEmpty,
     });
+    // An empty list is authoritative once the plan accepted it.
+    const allowEmpty =
+      ids.length === 0 && (outsideUs.size > 0 || confirmedEmpty);
     const now = new Date().toISOString();
     const records = buildJobStoreRecords(
       source,
@@ -1078,7 +1141,11 @@ export class JobBoardService implements OnModuleInit, OnModuleDestroy {
     if (responseComplete) {
       committed =
         (await this.runStage(source.id, 'store-reconcile', () =>
-          this.jobStore.reconcileSource(source.id, ids, runStartedAt),
+          allowEmpty
+            ? this.jobStore.reconcileSource(source.id, ids, runStartedAt, {
+                allowEmpty: true,
+              })
+            : this.jobStore.reconcileSource(source.id, ids, runStartedAt),
         )) || undefined;
     }
     const employerMatchIds = await this.runStage(

@@ -1,8 +1,9 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Clock, ArrowRight, AlertTriangle, ShieldCheck } from "lucide-react";
+import { Clock, ArrowRight, AlertTriangle } from "lucide-react";
 import { BlogPostSchema } from "@/components/blog/BlogPostSchema";
+import { BlogProductCTA } from "@/components/blog/BlogProductCTA";
 
 export const metadata: Metadata = {
     title: "Renewing Your F-1 Visa Stamp While on OPT (2026 Guide) | TrackMyOPT",
@@ -46,24 +47,22 @@ export default function RenewF1VisaPage() {
             />
 
             <header className="mb-10 text-center">
-                <div className="flex items-center justify-center gap-2 text-sm text-primary font-semibold mb-4">
-                    <span className="bg-primary/10 text-primary px-3 py-1 rounded-full">Travel</span>
-                    <span className="bg-primary/10 text-primary px-3 py-1 rounded-full">Visa Renewal</span>
-                </div>
                 <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white leading-tight mb-6">
                     Renewing Your F-1 Visa Stamp While on OPT (2026 Guide)
                 </h1>
                 <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
                     Your F-1 visa stamp has expired, but you want to visit home while working on OPT. Here is exactly what you need to know about renewing your visa abroad, and the risks involved.
                 </p>
-                <div className="mt-6 flex items-center justify-center gap-4 text-sm text-gray-500 dark:text-gray-400">
+                <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-sm text-gray-500 dark:text-gray-400">
+                    <span>Travel · Visa Renewal</span>
+                    <span>•</span>
                     <span className="flex items-center gap-1"><Clock className="w-4 h-4" /> 9 min read</span>
                     <span>•</span>
                     <span>Updated July 12, 2026</span>
                 </div>
             </header>
 
-            <div className="relative w-full h-[400px] md:h-[500px] rounded-2xl overflow-hidden mb-12 shadow-xl">
+            <div className="relative w-full h-[400px] md:h-[500px] rounded-xl overflow-hidden mb-12 border border-border shadow-card">
                 <Image
                     src="/blog/renewing-f1-visa-on-opt.png"
                     alt="Passport with a US visa stamp next to a DS-160 confirmation page and an EAD card"
@@ -78,6 +77,8 @@ export default function RenewF1VisaPage() {
                     It is a common scenario: You are in the middle of your OPT or STEM OPT, working a great job, but your F-1 visa stamp (the sticker in your passport) has expired. You want to travel to your home country for a vacation, but to re-enter the US, you will need to apply for a brand new F-1 visa stamp at a US embassy abroad. Is it safe to do this?
                 </p>
 
+                <BlogProductCTA variant="dashboard" sourcePage="/blog/renewing-f1-visa-on-opt" placement="top" />
+
                 <h2 className="text-2xl font-bold mt-12 mb-6">Can You Renew an F-1 Visa While on OPT?</h2>
                 <p>
                     <strong>Yes, absolutely.</strong> OPT is not a separate visa; it is simply a continuation of your F-1 student status. The US Department of State explicitly allows students on OPT to apply for a renewed F-1 visa stamp to return to the US to resume their employment.
@@ -86,7 +87,7 @@ export default function RenewF1VisaPage() {
                     However, applying for an F-1 visa while on OPT is heavily scrutinized by consular officers for one main reason: <strong>Immigrant Intent</strong>. 
                 </p>
 
-                <div className="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-900/50 p-6 rounded-xl my-8">
+                <div className="border-l-4 border-l-amber-500 bg-amber-50 dark:bg-amber-950 p-6 rounded-r-xl my-8">
                     <h4 className="flex items-center gap-2 font-bold text-amber-900 dark:text-amber-400 mt-0 mb-2">
                         <AlertTriangle className="w-5 h-5" />
                         The 214(b) Denial Risk
@@ -118,10 +119,8 @@ export default function RenewF1VisaPage() {
                     This is significantly less stressful, but be warned: <strong>Administrative Processing (221g)</strong> is still possible. The consulate can hold your passport for weeks if they decide they need to verify your employer or background, stranding you outside the US and potentially causing you to lose your job.
                 </p>
 
-                <div className="bg-primary/5 border-l-4 border-primary p-6 rounded-r-xl my-8">
-                    <h3 className="text-xl font-bold text-gray-900 dark:text-white mt-0 mb-2 flex items-center gap-2">
-                        <ShieldCheck className="w-6 h-6 text-primary" />
-                        Protect Your Status with TrackMyOPT
+                <div className="bg-primary-soft border-l-4 border-l-primary p-6 rounded-r-xl my-8">
+                    <h3 className="text-xl font-bold text-gray-900 dark:text-white mt-0 mb-2">Protect Your Status with TrackMyOPT
                     </h3>
                     <p className="mb-0 text-gray-700 dark:text-gray-200">
                         The #1 reason F-1 visa renewals are denied on OPT is because the student unknowingly violated their status (e.g., exceeding the 90-day unemployment limit or failing to report an address change). <strong>TrackMyOPT ensures your SEVIS record stays flawless.</strong> We automatically track your unemployment days, remind you to submit employer updates, and store your critical documents safely in the cloud so you're always prepared for the consulate.
@@ -149,30 +148,13 @@ export default function RenewF1VisaPage() {
 
             </div>
 
-            <hr className="my-12 border-gray-200 dark:border-zinc-800" />
-
-            <div className="bg-gray-50 dark:bg-zinc-800/50 rounded-2xl p-8 mb-12 border border-gray-200 dark:border-zinc-800">
-                <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
-                    Don't Risk Your SEVIS Record
-                </h3>
-                <p className="text-gray-600 dark:text-gray-300 mb-6">
-                    Before you book an international flight, make sure your SEVIS record is perfect. TrackMyOPT monitors your unemployment days, organizes your documents, and sends you alerts for mandatory SEVIS reporting. A clean record means a stress-free visa interview.
-                </p>
-                <div className="flex flex-wrap gap-4">
-                    <Link
-                        href="/login"
-                        className="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-primary hover:bg-primary/90 transition-colors"
-                    >
-                        Secure Your OPT Status Now
-                    </Link>
-                </div>
-            </div>
+            <BlogProductCTA variant="dashboard" sourcePage="/blog/renewing-f1-visa-on-opt" placement="bottom" />
 
             <div className="mt-16">
                 <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Related Resources</h3>
                 <div className="grid md:grid-cols-2 gap-6">
                     <Link href="/blog/can-you-travel-on-opt-complete-guide" className="group block h-full">
-                        <div className="border border-gray-200 dark:border-zinc-800 rounded-xl p-6 h-full hover:border-primary/50 hover:shadow-lg transition-all bg-white dark:bg-zinc-900">
+                        <div className="surface-card-interactive p-6 h-full">
                             <h4 className="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-primary transition-colors">
                                 OPT Travel Checklist
                             </h4>
@@ -185,7 +167,7 @@ export default function RenewF1VisaPage() {
                         </div>
                     </Link>
                     <Link href="/blog/h1b-cap-gap-extension" className="group block h-full">
-                        <div className="border border-gray-200 dark:border-zinc-800 rounded-xl p-6 h-full hover:border-primary/50 hover:shadow-lg transition-all bg-white dark:bg-zinc-900">
+                        <div className="surface-card-interactive p-6 h-full">
                             <h4 className="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-primary transition-colors">
                                 Cap-Gap and Travel
                             </h4>

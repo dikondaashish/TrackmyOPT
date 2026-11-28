@@ -5,6 +5,7 @@ import { AlertTriangle, ArrowRight, CheckCircle2, Clock, ExternalLink, ShieldChe
 import { BlogPostSchema } from "@/components/blog/BlogPostSchema";
 import { BreadcrumbSchema } from "@/components/BreadcrumbSchema";
 import { AuthorBio } from "@/components/blog/AuthorBio";
+import { BlogProductCTA } from "@/components/blog/BlogProductCTA";
 
 const CANONICAL = "https://www.trackmyopt.com/blog/employer-refuses-form-i983";
 
@@ -40,14 +41,10 @@ export const metadata: Metadata = {
 export default function EmployerRefusesI983Page() {
   return (
     <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <BlogPostSchema title={metadata.title as string} description={metadata.description as string} publishedDate="2026-07-27" modifiedDate="2026-07-27" author="TrackMyOPT Immigration Team" canonicalUrl={CANONICAL} />
+      <BlogPostSchema title={metadata.title as string} description={metadata.description as string} publishedDate="2026-07-27" modifiedDate="2026-11-20" author="TrackMyOPT Immigration Team" canonicalUrl={CANONICAL} />
       <BreadcrumbSchema items={[{ name: "Home", url: "https://www.trackmyopt.com" }, { name: "Blog", url: "https://www.trackmyopt.com/blog" }, { name: "Employer Refuses Form I-983", url: CANONICAL }]} />
 
       <header className="mb-10">
-        <div className="flex flex-wrap items-center gap-2 text-sm font-semibold mb-4">
-          <span className="bg-primary/10 text-primary px-3 py-1 rounded-full">STEM OPT Compliance</span>
-          <span className="bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400 px-3 py-1 rounded-full">Urgent</span>
-        </div>
         <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white leading-tight mb-6">
           What If Your Employer Refuses to Complete or Sign Form I-983?
         </h1>
@@ -57,19 +54,21 @@ export default function EmployerRefusesI983Page() {
           the required training plan or evaluation.
         </p>
         <div className="mt-6 flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
+          <span>STEM OPT Compliance</span>
+          <span>•</span>
           <span className="flex items-center gap-1"><Clock className="w-4 h-4" /> 12 min read</span>
           <span>•</span>
-          <span>Updated July 27, 2026</span>
+          <span>Updated November 20, 2026</span>
         </div>
       </header>
 
-      <div className="relative w-full h-[420px] md:h-[520px] rounded-2xl overflow-hidden mb-12 shadow-xl">
+      <div className="relative w-full h-[420px] md:h-[520px] rounded-xl overflow-hidden mb-12 border border-border shadow-card">
         <BlogPostImage src="/blog/employer-refuses-form-i983.png" alt="Form I-983 with empty employer signature, HR no-response email printout, and urgent sticky note" className="object-cover w-full h-full" sizes="(max-width: 768px) 100vw, 768px" priority />
       </div>
 
       {/* Direct Answer */}
-      <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-2xl p-6 mb-10">
-        <p className="text-xs font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-wider mb-2">Direct Answer</p>
+      <div className="border rounded-xl p-6 mb-10 border-primary-muted bg-primary-soft">
+        <p className="text-xs font-semibold text-blue-600 dark:text-blue-400 mb-2">Direct Answer</p>
         <p className="text-gray-800 dark:text-gray-100 font-medium leading-relaxed">
           If your employer refuses to complete or sign Form I-983: (1) send a written request
           explaining the federal requirement and providing the form, (2) identify the employer&apos;s
@@ -82,6 +81,8 @@ export default function EmployerRefusesI983Page() {
       </div>
 
       <div className="prose prose-lg dark:prose-invert max-w-none">
+
+        <BlogProductCTA variant="stem-opt" sourcePage="/blog/employer-refuses-form-i983" placement="top" />
 
         <h2>Why Employers Refuse: The Four Most Common Reasons</h2>
         <p>
@@ -110,7 +111,7 @@ export default function EmployerRefusesI983Page() {
               fix: "DSO escalation + potential new employer search.",
             },
           ].map((item) => (
-            <div key={item.reason} className="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl p-4">
+            <div key={item.reason} className="border border-border rounded-xl p-4 bg-card shadow-card">
               <p className="font-bold text-gray-900 dark:text-white mb-2 text-sm">{item.reason}</p>
               <p className="text-xs text-gray-600 dark:text-gray-400 mb-3">{item.desc}</p>
               <p className="text-xs font-medium text-primary">Response: {item.fix}</p>
@@ -130,7 +131,7 @@ export default function EmployerRefusesI983Page() {
           <ul className="space-y-2 my-4">
             {[
               "A brief explanation of STEM OPT and the purpose of Form I-983",
-              "The specific sections the employer needs to complete (Sections 2–5 and the signatures)",
+              "The sections the employer completes: Section 3, the signatures in Sections 4 and 6, and the training plan in Section 5 with you",
               "A link to the DHS Form I-983 overview page for official reference",
               "The DHS STEM OPT reporting requirements PDF as context",
               "A specific deadline by which you need the form completed (10 days from the training end date or before your start date)",
@@ -138,7 +139,7 @@ export default function EmployerRefusesI983Page() {
               "A request for the name and title of the authorized signatory",
             ].map((item, i) => (
               <li key={i} className="flex items-start gap-3 text-gray-800 dark:text-gray-200">
-                <CheckCircle2 className="w-4 h-4 text-green-500 flex-shrink-0 mt-1" />
+                <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-1" />
                 <span className="text-sm">{item}</span>
               </li>
             ))}
@@ -146,8 +147,8 @@ export default function EmployerRefusesI983Page() {
         </div>
 
         <h3>Sample language for the written request</h3>
-        <div className="not-prose bg-gray-50 dark:bg-zinc-800 rounded-xl p-5 my-4 border border-gray-200 dark:border-zinc-700">
-          <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase mb-3">Sample Email to HR</p>
+        <div className="border not-prose rounded-xl p-5 my-4 border-border bg-card shadow-card">
+          <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-3">Sample Email to HR</p>
           <p className="text-sm text-gray-800 dark:text-gray-200 leading-relaxed">
             Subject: Form I-983 — STEM OPT Training Plan — Action Required by [Date]<br /><br />
             Dear [HR Contact],<br /><br />
@@ -159,9 +160,9 @@ export default function EmployerRefusesI983Page() {
             at your company, including learning objectives, supervision, and compensation. 
             The employer&apos;s obligations under this form are outlined in the DHS STEM OPT 
             guidance at: [DHS link]<br /><br />
-            I have attached the form. The sections that require employer completion are Sections
-            2 through 5 and the employer signature in Section 5. The deadline for this form to
-            be submitted to my university is [date].<br /><br />
+            I have attached the form. The employer completes Section 3 and signs Section 4.
+            We complete the training plan in Section 5 together, and an employer official signs
+            Section 6. The deadline for this form to be submitted to my university is [date].<br /><br />
             Please let me know who the authorized signatory will be, and feel free to contact
             my DSO at [DSO email and phone] if you have questions about the requirements.<br /><br />
             Thank you for your prompt attention to this matter.
@@ -206,7 +207,7 @@ export default function EmployerRefusesI983Page() {
           that makes the obligation clearer.
         </p>
 
-        <div className="not-prose bg-red-50 dark:bg-red-900/20 border-l-4 border-red-500 p-5 rounded-r-xl my-6">
+        <div className="not-prose bg-red-50 dark:bg-red-950 border-l-4 border-l-red-500 p-5 rounded-r-xl my-6">
           <div className="flex gap-3">
             <AlertTriangle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
             <div>
@@ -226,13 +227,13 @@ export default function EmployerRefusesI983Page() {
           The urgency of an I-983 refusal depends on whether this is a new training opportunity
           or an existing one that is ending.
         </p>
-        <div className="not-prose overflow-x-auto my-6">
+        <div className="not-prose overflow-x-auto my-6 surface-card [&>table]:border-hidden [&>table]:my-0">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="bg-primary/10">
-                <th className="text-left p-3 font-semibold border border-gray-200 dark:border-zinc-700">Situation</th>
-                <th className="text-left p-3 font-semibold border border-gray-200 dark:border-zinc-700">Urgency</th>
-                <th className="text-left p-3 font-semibold border border-gray-200 dark:border-zinc-700">What This Means</th>
+              <tr className="bg-primary-soft">
+                <th className="text-left p-3 font-semibold border border-border">Situation</th>
+                <th className="text-left p-3 font-semibold border border-border">Urgency</th>
+                <th className="text-left p-3 font-semibold border border-border">What This Means</th>
               </tr>
             </thead>
             <tbody>
@@ -243,9 +244,9 @@ export default function EmployerRefusesI983Page() {
                 ["Employer won't update a material I-983 change", "🟡 Medium", "The current I-983 may no longer accurately reflect the training. Report to DSO."],
               ].map(([sit, urg, means], i) => (
                 <tr key={i} className={i % 2 === 0 ? "bg-white dark:bg-zinc-900" : "bg-gray-50 dark:bg-zinc-800"}>
-                  <td className="p-3 border border-gray-200 dark:border-zinc-700 text-gray-800 dark:text-gray-200 font-medium">{sit}</td>
-                  <td className="p-3 border border-gray-200 dark:border-zinc-700">{urg}</td>
-                  <td className="p-3 border border-gray-200 dark:border-zinc-700 text-xs text-gray-600 dark:text-gray-400">{means}</td>
+                  <td className="p-3 border border-border text-gray-800 dark:text-gray-200 font-medium">{sit}</td>
+                  <td className="p-3 border border-border">{urg}</td>
+                  <td className="p-3 border border-border text-xs text-gray-600 dark:text-gray-400">{means}</td>
                 </tr>
               ))}
             </tbody>
@@ -292,7 +293,7 @@ export default function EmployerRefusesI983Page() {
               "Evidence of the training opportunity (offer letter, job description, employment dates)",
             ].map((item, i) => (
               <li key={i} className="flex items-start gap-3 text-gray-800 dark:text-gray-200">
-                <CheckCircle2 className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" />
                 <span className="text-sm">{item}</span>
               </li>
             ))}
@@ -329,7 +330,7 @@ export default function EmployerRefusesI983Page() {
             },
           ].map((item, i) => (
             <div key={i} itemScope itemProp="mainEntity" itemType="https://schema.org/Question"
-              className="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl p-5">
+              className="border border-border rounded-xl p-5 bg-card shadow-card">
               <p itemProp="name" className="font-bold text-gray-900 dark:text-white mb-2">{item.q}</p>
               <div itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer">
                 <p itemProp="text" className="text-gray-600 dark:text-gray-300 text-sm">{item.a}</p>
@@ -348,14 +349,14 @@ export default function EmployerRefusesI983Page() {
             { label: "ICE Practical Training Guidance", href: "https://www.ice.gov/sevis/practical-training" },
           ].map((s) => (
             <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer"
-              className="flex items-center gap-2 p-3 bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 rounded-lg text-sm text-gray-700 dark:text-gray-300 hover:text-primary hover:border-primary/30 transition-colors">
+              className="border flex items-center gap-2 p-3 border-border rounded-lg text-sm text-gray-700 dark:text-gray-300 hover:text-primary hover:border-primary-muted hover:shadow-elevated transition-[color,border-color,box-shadow] bg-card shadow-card">
               <ExternalLink className="w-4 h-4 text-gray-400 flex-shrink-0" />
               {s.label}
             </a>
           ))}
         </div>
 
-        <div className="not-prose mt-10 bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 rounded-xl p-5">
+        <div className="border not-prose mt-10 border-border rounded-xl p-5 bg-card shadow-card">
           <div className="flex gap-3">
             <ShieldCheck className="w-5 h-5 text-gray-400 flex-shrink-0 mt-0.5" />
             <p className="text-xs text-gray-500 dark:text-gray-400">
@@ -377,7 +378,7 @@ export default function EmployerRefusesI983Page() {
               { href: "/blog/stem-opt-employer-site-visit-preparation", title: "STEM OPT Employer Site Visits", desc: "How ICE site visits work and how students and employers should prepare." },
             ].map((r) => (
               <Link key={r.href} href={r.href} className="group block">
-                <div className="border border-gray-200 dark:border-zinc-800 rounded-xl p-5 h-full hover:border-primary/50 hover:shadow-lg transition-all bg-white dark:bg-zinc-900">
+                <div className="surface-card-interactive p-5 h-full">
                   <h3 className="font-bold text-gray-900 dark:text-white mb-2 group-hover:text-primary transition-colors text-base">{r.title}</h3>
                   <p className="text-gray-500 dark:text-gray-400 text-sm mb-3">{r.desc}</p>
                   <span className="text-primary font-medium text-sm flex items-center gap-1 group-hover:gap-2 transition-all">Read Guide <ArrowRight className="w-4 h-4" /></span>
@@ -387,6 +388,8 @@ export default function EmployerRefusesI983Page() {
           </div>
         </div>
       </div>
+
+      <BlogProductCTA variant="stem-opt" sourcePage="/blog/employer-refuses-form-i983" placement="bottom" />
 
       <AuthorBio />
     </article>

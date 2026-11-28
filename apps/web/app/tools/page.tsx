@@ -16,7 +16,6 @@ import {
 const TOOLS = {
   opt: {
     title: 'OPT Timeline & Compliance',
-    gradient: 'from-blue-500 to-indigo-600',
     tools: [
       {
         name: 'OPT Filing Window Calculator',
@@ -51,7 +50,6 @@ const TOOLS = {
   },
   uscis: {
     title: 'USCIS Case Tracking',
-    gradient: 'from-emerald-500 to-teal-600',
     tools: [
       {
         name: 'OPT Decision Window',
@@ -87,7 +85,6 @@ const TOOLS = {
   },
   career: {
     title: 'H-1B & Career',
-    gradient: 'from-amber-500 to-orange-600',
     tools: [
       {
         name: 'H-1B Sponsor Database',
@@ -124,7 +121,6 @@ const TOOLS = {
   },
   resources: {
     title: 'Immigration Resources',
-    gradient: 'from-purple-500 to-violet-600',
     tools: [
       {
         name: 'Tax Filing Guide',
@@ -159,6 +155,15 @@ const TOOLS = {
   },
 } as const;
 
+// Icon tile colour per category: blue = OPT timeline and case status,
+// violet = job search, amber = documents and reference material.
+const CATEGORY_TILE: Record<keyof typeof TOOLS, string> = {
+  opt: 'bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-300',
+  uscis: 'bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-300',
+  career: 'bg-violet-50 text-violet-600 dark:bg-violet-950 dark:text-violet-300',
+  resources: 'bg-amber-50 text-amber-600 dark:bg-amber-950 dark:text-amber-300',
+};
+
 const ALL_TOOLS = [
   ...TOOLS.opt.tools,
   ...TOOLS.uscis.tools,
@@ -189,14 +194,14 @@ const itemListSchema = {
 export default function ToolsPage() {
   return (
     <>
-      <main className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-blue-50/30 dark:from-zinc-950 dark:via-zinc-900 dark:to-zinc-950">
+      <main className="min-h-screen bg-background">
         {/* Hero */}
-        <section className="pt-24 pb-12 sm:pt-28 sm:pb-16 text-center px-4">
+        <section className="pt-24 pb-12 sm:pt-28 sm:pb-16 text-center px-4 bg-background">
           <div className="max-w-4xl mx-auto">
-            <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white mb-4 leading-tight">
+            <h1 className="text-4xl sm:text-5xl font-bold text-foreground mb-4 leading-tight">
               Free OPT & Immigration Tools
             </h1>
-            <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+            <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto">
               Track key OPT dates, explore H-1B sponsors, and plan your next
               career step. 10,000+ people regularly use our free tools.
             </p>
@@ -204,7 +209,7 @@ export default function ToolsPage() {
         </section>
 
         {/* Tool Categories */}
-        <section className="py-12 px-4 sm:px-6 lg:px-8">
+        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-surface border-y border-border">
           <div className="max-w-6xl mx-auto space-y-16">
             {(
               Object.entries(TOOLS) as [
@@ -213,11 +218,9 @@ export default function ToolsPage() {
               ][]
             ).map(([key, category]) => (
               <div key={key}>
-                <div
-                  className={`inline-block px-4 py-2 rounded-lg bg-gradient-to-r ${category.gradient} text-white font-semibold text-sm sm:text-base mb-6`}
-                >
+                <h2 className="mb-6 text-2xl font-bold text-foreground">
                   {category.title}
-                </div>
+                </h2>
                 <div className="grid sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2 gap-4">
                   {category.tools.map((tool) => {
                     const Icon = tool.icon;
@@ -225,31 +228,29 @@ export default function ToolsPage() {
                       <Link
                         key={tool.name}
                         href={tool.href}
-                        className="group relative flex flex-col p-5 sm:p-6 bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 shadow-sm hover:shadow-md hover:border-blue-200 dark:hover:border-blue-900/50 transition-all duration-200"
+                        className="group relative flex flex-col p-5 sm:p-6 surface-card-interactive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div className="flex-1 min-w-0">
-                            <div className="flex items-center gap-2 mb-2">
-                              <Icon className="w-5 h-5 text-gray-500 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 flex-shrink-0 transition-colors" />
-                              <h3 className="font-semibold text-gray-900 dark:text-white truncate">
+                            <div className="flex items-center gap-3 mb-3">
+                              <div className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg ${CATEGORY_TILE[key]}`}>
+                                <Icon className="w-5 h-5" />
+                              </div>
+                              <h3 className="font-semibold text-foreground truncate">
                                 {tool.name}
                               </h3>
                             </div>
-                            <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                            <p className="text-sm text-muted-foreground leading-relaxed">
                               {tool.description}
                             </p>
                           </div>
-                          <span
-                            className={`flex-shrink-0 px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                              tool.badge === 'Pro'
-                                ? 'bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300'
-                                : 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300'
-                            }`}
-                          >
-                            {tool.badge}
-                          </span>
+                          {tool.badge === 'Pro' && (
+                            <span className="flex-shrink-0 rounded-md bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+                              {tool.badge}
+                            </span>
+                          )}
                         </div>
-                        <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-blue-600 dark:text-blue-400 group-hover:gap-2 transition-all">
+                        <span className="mt-auto pt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary group-hover:text-primary-hover transition-colors">
                           Try Free <ArrowRight className="w-4 h-4" />
                         </span>
                       </Link>
@@ -262,18 +263,18 @@ export default function ToolsPage() {
         </section>
 
         {/* CTA */}
-        <section className="py-16 px-4">
+        <section className="py-20 px-4 bg-ink text-ink-foreground">
           <div className="max-w-4xl mx-auto text-center">
-            <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl p-8 sm:p-12 text-white">
+            <div>
               <h2 className="text-2xl sm:text-3xl font-bold mb-4">
                 Ready to Protect Your OPT Status?
               </h2>
-              <p className="text-blue-100 mb-8 max-w-xl mx-auto">
+              <p className="text-ink-muted mb-8 max-w-xl mx-auto">
                 Use the core tools at no cost. No credit card or trial required.
               </p>
               <Link
                 href="/login"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-white text-blue-600 rounded-xl font-semibold hover:bg-blue-50 transition-colors"
+                className="inline-flex min-h-12 items-center gap-2 px-8 py-3 bg-blue-600 text-white rounded-lg font-semibold shadow-button hover:bg-blue-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
               >
                 Start Tracking Free <ArrowRight className="w-4 h-4" />
               </Link>

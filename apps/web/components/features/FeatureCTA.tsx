@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowRight, Sparkles, Shield, Clock } from "lucide-react";
+import { ArrowRight, Shield, Clock } from "lucide-react";
 import { ReactNode } from "react";
 
 interface FeatureCTAProps {
@@ -21,12 +21,14 @@ interface FeatureCTAProps {
     badge?: string;
 }
 
-const gradients = {
-    blue: "from-blue-600 via-blue-700 to-indigo-700",
-    emerald: "from-emerald-600 via-emerald-700 to-teal-700",
-    purple: "from-purple-600 via-purple-700 to-pink-700",
-    amber: "from-amber-500 via-orange-600 to-red-600",
-    cyan: "from-cyan-500 via-blue-600 to-indigo-600",
+// The closing band is always deep ink; the accent colour only marks the
+// feature's meaning on the icon tile and trust icons.
+const accents = {
+    blue: { tile: "bg-blue-600 text-white", icon: "text-blue-300" },
+    emerald: { tile: "bg-emerald-600 text-white", icon: "text-emerald-300" },
+    purple: { tile: "bg-violet-600 text-white", icon: "text-violet-300" },
+    amber: { tile: "bg-amber-500 text-ink", icon: "text-amber-300" },
+    cyan: { tile: "bg-cyan-600 text-white", icon: "text-cyan-300" },
 };
 
 export function FeatureCTA({
@@ -39,16 +41,7 @@ export function FeatureCTA({
     badge,
 }: FeatureCTAProps) {
     return (
-        <section className="py-24 relative overflow-hidden">
-            {/* Background */}
-            <div className={`absolute inset-0 bg-gradient-to-br ${gradients[gradient]}`} />
-
-            {/* Decorative elements */}
-            <div className="absolute inset-0 overflow-hidden">
-                <div className="absolute top-0 left-1/4 w-96 h-96 bg-white/10 rounded-full blur-3xl" />
-                <div className="absolute bottom-0 right-1/4 w-72 h-72 bg-white/5 rounded-full blur-2xl" />
-            </div>
-
+        <section className="relative overflow-hidden bg-ink py-24 text-ink-foreground">
             <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
@@ -58,28 +51,27 @@ export function FeatureCTA({
                 >
                     {/* Badge */}
                     {badge && (
-                        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 text-white text-sm font-medium mb-6 backdrop-blur-sm">
-                            <Sparkles className="w-4 h-4" />
+                        <p className="mb-4 text-sm font-medium text-ink-muted">
                             {badge}
-                        </div>
+                        </p>
                     )}
 
                     {/* Icon */}
                     {icon && (
                         <div className="flex justify-center mb-6">
-                            <div className="p-4 rounded-2xl bg-white/10 backdrop-blur-sm">
+                            <div className={`p-4 rounded-lg ${accents[gradient].tile}`}>
                                 {icon}
                             </div>
                         </div>
                     )}
 
                     {/* Headline */}
-                    <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight">
+                    <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-ink-foreground mb-6 leading-tight">
                         {headline}
                     </h2>
 
                     {/* Subheadline */}
-                    <p className="text-lg sm:text-xl text-white/90 mb-10 max-w-2xl mx-auto leading-relaxed">
+                    <p className="text-lg sm:text-xl text-ink-muted mb-10 max-w-2xl mx-auto leading-relaxed">
                         {subheadline}
                     </p>
 
@@ -87,16 +79,16 @@ export function FeatureCTA({
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                         <Link
                             href={primaryCTA.href}
-                            className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold bg-white text-gray-900 rounded-full shadow-2xl hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group"
+                            className="inline-flex min-h-12 items-center justify-center px-8 py-3 text-base font-semibold bg-blue-600 text-white rounded-lg shadow-button hover:bg-blue-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
                         >
                             {primaryCTA.text}
-                            <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                            <ArrowRight className="ml-2 w-5 h-5" />
                         </Link>
 
                         {secondaryCTA && (
                             <Link
                                 href={secondaryCTA.href}
-                                className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white border-2 border-white/30 rounded-full hover:bg-white/10 transition-all duration-300"
+                                className="inline-flex min-h-12 items-center justify-center px-8 py-3 text-base font-semibold text-ink-foreground border border-ink-border rounded-lg transition-colors hover:bg-white hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
                             >
                                 {secondaryCTA.text}
                             </Link>
@@ -104,13 +96,13 @@ export function FeatureCTA({
                     </div>
 
                     {/* Trust indicators */}
-                    <div className="mt-10 flex items-center justify-center gap-6 text-white/70 text-sm">
+                    <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-ink-muted text-sm">
                         <div className="flex items-center gap-2">
-                            <Shield className="w-4 h-4" />
+                            <Shield className={`w-4 h-4 ${accents[gradient].icon}`} />
                             <span>No credit card required</span>
                         </div>
                         <div className="flex items-center gap-2">
-                            <Clock className="w-4 h-4" />
+                            <Clock className={`w-4 h-4 ${accents[gradient].icon}`} />
                             <span>Setup in 2 minutes</span>
                         </div>
                     </div>

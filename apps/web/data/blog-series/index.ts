@@ -1,6 +1,12 @@
 import { trackingGuides } from './tracking-guides';
 import { editorialRefreshes } from './editorial-refreshes';
 import { currentUpdateArticles } from './current-updates';
+import { decemberBulletinArticles } from './visa-bulletin-december-2026';
+import { sevisDsoExplainers } from './sevis-dso-explainers';
+import { week4Guides } from './week-4-guides';
+import { backlogGuidesNovember2026 } from './backlog-guides-2026-11';
+import { statusMessageGuidesNovember2026 } from './status-message-guides-2026-11';
+import { planningGuidesNovember2026 } from './planning-guides-2026-11';
 import { dataResearchArticles } from './data-research';
 import { statusAndEmploymentArticles } from './status-and-employment';
 import { taxArticles } from './tax';
@@ -10,7 +16,13 @@ import type { ResearchArticle } from './types';
 
 /** Served by `app/blog/[slug]` — exclude articles that have their own static page.tsx */
 export const researchArticles: ResearchArticle[] = [
+  ...planningGuidesNovember2026,
+  ...statusMessageGuidesNovember2026,
   ...trackingGuides,
+  ...decemberBulletinArticles,
+  ...sevisDsoExplainers,
+  ...week4Guides,
+  ...backlogGuidesNovember2026,
   ...currentUpdateArticles,
   ...statusAndEmploymentArticles,
   ...taxArticles,
@@ -40,6 +52,8 @@ export function toBlogCard(article: ResearchArticle, featured = false) {
       timeZone: 'UTC',
     }).format(new Date(`${article.publishedDate}T00:00:00Z`)),
     tags: article.tags,
+    hub: article.hub,
+    lang: article.lang,
     featured,
     image:
       article.image ?? '/blog/international-student-guidance-library-2026.png',

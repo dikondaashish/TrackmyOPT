@@ -43,6 +43,91 @@ function extractContactDefs(tex: string): string {
     return (chunk.match(CONTACT_DEF) ?? []).join('\n');
 }
 
+/** What the model should put under each heading a template can declare. */
+const SECTION_HINTS: Array<[RegExp, string]> = [
+    [/summary|profile|objective/i, 'JD-tailored summary for the real candidate'],
+    [/skills/i, 'JD keyword groups via \\rSkill'],
+    [/leadership|activities/i, 'Real leadership roles and activities via \\rRole + rBullets, or omit section if none'],
+    [/experience/i, 'One \\rRole + rBullets per employer from the source resume'],
+    [/projects/i, 'Real projects only via \\rProject + rBullets, or omit section if none'],
+    [/education/i, 'Real schools/degrees from the source resume via \\rEdu'],
+    [/publications/i, 'Real publications from the source resume, or omit section if none'],
+    [/certifications/i, 'Real certifications from the source resume, or omit if none'],
+];
+
+const DEFAULT_SECTION_HINT = 'Real content from the source resume, or omit section if none';
+
+/** The macros a template section is built from, in the order they first appear. */
+function describeSectionFormat(sectionBody: string): string | null {
+    const found: Array<[number, string]> = [];
+    for (const [pattern, label] of [
+        [/\\rRole\{/, '\\rRole'],
+        [/\\rProject\{/, '\\rProject'],
+        [/\\rEdu\{/, '\\rEdu'],
+        [/\\rSkill\{/, '\\rSkill'],
+        [/\\begin\{rBullets\}/, 'rBullets'],
+    ] as Array<[RegExp, string]>) {
+        const index = sectionBody.search(pattern);
+        if (index >= 0) found.push([index, label]);
+    }
+    if (found.length === 0) return sectionBody.trim() ? 'a plain paragraph' : null;
+    return found
+        .sort((x, y) => x[0] - y[0])
+        .map(([, label]) => label)
+        .join(' + ');
+}
+
+/**
+ * Rebuild the template body without its demo content: the template's own header
+ * block (it only references the contact macros), then each heading in the
+ * template's order with a note on how that section is formatted. The model sees
+ * every template's real structure — education-first order, a bulleted summary,
+ * Publications, Leadership & Activities — and none of the sample text.
+ */
+function buildSectionSkeleton(templateBody: string): string {
+    const matches = [...templateBody.matchAll(/^\\section\{([^}]+)\}/gm)];
+    const headerEnd = matches.length > 0 ? matches[0].index ?? 0 : templateBody.length;
+    // Comment banners (including the first section's) are not part of the header.
+    const header = templateBody
+        .slice(0, headerEnd)
+        .split('\n')
+        .filter((line) => !line.trimStart().startsWith('%'))
+        .join('\n')
+        .trim();
+    const usesContactMacrosOnly =
+        header.length > 0 && !/\\r(?:Role|Project|Edu|Skill)\{|\\begin\{rBullets\}/.test(header);
+
+    const lines = [
+        '',
+        '%-----------  HEADER  ---------------------------------------------',
+        "% Use the candidate's real name, contact info, and target role.",
+    ];
+    if (usesContactMacrosOnly) {
+        lines.push(
+            '% Reproduce this header layout; it reads the \\def values above. Remove only a',
+            '% contact item the candidate does not have (never keep a placeholder link).',
+            header,
+        );
+    }
+    matches.forEach((match, i) => {
+        const section = match[1];
+        const start = (match.index ?? 0) + match[0].length;
+        const end = i + 1 < matches.length ? matches[i + 1].index ?? templateBody.length : templateBody.length;
+        const hint = SECTION_HINTS.find(([pattern]) => pattern.test(section))?.[1] ?? DEFAULT_SECTION_HINT;
+        const format = describeSectionFormat(
+            templateBody.slice(start, end).replace(/^%[^\n]*$/gm, ''),
+        );
+        lines.push(
+            '',
+            `%-----------  ${section.replace(/\\&/g, '&').toUpperCase()}  -----------`,
+            `\\section{${section}}`,
+            `% ${hint}`,
+        );
+        if (format) lines.push(`% This template formats the section as: ${format}`);
+    });
+    return lines.join('\n');
+}
+
 /** Strip demo body and neutralize contact placeholders before sending to the model. */
 export function sanitizeTemplateForPrompt(templateTex: string): string {
     const begin = templateTex.indexOf(DOC_BEGIN);
@@ -60,33 +145,7 @@ export function sanitizeTemplateForPrompt(templateTex: string): string {
 \\def\\LinkedIn{candidate-linkedin}
 \\def\\github{candidate-github}`;
 
-    const skeleton = `
-%-----------  HEADER  ---------------------------------------------
-% Use the candidate's real name, contact info, and target role.
-
-%-----------  SUMMARY  --------------------------------------------
-\\section{Summary}
-% JD-tailored summary for the real candidate
-
-%-----------  SKILLS  ---------------------------------------------
-\\section{Skills}
-% JD keyword groups via \\rSkill
-
-%-----------  EXPERIENCE  -----------------------------------------
-\\section{Experience}
-% One \\rRole + rBullets per employer from the source resume
-
-%-----------  PROJECTS  -------------------------------------------
-\\section{Projects}
-% Real projects only, or omit section if none
-
-%-----------  EDUCATION  ------------------------------------------
-\\section{Education}
-% Real schools/degrees from the source resume
-
-%-----------  CERTIFICATIONS  -------------------------------------
-\\section{Certifications}
-% Real certifications from the source resume, or omit if none`;
+    const skeleton = buildSectionSkeleton(templateTex.slice(begin + DOC_BEGIN.length, end));
 
     return `${preamble}\n${DOC_BEGIN}${skeleton}\n${DOC_END}`;
 }

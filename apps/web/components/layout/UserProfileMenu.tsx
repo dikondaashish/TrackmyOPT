@@ -72,7 +72,7 @@ export function UserProfileMenu({ userEmail, userName, isCollapsed, isPremium, i
             <button
                 onClick={() => setShowProfileMenu(!showProfileMenu)}
                 className={cn(
-                    "flex items-center gap-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 active:bg-gray-200 dark:active:bg-gray-700 active:scale-[0.98] transition-colors text-left group",
+                    "flex items-center gap-3 rounded-lg hover:bg-sidebar-accent active:bg-sidebar-accent transition-colors text-left group",
                     isCollapsed ? "justify-center w-full py-2" : "px-2 py-1.5 w-full"
                 )}
                 aria-label="User menu"
@@ -80,11 +80,11 @@ export function UserProfileMenu({ userEmail, userName, isCollapsed, isPremium, i
                 {/* ... (button content same as before) ... */}
                 {/* Avatar with Badge */}
                 <div className="relative flex-shrink-0">
-                    <div className="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-gray-900 dark:text-white font-bold text-sm border border-gray-200 dark:border-gray-700">
+                    <div className="w-9 h-9 rounded-full bg-primary-soft text-primary dark:text-blue-300 flex items-center justify-center font-semibold text-sm border border-primary-muted">
                         {getInitials(userName, userEmail)}
                     </div>
                     {isPremium && (
-                        <div className="absolute -bottom-3.5 -right-0.5 bg-gradient-to-br from-blue-500 to-purple-600 dark:from-blue-400 dark:to-purple-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md shadow-lg border-2 border-white dark:border-gray-900 uppercase">
+                        <div className="absolute -bottom-3.5 -right-0.5 bg-primary text-primary-foreground text-[9px] font-bold px-1.5 py-0.5 rounded-md border-2 border-sidebar">
                             Pro
                         </div>
                     )}
@@ -127,7 +127,7 @@ export function UserProfileMenu({ userEmail, userName, isCollapsed, isPremium, i
                         exit={{ opacity: 0, y: 15, scale: 0.95 }}
                         transition={{ duration: 0.2, ease: "easeOut" }}
                         className={cn(
-                            "absolute bg-white dark:bg-gray-800 rounded-xl shadow-xl border border-gray-200 dark:border-gray-700 py-2 z-50 w-52",
+                            "absolute bg-popover rounded-xl shadow-elevated border border-border py-2 z-50 w-52",
                             align === "end" ? "right-0" : "left-0",
                             side === "bottom"
                                 ? "bottom-full mb-3"
@@ -151,7 +151,7 @@ export function UserProfileMenu({ userEmail, userName, isCollapsed, isPremium, i
                         <div className="py-1">
                             <Link
                                 href="/dashboard/settings"
-                                className="flex items-center gap-3 px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50"
+                                className="flex items-center gap-3 px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
                                 onClick={() => setShowProfileMenu(false)}
                             >
                                 <Settings className="w-4 h-4" />
@@ -159,7 +159,7 @@ export function UserProfileMenu({ userEmail, userName, isCollapsed, isPremium, i
                             </Link>
                             <Link
                                 href="/help"
-                                className="flex items-center gap-3 px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50"
+                                className="flex items-center gap-3 px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
                                 onClick={() => setShowProfileMenu(false)}
                             >
                                 <HelpCircle className="w-4 h-4" />
@@ -167,7 +167,7 @@ export function UserProfileMenu({ userEmail, userName, isCollapsed, isPremium, i
                             </Link>
                             <button
                                 type="button"
-                                className="flex w-full items-center gap-3 px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50"
+                                className="flex w-full items-center gap-3 px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
                                 onClick={() => {
                                     setShowProfileMenu(false);
                                     openPrivacySettings();
@@ -182,7 +182,7 @@ export function UserProfileMenu({ userEmail, userName, isCollapsed, isPremium, i
                         <div className="border-t border-gray-100 dark:border-gray-700 pt-1">
                             <button
                                 onClick={handleSignOut}
-                                className="flex items-center gap-3 px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 w-full"
+                                className="flex items-center gap-3 px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950 w-full"
                             >
                                 <LogOut className="w-4 h-4" />
                                 Sign out

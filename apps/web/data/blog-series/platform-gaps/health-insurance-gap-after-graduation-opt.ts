@@ -2,6 +2,7 @@ import { platformGap, platformSources } from './shared';
 
 export const healthInsuranceGapAfterGraduationOptArticle = platformGap({
   slug: 'health-insurance-gap-after-graduation-opt',
+  hub: 'money-and-life',
   title: 'Health Insurance Between Graduation and Your First OPT Job',
   seoTitle: 'Health Insurance Gap After Graduation on OPT',
   description:
@@ -14,7 +15,7 @@ export const healthInsuranceGapAfterGraduationOptArticle = platformGap({
     'OPT coverage gap',
   ],
   readTime: '8 min read',
-  cta: 'opt-timeline',
+  cta: 'health-insurance',
   imageAlt:
     'Illustration of a graduate holding a phone beside a heart shield and a calendar with a gap',
   imageCaption: 'Conceptual illustration for educational context.',

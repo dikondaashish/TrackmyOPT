@@ -12,45 +12,35 @@ export function CareerHubCards() {
             description: "Explore companies that sponsor H-1B and hire international students",
             icon: Building2,
             href: "/dashboard/career/h1b-sponsors",
-            gradient: "from-blue-500 via-blue-600 to-indigo-600",
-            shadowColor: "shadow-blue-500/25",
-            hoverShadow: "hover:shadow-blue-500/40",
+            iconTile: "bg-emerald-50 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-300",
         },
         {
             title: "Track Job Applications",
             description: "Track applications, interviews, follow-ups, and offers in one place",
             icon: ClipboardList,
             href: "/dashboard/career/job-tracker",
-            gradient: "from-emerald-500 via-green-500 to-teal-600",
-            shadowColor: "shadow-emerald-500/25",
-            hoverShadow: "hover:shadow-emerald-500/40",
+            iconTile: "bg-violet-50 text-violet-600 dark:bg-violet-950 dark:text-violet-300",
         },
         {
             title: "Resume Generator",
             description: "Paste a job description and generate a tailored resume version",
             icon: FileText,
             href: "/dashboard/career/resume-generator",
-            gradient: "from-purple-500 via-violet-500 to-violet-600",
-            shadowColor: "shadow-purple-500/25",
-            hoverShadow: "hover:shadow-purple-500/40",
+            iconTile: "bg-violet-50 text-violet-600 dark:bg-violet-950 dark:text-violet-300",
         },
         {
             title: "ATS Scanner",
             description: "Upload resume + job description and get ATS match score and gaps",
             icon: ScanSearch,
             href: "/dashboard/career/ats-scanner",
-            gradient: "from-amber-500 via-orange-500 to-orange-600",
-            shadowColor: "shadow-amber-500/25",
-            hoverShadow: "hover:shadow-amber-500/40",
+            iconTile: "bg-violet-50 text-violet-600 dark:bg-violet-950 dark:text-violet-300",
         },
         {
             title: "Networking",
             description: "Find work emails and draft outreach for up to three contacts",
             icon: MessageSquareText,
             href: "/dashboard/career/networking",
-            gradient: "from-sky-600 via-blue-600 to-indigo-700",
-            shadowColor: "shadow-sky-500/25",
-            hoverShadow: "hover:shadow-sky-500/40",
+            iconTile: "bg-violet-50 text-violet-600 dark:bg-violet-950 dark:text-violet-300",
         },
     ];
 
@@ -61,12 +51,12 @@ export function CareerHubCards() {
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     {/* Left: Title */}
                     <div className="flex items-center gap-4">
-                        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-xl shadow-indigo-500/25">
-                            <Rocket className="w-7 h-7 text-white" />
+                        <div className="w-12 h-12 rounded-lg bg-violet-50 dark:bg-violet-950 flex items-center justify-center">
+                            <Rocket className="w-6 h-6 text-violet-600 dark:text-violet-300" />
                         </div>
                         <div>
-                            <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Career Hub</h1>
-                            <p className="text-gray-600 dark:text-gray-400">
+                            <h1 className="text-2xl font-semibold text-foreground">Career Hub</h1>
+                            <p className="mt-1 text-sm text-muted-foreground">
                                 Everything you need to get hired on OPT/STEM OPT
                             </p>
                         </div>
@@ -74,17 +64,17 @@ export function CareerHubCards() {
 
                     {/* Right: Quick Stats */}
                     <div className="flex items-center gap-4">
-                        <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-50 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-800">
-                            <span className="text-xs text-gray-600 dark:text-gray-400">Applications:</span>
-                            <span className="font-bold text-blue-600 dark:text-blue-400">0</span>
+                        <div className="flex items-center gap-2 px-3 py-2 rounded-lg border border-border bg-card shadow-card">
+                            <span className="text-xs text-muted-foreground">Applications:</span>
+                            <span className="font-semibold text-blue-700 dark:text-blue-300">0</span>
                         </div>
-                        <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800">
-                            <span className="text-xs text-gray-600 dark:text-gray-400">Interviews:</span>
-                            <span className="font-bold text-emerald-600 dark:text-emerald-400">0</span>
+                        <div className="flex items-center gap-2 px-3 py-2 rounded-lg border border-border bg-card shadow-card">
+                            <span className="text-xs text-muted-foreground">Interviews:</span>
+                            <span className="font-semibold text-emerald-700 dark:text-emerald-300">0</span>
                         </div>
-                        <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800">
-                            <span className="text-xs text-gray-600 dark:text-gray-400">Follow-ups:</span>
-                            <span className="font-bold text-amber-600 dark:text-amber-400">0</span>
+                        <div className="flex items-center gap-2 px-3 py-2 rounded-lg border border-border bg-card shadow-card">
+                            <span className="text-xs text-muted-foreground">Follow-ups:</span>
+                            <span className="font-semibold text-amber-700 dark:text-amber-300">0</span>
                         </div>
                     </div>
                 </div>
@@ -97,48 +87,27 @@ export function CareerHubCards() {
                             <button
                                 key={tool.href}
                                 onClick={() => router.push(tool.href)}
-                                className={`
-                                    group relative overflow-hidden rounded-3xl p-8 text-left text-white
-                                    bg-gradient-to-br ${tool.gradient}
-                                    shadow-xl ${tool.shadowColor} ${tool.hoverShadow}
-                                    hover:shadow-2xl transition-all duration-500
-                                    hover:scale-[1.02] hover:-translate-y-1
-                                    focus:outline-none focus:ring-2 focus:ring-white/50 focus:ring-offset-2
-                                `}
+                                className="group surface-card-interactive p-6 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                             >
-                                {/* Animated background elements */}
-                                <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-32 translate-x-32 group-hover:scale-150 transition-transform duration-700"></div>
-                                <div className="absolute bottom-0 left-0 w-48 h-48 bg-white/10 rounded-full translate-y-24 -translate-x-24 group-hover:scale-150 transition-transform duration-700"></div>
-
-                                {/* Shine sweep effect */}
-                                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 bg-gradient-to-r from-transparent via-white/30 to-transparent -skew-x-12 translate-x-[-200%] group-hover:translate-x-[200%] transition-all duration-1000"></div>
-
-                                {/* Floating particles */}
-                                <div className="absolute top-6 right-12 w-2 h-2 bg-white/30 rounded-full opacity-0 group-hover:opacity-100 group-hover:animate-bounce transition-opacity" style={{ animationDelay: '0s' }}></div>
-                                <div className="absolute top-16 right-6 w-1.5 h-1.5 bg-white/20 rounded-full opacity-0 group-hover:opacity-100 group-hover:animate-bounce transition-opacity" style={{ animationDelay: '0.2s' }}></div>
-                                <div className="absolute bottom-12 right-20 w-1 h-1 bg-white/25 rounded-full opacity-0 group-hover:opacity-100 group-hover:animate-bounce transition-opacity" style={{ animationDelay: '0.4s' }}></div>
-
-                                {/* Content */}
-                                <div className="relative z-10">
-                                    {/* Icon */}
-                                    <div className="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center mb-5 group-hover:bg-white/30 group-hover:scale-110 transition-all duration-300 shadow-lg">
-                                        <Icon className="w-8 h-8" />
+                                <div>
+                                    <div className={`mb-4 flex h-10 w-10 items-center justify-center rounded-lg ${tool.iconTile}`}>
+                                        <Icon className="h-5 w-5" />
                                     </div>
 
                                     {/* Title */}
-                                    <h3 className="text-2xl font-bold mb-3">
+                                    <h3 className="text-lg font-semibold text-foreground mb-1.5">
                                         {tool.title}
                                     </h3>
 
                                     {/* Description */}
-                                    <p className="text-white/80 mb-6 line-clamp-2">
+                                    <p className="text-sm text-muted-foreground mb-5 line-clamp-2">
                                         {tool.description}
                                     </p>
 
                                     {/* CTA */}
-                                    <div className="flex items-center gap-2 font-semibold">
+                                    <div className="flex items-center gap-1.5 text-sm font-medium text-primary dark:text-blue-300">
                                         <span>Open Tool</span>
-                                        <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform duration-300" />
+                                        <ArrowRight className="w-4 h-4" />
                                     </div>
                                 </div>
                             </button>

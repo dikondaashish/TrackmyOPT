@@ -42,11 +42,11 @@ export function BillingHistory() {
 
     if (isLoading) {
         return (
-            <div className="p-6 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
+            <div className="p-6 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-card">
                 <div className="h-6 w-32 bg-gray-200 dark:bg-gray-700 rounded animate-pulse mb-4" />
                 <div className="space-y-3">
                     {[1, 2, 3].map(i => (
-                        <div key={i} className="h-16 w-full bg-gray-100 dark:bg-gray-700/50 rounded-lg animate-pulse" />
+                        <div key={i} className="h-16 w-full bg-gray-100 dark:bg-gray-700 rounded-lg animate-pulse" />
                     ))}
                 </div>
             </div>
@@ -54,7 +54,7 @@ export function BillingHistory() {
     }
 
     return (
-        <div className="p-6 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
+        <div className="p-6 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-card">
             <div className="flex items-center justify-between mb-4">
                 <h3 className="font-semibold text-gray-900 dark:text-gray-100 flex items-center gap-2">
                     <FileText className="w-4 h-4 text-gray-500" />
@@ -74,7 +74,7 @@ export function BillingHistory() {
                     {invoices.map((invoice) => (
                         <div
                             key={invoice.id}
-                            className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-900/50 rounded-lg group hover:bg-gray-100 dark:hover:bg-gray-900 transition-colors"
+                            className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-900 rounded-lg group hover:bg-gray-100 dark:hover:bg-gray-900 transition-colors"
                         >
                             <div className="flex flex-col">
                                 <span className="font-medium text-sm text-gray-900 dark:text-gray-100">

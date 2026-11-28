@@ -117,6 +117,8 @@ export type JobStoreSearch = {
   sortBy?: 'posted_at' | 'last_confirmed_at';
   includeJobUrls?: readonly string[];
   excludeJobUrls?: readonly string[];
+  /** False skips the COUNT query (later pages of a known search); `total` is then 0. */
+  withTotal?: boolean;
 };
 
 export type JobStorePage = {
@@ -201,5 +203,11 @@ export interface JobDataStore {
     sourceId: string,
     seenExternalJobIds: readonly string[],
     runStartedAt?: string,
+    /**
+     * allowEmpty: the caller verified that an empty list is authoritative
+     * (a confirmed-empty board, or every job is outside the US). Without it
+     * an empty list never changes lifecycle state.
+     */
+    options?: { allowEmpty?: boolean },
   ): Promise<void | JobStoreReconcileResult>;
 }

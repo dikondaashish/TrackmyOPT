@@ -290,6 +290,7 @@ export function SettingsSection() {
           isPremium: premiumData.isPremium || false,
           planName: premiumData.planName,
           expiresAt: premiumData.expiresAt,
+          casePass: premiumData.casePass === true,
         });
       }
 
@@ -511,7 +512,7 @@ export function SettingsSection() {
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-100">Settings</h1>
+        <h1 className="text-2xl font-semibold text-foreground">Settings</h1>
         <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
           Manage your account settings and preferences.
         </p>
@@ -527,7 +528,7 @@ export function SettingsSection() {
               className={`
                 flex items-center gap-2 max-md:min-h-11 max-md:px-3 py-4 px-1 border-b-2 font-medium text-sm whitespace-nowrap transition-colors
                 ${activeTab === tab.id
-                  ? 'border-gray-900 dark:border-white text-gray-900 dark:text-white'
+                  ? 'border-primary text-primary dark:text-blue-300'
                   : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 hover:border-gray-300 dark:hover:border-gray-600'
                 }
               `}
@@ -535,8 +536,8 @@ export function SettingsSection() {
               {tab.icon}
               {tab.label}
               {tab.isPro && (
-                <span className="px-1.5 py-0.5 text-[10px] font-bold text-white bg-gradient-to-r from-purple-500 to-blue-500 rounded-md">
-                  PRO
+                <span className="px-1.5 py-0.5 text-xs font-medium text-violet-800 bg-violet-100 dark:bg-violet-950 dark:text-violet-300 rounded-md">
+                  Pro
                 </span>
               )}
             </button>
@@ -546,20 +547,20 @@ export function SettingsSection() {
 
       {/* Success/Error Messages */}
       {success && (
-        <div className="mb-6 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-xl flex items-center gap-3 text-green-700 dark:text-green-300">
+        <div className="mb-6 p-4 bg-green-50 dark:bg-green-950 border border-green-200 dark:border-green-800 rounded-xl flex items-center gap-3 text-green-700 dark:text-green-300">
           <Check className="w-5 h-5 flex-shrink-0" />
           <span className="text-sm">{success}</span>
         </div>
       )}
       {error && (
-        <div className="mb-6 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl flex items-center gap-3 text-red-700 dark:text-red-300">
+        <div className="mb-6 p-4 bg-red-50 dark:bg-red-950 border border-red-200 dark:border-red-800 rounded-xl flex items-center gap-3 text-red-700 dark:text-red-300">
           <AlertCircle className="w-5 h-5 flex-shrink-0" />
           <span className="text-sm">{error}</span>
         </div>
       )}
 
       {/* Tab Content */}
-      <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm">
+      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-card">
 
         {/* Profile Tab */}
         {activeTab === 'profile' && (

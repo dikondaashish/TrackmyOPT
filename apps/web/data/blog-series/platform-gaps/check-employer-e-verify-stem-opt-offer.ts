@@ -3,6 +3,7 @@ import { platformGap, platformSources } from './shared';
 
 export const checkEmployerEVerifyStemOptOfferArticle = platformGap({
   slug: 'check-employer-e-verify-stem-opt-offer',
+  hub: 'stem-opt',
   title:
     'Is This Employer Enrolled in E-Verify? How to Check Before a STEM OPT Offer',
   seoTitle: 'Check If an Employer Uses E-Verify Before STEM OPT',
@@ -16,7 +17,7 @@ export const checkEmployerEVerifyStemOptOfferArticle = platformGap({
     'STEM OPT offer',
   ],
   readTime: '7 min read',
-  cta: 'opt-timeline',
+  cta: 'e-verify',
   imageAlt:
     'Illustration of a graduate comparing an offer letter with a laptop showing a shield and check mark',
   imageCaption: 'Conceptual illustration for educational context.',

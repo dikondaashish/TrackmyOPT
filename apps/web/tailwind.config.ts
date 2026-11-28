@@ -4,6 +4,8 @@ const {
   default: flattenColorPalette,
 } = require("tailwindcss/lib/util/flattenColorPalette");
 
+const tailwindColors = require("tailwindcss/colors");
+
 const config: Config = {
   darkMode: 'class',
   content: [
@@ -14,7 +16,38 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Apple-inspired color system
+        // One neutral family: every gray/zinc/neutral/stone class renders as
+        // slate, and green renders as emerald, so screens never mix greys.
+        gray: tailwindColors.slate,
+        zinc: tailwindColors.slate,
+        neutral: tailwindColors.slate,
+        stone: tailwindColors.slate,
+        green: tailwindColors.emerald,
+        // Status families (use these instead of raw red/amber/emerald)
+        success: {
+          DEFAULT: 'hsl(var(--success))',
+          soft: 'hsl(var(--success-soft))',
+          border: 'hsl(var(--success-border))',
+          text: 'hsl(var(--success-text))',
+        },
+        warning: {
+          DEFAULT: 'hsl(var(--warning))',
+          soft: 'hsl(var(--warning-soft))',
+          border: 'hsl(var(--warning-border))',
+          text: 'hsl(var(--warning-text))',
+        },
+        danger: {
+          DEFAULT: 'hsl(var(--danger))',
+          soft: 'hsl(var(--danger-soft))',
+          border: 'hsl(var(--danger-border))',
+          text: 'hsl(var(--danger-text))',
+        },
+        info: {
+          DEFAULT: 'hsl(var(--info))',
+          soft: 'hsl(var(--info-soft))',
+          border: 'hsl(var(--info-border))',
+          text: 'hsl(var(--info-text))',
+        },
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
@@ -23,6 +56,19 @@ const config: Config = {
         primary: {
           DEFAULT: 'hsl(var(--primary))',
           foreground: 'hsl(var(--primary-foreground))',
+          soft: 'hsl(var(--primary-soft))',
+          muted: 'hsl(var(--primary-muted))',
+          hover: 'hsl(var(--primary-hover))',
+        },
+        surface: {
+          DEFAULT: 'hsl(var(--surface))',
+          strong: 'hsl(var(--surface-strong))',
+        },
+        ink: {
+          DEFAULT: 'hsl(var(--ink))',
+          foreground: 'hsl(var(--ink-foreground))',
+          muted: 'hsl(var(--ink-muted))',
+          border: 'hsl(var(--ink-border))',
         },
         secondary: {
           DEFAULT: 'hsl(var(--secondary))',
@@ -55,6 +101,12 @@ const config: Config = {
           accent: 'hsl(var(--sidebar-accent))',
           'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
         },
+      },
+      boxShadow: {
+        // The dashboard sets --tmopt-shadow-card to none so its cards sit flat.
+        card: 'var(--tmopt-shadow-card, 0 1px 2px 0 hsl(var(--shadow-color) / 0.05), 0 1px 3px 0 hsl(var(--shadow-color) / 0.06))',
+        elevated: '0 2px 4px -1px hsl(var(--shadow-color) / 0.06), 0 12px 24px -8px hsl(var(--shadow-color) / 0.14)',
+        button: '0 1px 2px 0 hsl(var(--shadow-color) / 0.12), inset 0 1px 0 0 hsl(0 0% 100% / 0.12)',
       },
       animation: {
         aurora: "aurora 60s linear infinite",

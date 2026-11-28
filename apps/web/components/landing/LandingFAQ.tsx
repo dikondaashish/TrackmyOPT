@@ -50,19 +50,12 @@ export function LandingFAQ() {
     const [openIndex, setOpenIndex] = useState<number | null>(0);
 
     return (
-        <section id="faq" className="py-24 relative">
-            <div className="absolute inset-0 bg-white/30 dark:bg-black/20 backdrop-blur-[2px] -z-10" />
+        <section id="faq" className="py-24 bg-surface border-t border-border relative">
             <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Section Header */}
                 <div className="text-center mb-16">
-                    <span className="inline-block px-4 py-1.5 bg-rose-100 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 text-sm font-medium rounded-full mb-4">
-                        FAQ
-                    </span>
                     <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6">
-                        Frequently Asked{" "}
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-600 to-pink-600">
-                            Questions
-                        </span>
+                        Frequently asked questions
                     </h2>
                     <p className="text-lg text-gray-600 dark:text-gray-300">
                         Everything you need to know about TrackMyOPT.
@@ -74,7 +67,7 @@ export function LandingFAQ() {
                     {faqs.map((faq, index) => (
                         <div
                             key={index}
-                            className="bg-gray-50 dark:bg-zinc-800 rounded-xl border border-gray-200 dark:border-zinc-700 overflow-hidden"
+                            className="surface-card overflow-hidden"
                             itemScope
                             itemType="https://schema.org/Question"
                         >

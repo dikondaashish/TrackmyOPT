@@ -1,10 +1,11 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { Clock, ArrowRight, CheckCircle2, AlertTriangle, BookOpen, Shield, Building2, FileText, XCircle } from "lucide-react";
+import { Clock, ArrowRight, CheckCircle2, AlertTriangle, Shield, Building2, XCircle } from "lucide-react";
 import { AuthorBio } from "@/components/blog/AuthorBio";
 import { BlogPostSchema } from "@/components/blog/BlogPostSchema";
 
 import { BreadcrumbSchema } from "@/components/BreadcrumbSchema";
+import { BlogProductCTA } from "@/components/blog/BlogProductCTA";
 export const metadata: Metadata = {
     title: "STEM OPT Employer Requirements 2026: E-Verify, I-983 & Compliance Checklist",
     description: "Complete guide to STEM OPT employer requirements in 2026. E-Verify enrollment, Form I-983 obligations, wage rules, reporting deadlines, and a full compliance checklist for employers hiring STEM OPT workers.",
@@ -42,8 +43,7 @@ export default function STEMOPTEmployerRequirementsArticle() {
 
             <header className="mb-12">
                 <div className="flex items-center gap-3 mb-4">
-                    <span className="inline-flex items-center px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 text-xs font-semibold">STEM OPT</span>
-                    <span className="text-sm text-gray-500 flex items-center gap-1"><Clock className="w-3.5 h-3.5" />9 min read</span>
+                    <span className="text-sm text-gray-500 dark:text-gray-400 flex items-center gap-1"><Clock className="w-3.5 h-3.5" />Stem opt · 9 min read</span>
                 </div>
                 <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
                     STEM OPT Employer Requirements 2026: E-Verify, I-983 & Compliance Checklist
@@ -58,22 +58,22 @@ export default function STEMOPTEmployerRequirementsArticle() {
                 <span>Last Updated: February 2026</span>
             </div>
 
-            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 border border-blue-200 dark:border-blue-800 rounded-2xl p-6 mb-10">
+            <div className="border rounded-xl p-6 mb-10 border-primary-muted bg-primary-soft">
                 <p className="text-sm font-semibold text-blue-600 dark:text-blue-400 mb-2">Quick Answer</p>
                 <p className="text-lg text-gray-800 dark:text-gray-200 leading-relaxed font-medium">
                     STEM OPT employers must be enrolled in E-Verify, provide a structured training experience documented in a Form I-983, and comply with all labor law protections including paying the actual or prevailing wage. The employer cannot replace or act as a staffing agency for placing students at third-party client sites.
                 </p>
             </div>
 
-            <div className="bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800 rounded-2xl p-6 mb-10">
-                <h2 className="text-lg font-bold text-purple-900 dark:text-purple-100 mb-3 flex items-center gap-2"><BookOpen className="w-5 h-5" />Key Takeaway</h2>
+            <div className="bg-purple-50 dark:bg-purple-950 border border-purple-200 dark:border-purple-800 rounded-xl p-6 mb-10">
+                <h2 className="text-lg font-bold text-purple-900 dark:text-purple-100 mb-3">Key Takeaway</h2>
                 <p className="text-purple-800 dark:text-purple-200 font-medium">
                     STEM OPT employers must be <strong>enrolled in E-Verify</strong>, complete <strong>Form I-983</strong> with the student, pay <strong>commensurate wages</strong>, report material changes within <strong>5 business days</strong>, and submit evaluations at 12 and 24 months. Non-compliance can terminate the student's work authorization.
                 </p>
                 <p className="text-purple-700 dark:text-purple-300 text-sm mt-2">Source: <a href="https://www.ice.gov/sevis/stemopt" target="_blank" rel="noopener noreferrer" className="underline">ICE.gov STEM OPT Hub</a> | <a href="https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-214/subpart-A/section-214.16" target="_blank" rel="noopener noreferrer" className="underline">8 CFR 214.16</a></p>
             </div>
 
-            <div className="bg-gray-50 dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 p-6 mb-10">
+            <div className="border rounded-xl border-border p-6 mb-10 bg-surface">
                 <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4">In This Guide</h2>
                 <nav className="grid md:grid-cols-2 gap-2">
                     {[["#overview", "What Employers Must Know About STEM OPT"], ["#e-verify", "E-Verify Enrollment: The Non-Negotiable"], ["#i983", "Form I-983: The Training Plan"], ["#reporting", "Employer Reporting Requirements"], ["#wages", "Wage Requirements"], ["#non-compliant", "What If Your Employer Doesn't Meet Requirements?"], ["#consequences", "Consequences of Non-Compliance"], ["#checklist", "Employer Compliance Checklist"], ["#timeline", "Key Employer Deadlines"]].map(([href, text]) => (
@@ -83,6 +83,8 @@ export default function STEMOPTEmployerRequirementsArticle() {
             </div>
 
             <div className="prose prose-lg prose-longform dark:prose-invert max-w-none">
+
+                <BlogProductCTA variant="e-verify" sourcePage="/blog/stem-opt-employer-requirements" placement="top" />
 
                 <section id="overview" className="mb-12">
                     <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">What Employers Must Know About STEM OPT</h2>
@@ -100,7 +102,7 @@ export default function STEMOPTEmployerRequirementsArticle() {
                             { area: "Wage Compliance", desc: "Employer must pay a salary commensurate with what similarly situated U.S. workers earn in the same role and location." },
                             { area: "Supervision & Mentoring", desc: "Employer must provide structured oversight, not merely assign regular work duties." },
                         ].map((item, i) => (
-                            <div key={i} className="p-4 bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 flex items-start gap-3">
+                            <div key={i} className="border p-4 rounded-xl border-border flex items-start gap-3 bg-card shadow-card">
                                 <Shield className="w-5 h-5 text-purple-500 mt-0.5 flex-shrink-0" />
                                 <div><h3 className="font-semibold text-gray-900 dark:text-white">{item.area}</h3><p className="text-sm text-gray-600 dark:text-gray-400 mt-1">{item.desc}</p></div>
                             </div>
@@ -120,13 +122,13 @@ export default function STEMOPTEmployerRequirementsArticle() {
                             { question: "What if my employer is not enrolled?", answer: "Your employer can enroll in E-Verify at e-verify.gov — the process typically takes 1-2 weeks. However, if they refuse, you cannot do STEM OPT at that company. You would need to find an E-Verify employer before your initial OPT expires." },
                             { question: "Does every company location need E-Verify?", answer: "The E-Verify enrollment must cover the specific worksite where the STEM OPT student will work. Some companies enroll all locations under one ID; others have separate IDs per site." },
                         ].map((item, i) => (
-                            <div key={i} className="p-4 bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800">
+                            <div key={i} className="border p-4 rounded-xl border-border bg-card shadow-card">
                                 <h3 className="font-semibold text-gray-900 dark:text-white text-sm">{item.question}</h3>
                                 <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">{item.answer}</p>
                             </div>
                         ))}
                     </div>
-                    <div className="p-4 bg-amber-50 dark:bg-amber-900/20 rounded-xl border border-amber-200 dark:border-amber-800 flex items-start gap-3">
+                    <div className="p-4 bg-amber-50 dark:bg-amber-950 rounded-xl border border-amber-200 dark:border-amber-800 flex items-start gap-3">
                         <AlertTriangle className="w-5 h-5 text-amber-600 mt-0.5 flex-shrink-0" />
                         <p className="text-sm text-amber-800 dark:text-amber-200"><strong>Important:</strong> If your employer loses E-Verify enrollment after your STEM OPT begins, they must notify you immediately. You then have <strong>60 days</strong> to either find a new E-Verify employer or take other action to maintain status.</p>
                     </div>
@@ -138,19 +140,19 @@ export default function STEMOPTEmployerRequirementsArticle() {
                         The I-983 is the centerpiece of STEM OPT. It transforms the employer-employee relationship from a standard job into a <strong>structured training opportunity</strong>. Both you and your employer must complete and sign it before your DSO can recommend STEM OPT. For a detailed walkthrough of every section, see our <Link href="/blog/i-983-training-plan-guide" className="text-blue-600 dark:text-blue-400 underline font-medium">complete I-983 guide</Link>.
                     </p>
                     <div className="grid md:grid-cols-2 gap-4 mb-4">
-                        <div className="p-4 bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800">
-                            <h3 className="font-semibold text-gray-900 dark:text-white mb-2 flex items-center gap-2"><FileText className="w-4 h-4 text-purple-500" />Employer Sections</h3>
+                        <div className="border p-4 rounded-xl border-border bg-card shadow-card">
+                            <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Employer Sections</h3>
                             <ul className="space-y-1">
                                 {["Company legal name, EIN, and address", "E-Verify Company Identification Number", "Detailed training objectives and goals", "Supervision and mentoring plan", "How training relates to the student's STEM degree", "Performance evaluation schedule", "Employer supervisor signature"].map((item, i) => (
-                                    <li key={i} className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-400"><CheckCircle2 className="w-3.5 h-3.5 text-green-500 mt-0.5 flex-shrink-0" />{item}</li>
+                                    <li key={i} className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-400"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 mt-0.5 flex-shrink-0" />{item}</li>
                                 ))}
                             </ul>
                         </div>
-                        <div className="p-4 bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800">
-                            <h3 className="font-semibold text-gray-900 dark:text-white mb-2 flex items-center gap-2"><FileText className="w-4 h-4 text-blue-500" />Student Sections</h3>
+                        <div className="border p-4 rounded-xl border-border bg-card shadow-card">
+                            <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Student Sections</h3>
                             <ul className="space-y-1">
                                 {["Full legal name and contact info", "SEVIS ID number", "Degree program and CIP code", "Student certification and signature", "Acknowledgment of reporting requirements", "Acknowledgment of employment conditions"].map((item, i) => (
-                                    <li key={i} className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-400"><CheckCircle2 className="w-3.5 h-3.5 text-green-500 mt-0.5 flex-shrink-0" />{item}</li>
+                                    <li key={i} className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-400"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 mt-0.5 flex-shrink-0" />{item}</li>
                                 ))}
                             </ul>
                         </div>
@@ -165,12 +167,12 @@ export default function STEMOPTEmployerRequirementsArticle() {
                     <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
                         STEM OPT employers have ongoing reporting obligations that extend throughout the entire 24-month extension period. Missing these deadlines can jeopardize the student's immigration status.
                     </p>
-                    <div className="overflow-x-auto mb-4">
+                    <div className="overflow-x-auto mb-4 surface-card [&>table]:border-hidden [&>table]:my-0">
                         <table className="w-full border-collapse text-sm">
-                            <thead><tr className="bg-gray-100 dark:bg-zinc-800">
-                                <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border dark:border-zinc-700">Obligation</th>
-                                <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border dark:border-zinc-700">Deadline</th>
-                                <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border dark:border-zinc-700">Details</th>
+                            <thead><tr className="bg-surface-strong">
+                                <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border border-border">Obligation</th>
+                                <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border border-border">Deadline</th>
+                                <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border border-border">Details</th>
                             </tr></thead>
                             <tbody>
                                 {[
@@ -181,15 +183,15 @@ export default function STEMOPTEmployerRequirementsArticle() {
                                     ["Annual wage review", "At each evaluation", "Confirm compensation is still commensurate with U.S. workers in the same position and location"],
                                 ].map(([obligation, deadline, details], i) => (
                                     <tr key={i} className={i % 2 === 0 ? "bg-gray-50 dark:bg-zinc-900" : ""}>
-                                        <td className="p-3 border dark:border-zinc-700 font-medium text-gray-900 dark:text-white">{obligation}</td>
-                                        <td className="p-3 border dark:border-zinc-700 text-gray-700 dark:text-gray-300">{deadline}</td>
-                                        <td className="p-3 border dark:border-zinc-700 text-gray-600 dark:text-gray-400">{details}</td>
+                                        <td className="p-3 border border-border font-medium text-gray-900 dark:text-white">{obligation}</td>
+                                        <td className="p-3 border border-border text-gray-700 dark:text-gray-300">{deadline}</td>
+                                        <td className="p-3 border border-border text-gray-600 dark:text-gray-400">{details}</td>
                                     </tr>
                                 ))}
                             </tbody>
                         </table>
                     </div>
-                    <div className="p-4 bg-amber-50 dark:bg-amber-900/20 rounded-xl border border-amber-200 dark:border-amber-800 flex items-start gap-3">
+                    <div className="p-4 bg-amber-50 dark:bg-amber-950 rounded-xl border border-amber-200 dark:border-amber-800 flex items-start gap-3">
                         <AlertTriangle className="w-5 h-5 text-amber-600 mt-0.5 flex-shrink-0" />
                         <p className="text-sm text-amber-800 dark:text-amber-200"><strong>Validation reports:</strong> SEVP may send validation requests to employers asking them to confirm a STEM OPT student's employment. Failure to respond can result in termination of the student's STEM OPT authorization.</p>
                     </div>
@@ -207,8 +209,8 @@ export default function STEMOPTEmployerRequirementsArticle() {
                             { rule: "Unpaid STEM OPT is generally prohibited", detail: "Unlike initial OPT where unpaid internships or volunteer work may count as employment, STEM OPT must be paid employment. The only narrow exception is bona fide volunteer work at nonprofits, but this does not count as STEM OPT employment." },
                             { rule: "Part-time minimum", detail: "You must work at least 20 hours per week. Compensation must still be commensurate on a pro-rata basis for part-time positions." },
                         ].map((item, i) => (
-                            <div key={i} className="p-4 bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 flex items-start gap-3">
-                                <Building2 className="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" />
+                            <div key={i} className="border p-4 rounded-xl border-border flex items-start gap-3 bg-card shadow-card">
+                                <Building2 className="w-5 h-5 text-emerald-500 mt-0.5 flex-shrink-0" />
                                 <div><h3 className="font-semibold text-gray-900 dark:text-white">{item.rule}</h3><p className="text-sm text-gray-600 dark:text-gray-400 mt-1">{item.detail}</p></div>
                             </div>
                         ))}
@@ -227,8 +229,8 @@ export default function STEMOPTEmployerRequirementsArticle() {
                             { option: "Use the unemployment clock strategically", desc: "On STEM OPT, you have up to 150 total unemployment days (90 initial + 60 STEM extension). Use this window to search for a compliant employer, but don't wait until the limit is near.", timeline: "Track days carefully" },
                             { option: "Consider H-1B cap-gap or other status options", desc: "If you're approaching your STEM OPT expiration and employer issues persist, explore H-1B sponsorship, change of status, or other visa pathways before your authorization ends.", timeline: "Consult an attorney early" },
                         ].map((item, i) => (
-                            <div key={i} className="p-4 bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800">
-                                <h3 className="font-semibold text-gray-900 dark:text-white flex items-center gap-2"><ArrowRight className="w-4 h-4 text-purple-500" />{item.option}</h3>
+                            <div key={i} className="border p-4 rounded-xl border-border bg-card shadow-card">
+                                <h3 className="font-semibold text-gray-900 dark:text-white">{item.option}</h3>
                                 <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">{item.desc}</p>
                                 <p className="text-xs text-purple-600 dark:text-purple-400 mt-2 font-medium">Timeline: {item.timeline}</p>
                             </div>
@@ -242,7 +244,7 @@ export default function STEMOPTEmployerRequirementsArticle() {
                         When an employer fails to meet STEM OPT requirements, the consequences affect both the student and the company. Understanding these risks can motivate reluctant employers to take compliance seriously.
                     </p>
                     <div className="grid md:grid-cols-2 gap-4">
-                        <div className="p-4 bg-red-50 dark:bg-red-900/20 rounded-xl border border-red-100 dark:border-red-800">
+                        <div className="p-4 bg-red-50 dark:bg-red-950 rounded-xl border border-red-100 dark:border-red-800">
                             <h3 className="font-bold text-red-900 dark:text-red-100 mb-2 flex items-center gap-2"><XCircle className="w-4 h-4" />Impact on Students</h3>
                             <ul className="space-y-1">
                                 {["STEM OPT work authorization can be terminated", "Unemployment clock begins ticking immediately", "Must find new compliant employer within 60 days", "Risk of accruing unlawful presence if no resolution", "May lose eligibility for future immigration benefits"].map((item, i) => (
@@ -250,7 +252,7 @@ export default function STEMOPTEmployerRequirementsArticle() {
                                 ))}
                             </ul>
                         </div>
-                        <div className="p-4 bg-amber-50 dark:bg-amber-900/20 rounded-xl border border-amber-100 dark:border-amber-800">
+                        <div className="p-4 bg-amber-50 dark:bg-amber-950 rounded-xl border border-amber-100 dark:border-amber-800">
                             <h3 className="font-bold text-amber-900 dark:text-amber-100 mb-2 flex items-center gap-2"><AlertTriangle className="w-4 h-4" />Impact on Employers</h3>
                             <ul className="space-y-1">
                                 {["SEVP may flag the company for future audits", "Loss of ability to hire STEM OPT students", "E-Verify enrollment may be reviewed or terminated", "Potential DOL investigation for wage violations", "Reputational risk with international student community"].map((item, i) => (
@@ -266,13 +268,13 @@ export default function STEMOPTEmployerRequirementsArticle() {
                     <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
                         Use this checklist to verify your employer meets every STEM OPT requirement. Share it with your HR department or hiring manager.
                     </p>
-                    <div className="overflow-x-auto">
+                    <div className="overflow-x-auto my-6 surface-card [&>table]:border-hidden [&>table]:my-0">
                         <table className="w-full border-collapse text-sm">
-                            <thead><tr className="bg-gray-100 dark:bg-zinc-800">
-                                <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border dark:border-zinc-700 w-8">#</th>
-                                <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border dark:border-zinc-700">Requirement</th>
-                                <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border dark:border-zinc-700">Category</th>
-                                <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border dark:border-zinc-700">Priority</th>
+                            <thead><tr className="bg-surface-strong">
+                                <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border border-border w-8">#</th>
+                                <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border border-border">Requirement</th>
+                                <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border border-border">Category</th>
+                                <th className="text-left p-3 font-semibold text-gray-900 dark:text-white border border-border">Priority</th>
                             </tr></thead>
                             <tbody>
                                 {[
@@ -288,10 +290,10 @@ export default function STEMOPTEmployerRequirementsArticle() {
                                     ["10", "Employer will respond to SEVP validation requests", "Compliance", "Required"],
                                 ].map(([num, req, category, priority], i) => (
                                     <tr key={i} className={i % 2 === 0 ? "bg-gray-50 dark:bg-zinc-900" : ""}>
-                                        <td className="p-3 border dark:border-zinc-700 text-gray-500 dark:text-gray-400 font-mono">{num}</td>
-                                        <td className="p-3 border dark:border-zinc-700 text-gray-900 dark:text-white font-medium">{req}</td>
-                                        <td className="p-3 border dark:border-zinc-700 text-gray-600 dark:text-gray-400">{category}</td>
-                                        <td className="p-3 border dark:border-zinc-700"><span className="inline-flex items-center px-2 py-0.5 rounded-full bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300 text-xs font-semibold">{priority}</span></td>
+                                        <td className="p-3 border border-border text-gray-500 dark:text-gray-400 tabular-nums">{num}</td>
+                                        <td className="p-3 border border-border text-gray-900 dark:text-white font-medium">{req}</td>
+                                        <td className="p-3 border border-border text-gray-600 dark:text-gray-400">{category}</td>
+                                        <td className="p-3 border border-border"><span className="inline-flex items-center rounded-md px-2 py-0.5 bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-300 text-xs font-medium">{priority}</span></td>
                                     </tr>
                                 ))}
                             </tbody>
@@ -314,9 +316,9 @@ export default function STEMOPTEmployerRequirementsArticle() {
                             { step: "When SEVP requests validation", action: "Respond promptly to any validation inquiries from SEVP confirming the student's employment. Non-response can terminate authorization.", color: "red" },
                         ].map((item, i) => (
                             <div key={i} className="flex gap-4 items-start">
-                                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center text-purple-700 dark:text-purple-300 text-xs font-bold">{i + 1}</div>
+                                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-purple-100 dark:bg-purple-950 flex items-center justify-center text-purple-700 dark:text-purple-300 text-xs font-bold">{i + 1}</div>
                                 <div className="flex-1 pb-4 border-l-2 border-purple-100 dark:border-zinc-800 pl-4 -ml-[1px]">
-                                    <p className="text-xs font-semibold text-purple-600 dark:text-purple-400 uppercase">{item.step}</p>
+                                    <p className="text-xs font-semibold text-purple-600 dark:text-purple-400">{item.step}</p>
                                     <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">{item.action}</p>
                                 </div>
                             </div>
@@ -334,7 +336,7 @@ export default function STEMOPTEmployerRequirementsArticle() {
                             { question: "Can I change employers on STEM OPT?", answer: "Yes. You can change employers on STEM OPT, but the new employer must also be enrolled in E-Verify. You need to submit a new I-983 with the new employer within 10 days of starting the new position. Report the change to your DSO within 10 days as well. There is no separate USCIS filing required — the transfer happens through your DSO and SEVIS." },
                             { question: "How often must employers evaluate STEM OPT employees?", answer: "Employers must complete two formal evaluations: one at the 12-month midpoint and one at the conclusion of the 24-month STEM OPT period. These evaluations assess training progress against the goals outlined in the I-983. The DSO submits these evaluations to SEVP. Missing evaluations can trigger compliance issues." },
                         ].map((faq, i) => (
-                            <div key={i} className="p-5 bg-gray-50 dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800">
+                            <div key={i} className="border p-5 rounded-xl border-border bg-card shadow-card">
                                 <h3 className="font-bold text-gray-900 dark:text-white mb-2">{faq.question}</h3>
                                 <p className="text-gray-600 dark:text-gray-400 text-sm">{faq.answer}</p>
                             </div>
@@ -343,7 +345,9 @@ export default function STEMOPTEmployerRequirementsArticle() {
                 </section>
             </div>
 
-            <div className="bg-gray-50 dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 p-6 mt-10">
+            <BlogProductCTA variant="e-verify" sourcePage="/blog/stem-opt-employer-requirements" placement="bottom" />
+
+            <div className="border rounded-xl border-border p-6 mt-10 bg-surface">
                 <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Related Guides</h2>
                 <div className="grid sm:grid-cols-2 gap-3">
                     <Link href="/blog/stem-opt-extension-guide" className="text-blue-600 dark:text-blue-400 hover:underline text-sm">→ Complete STEM OPT Extension Guide</Link>
@@ -359,10 +363,10 @@ export default function STEMOPTEmployerRequirementsArticle() {
 
             <AuthorBio />
 
-            <div className="bg-gradient-to-r from-purple-600 to-violet-600 rounded-2xl p-8 text-center text-white mt-12">
+            <div className="not-prose rounded-xl p-8 text-center text-ink-foreground mt-12 bg-ink border border-ink-border shadow-elevated">
                 <h2 className="text-2xl font-bold mb-3">Find E-Verify Employers for STEM OPT</h2>
-                <p className="text-purple-100 mb-6 max-w-lg mx-auto">Search our database of 25,000+ employers with E-Verify status, H-1B approval rates, and salary data — all free.</p>
-                <Link href="/features/sponsors" className="inline-flex items-center gap-2 px-6 py-3 bg-white text-purple-600 rounded-xl font-semibold hover:bg-purple-50 transition-colors">
+                <p className="text-ink-muted mb-6 max-w-lg mx-auto">Search our database of 25,000+ employers with E-Verify status, H-1B approval rates, and salary data — all free.</p>
+                <Link href="/features/sponsors" className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold transition-colors bg-blue-600 text-white hover:bg-blue-500 shadow-button">
                     Search Employers <ArrowRight className="w-4 h-4" />
                 </Link>
             </div>

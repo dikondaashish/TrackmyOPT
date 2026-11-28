@@ -3,11 +3,10 @@
 import {
   ArrowRight,
   Check,
-  Shield,
-  Star,
   type LucideIcon,
 } from 'lucide-react';
 import Link from 'next/link';
+import { useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   getPricingModalDedicatedConsentLabel,
@@ -52,6 +51,8 @@ interface PricingModalPlanCardProps {
   onProConsentToggle: () => void;
   onDedicatedConsentToggle: () => void;
   onUpgrade: (planId: string) => void;
+  /** The pay button was pressed before the consent box was ticked. */
+  onConsentMissing?: (planId: string) => void;
 }
 
 export function PricingModalPlanCard({
@@ -66,7 +67,23 @@ export function PricingModalPlanCard({
   onProConsentToggle,
   onDedicatedConsentToggle,
   onUpgrade,
+  onConsentMissing,
 }: PricingModalPlanCardProps) {
+  const [consentPrompt, setConsentPrompt] = useState(false);
+  const consentRef = useRef<HTMLInputElement>(null);
+  const hasConsent = plan.id === 'pro' ? proConsent : dedicatedConsent;
+  const showConsentPrompt = consentPrompt && !hasConsent;
+  // Checkout still cannot start without consent. An unticked box now gets a
+  // visible prompt on click; the button used to sit greyed out and unresponsive.
+  const handleCta = () => {
+    if (plan.id === 'pro' ? !proConsent : !dedicatedConsent) {
+      setConsentPrompt(true);
+      consentRef.current?.focus();
+      onConsentMissing?.(plan.id);
+      return;
+    }
+    onUpgrade(plan.id);
+  };
   const Icon = plan.icon;
   const monthlyDisplay = plan.monthlyPrice;
   const yearlyTotal = plan.yearlyPrice;
@@ -88,30 +105,28 @@ export function PricingModalPlanCard({
     <div
       id={`pricing-plan-${plan.id}`}
       className={cn(
-        'relative rounded-2xl md:rounded-xl transition-all duration-300 flex flex-col h-full',
+        'relative rounded-xl flex flex-col h-full',
         plan.popular
-          ? 'bg-gradient-to-b from-violet-500/[0.08] via-violet-500/[0.03] to-transparent ring-2 ring-violet-500/40 shadow-xl shadow-violet-500/10'
+          ? 'bg-card ring-2 ring-violet-500 shadow-elevated'
           : plan.id === 'dedicated'
-            ? 'bg-gradient-to-b from-amber-500/[0.06] via-amber-500/[0.02] to-transparent ring-2 ring-amber-500/30 shadow-lg shadow-amber-500/5'
-            : 'bg-card/60 border hover:border-border/80 hover:shadow-lg',
+            ? 'bg-card ring-2 ring-amber-500 shadow-card'
+            : 'bg-card border shadow-card',
         plan.borderColor,
         isInitialPlan && 'ring-offset-2 ring-offset-background'
       )}
     >
       {plan.popular && (
         <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 z-10">
-          <div className="flex items-center gap-1 px-3 py-1 rounded-full bg-gradient-to-r from-violet-600 to-indigo-600 text-white text-[10px] font-bold uppercase tracking-wide shadow-lg shadow-violet-500/30">
-            <Star className="w-3 h-3 fill-current" />
-            {salesMeta?.badge ?? 'Most Popular'}
+          <div className="rounded-md bg-violet-600 px-2.5 py-0.5 text-xs font-semibold text-white shadow-button">
+            {salesMeta?.badge ?? 'Most popular'}
           </div>
         </div>
       )}
 
       {plan.id === 'dedicated' && (
         <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 z-10">
-          <div className="flex items-center gap-1 px-3 py-1 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 text-white text-[10px] font-bold uppercase tracking-wide shadow-lg shadow-amber-500/30">
-            <Shield className="w-3 h-3" />
-            {salesMeta?.badge ?? 'Priority Support'}
+          <div className="rounded-md bg-amber-600 px-2.5 py-0.5 text-xs font-semibold text-white shadow-button">
+            {salesMeta?.badge ?? 'Priority support'}
           </div>
         </div>
       )}
@@ -124,7 +139,7 @@ export function PricingModalPlanCard({
       >
         <div className="mb-3 md:mb-2">
           <div className="flex items-center gap-2.5 md:gap-2 mb-2 md:mb-1.5">
-            <div className={cn('p-2 md:p-1.5 rounded-lg shadow-sm', plan.iconBg)}>
+            <div className={cn('p-2 md:p-1.5 rounded-lg', plan.iconBg)}>
               <Icon
                 className={cn(
                   'w-[18px] h-[18px] md:w-4 md:h-4',
@@ -169,11 +184,11 @@ export function PricingModalPlanCard({
           </div>
         </div>
 
-        <div className="mb-3 md:mb-2 pb-3 md:pb-2 border-b border-border/50">
+        <div className="mb-3 md:mb-2 pb-3 md:pb-2 border-b border-border">
           {plan.id === 'free' ? (
             <>
               <div className="flex items-baseline gap-2">
-                <span className="text-3xl md:text-2xl font-bold tracking-tight text-foreground">
+                <span className="text-3xl md:text-2xl font-bold text-foreground">
                   $0
                 </span>
               </div>
@@ -183,11 +198,11 @@ export function PricingModalPlanCard({
             </>
           ) : hasProIntroOffer ? (
             <>
-              <p className="mb-1 text-[10px] font-bold uppercase tracking-wide text-violet-700 dark:text-violet-300">
+              <p className="mb-1 text-[10px] font-bold text-violet-700 dark:text-violet-300">
                 First-time Pro offer
               </p>
               <div className="flex items-baseline gap-2 flex-wrap">
-                <span className="text-4xl md:text-3xl font-bold tracking-tight text-foreground tabular-nums">
+                <span className="text-4xl md:text-3xl font-bold text-foreground tabular-nums">
                   ${PRO_PAID_INTRO_PRICE.toFixed(2)}
                 </span>
                 <span className="text-sm md:text-xs font-medium text-muted-foreground">
@@ -210,14 +225,14 @@ export function PricingModalPlanCard({
             </>
           ) : isYearly ? (
             <>
-              <div className="mb-0.5 text-[11px] font-medium text-muted-foreground/70 line-through tabular-nums">
+              <div className="mb-0.5 text-[11px] font-medium text-muted-foreground line-through tabular-nums">
                 ${formatMonthlyEquivalentFromYearly(yearlyListTotal)}
                 /mo
               </div>
               <div className="flex items-baseline gap-1 flex-wrap">
                 <span
                   className={cn(
-                    'font-bold tracking-tight text-foreground tabular-nums',
+                    'font-bold text-foreground tabular-nums',
                     checkoutPage
                       ? 'text-3xl md:text-[1.65rem]'
                       : 'text-3xl md:text-2xl'
@@ -230,7 +245,7 @@ export function PricingModalPlanCard({
                 </span>
               </div>
               <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-xs md:text-[11px] text-muted-foreground">
-                <span className="text-muted-foreground/90">
+                <span className="text-muted-foreground">
                   ${yearlyTotal.toFixed(2)} billed yearly
                 </span>
                 <span className="font-semibold text-emerald-600 dark:text-emerald-400">
@@ -240,13 +255,13 @@ export function PricingModalPlanCard({
             </>
           ) : (
             <>
-              <div className="mb-0.5 text-[11px] font-medium text-muted-foreground/70 line-through tabular-nums">
+              <div className="mb-0.5 text-[11px] font-medium text-muted-foreground line-through tabular-nums">
                 ${monthlyListDisplay.toFixed(2)}/mo
               </div>
               <div className="flex items-baseline gap-2 flex-wrap">
                 <span
                   className={cn(
-                    'font-bold tracking-tight text-foreground tabular-nums',
+                    'font-bold text-foreground tabular-nums',
                     checkoutPage
                       ? 'text-3xl md:text-[1.65rem]'
                       : 'text-3xl md:text-2xl'
@@ -303,17 +318,24 @@ export function PricingModalPlanCard({
               <label
                 className={cn(
                   'flex items-start gap-2.5 rounded-lg border p-2.5 my-3 cursor-pointer min-h-[44px] select-none transition-all duration-200',
+                  showConsentPrompt && 'ring-2 ring-red-500',
                   plan.id === 'pro'
                     ? proConsent
-                      ? 'border-violet-500 bg-violet-500/[0.06]'
-                      : 'border-border/60 bg-transparent hover:border-violet-400/50'
+                      ? 'border-violet-500 bg-violet-50 dark:bg-violet-950'
+                      : 'border-border bg-transparent hover:border-violet-400'
                     : dedicatedConsent
-                      ? 'border-amber-500 bg-amber-500/[0.06]'
-                      : 'border-border/60 bg-transparent hover:border-amber-400/50'
+                      ? 'border-amber-500 bg-amber-50 dark:bg-amber-950'
+                      : 'border-border bg-transparent hover:border-amber-400'
                 )}
               >
                 <input
+                  ref={consentRef}
                   type="checkbox"
+                  aria-describedby={
+                    showConsentPrompt
+                      ? `pricing-consent-prompt-${plan.id}`
+                      : undefined
+                  }
                   checked={plan.id === 'pro' ? proConsent : dedicatedConsent}
                   onChange={() =>
                     plan.id === 'pro'
@@ -345,6 +367,16 @@ export function PricingModalPlanCard({
                       })}
                 </span>
               </label>
+
+              {showConsentPrompt && (
+                <p
+                  id={`pricing-consent-prompt-${plan.id}`}
+                  role="alert"
+                  className="-mt-1 mb-2 text-xs font-medium text-red-700 dark:text-red-400"
+                >
+                  Tick the box above to continue.
+                </p>
+              )}
 
               <p
                 className={cn(
@@ -383,25 +415,21 @@ export function PricingModalPlanCard({
               </p>
 
               <Button
-                onClick={() => onUpgrade(plan.id)}
+                onClick={handleCta}
                 disabled={
-                  isLoading ||
-                  (plan.id === 'pro' && proIntroEligible === null) ||
-                  (plan.id === 'pro' ? !proConsent : !dedicatedConsent)
+                  isLoading || (plan.id === 'pro' && proIntroEligible === null)
                 }
                 className={cn(
-                  'w-full h-9 md:h-8 text-xs md:text-[11px] font-semibold transition-all duration-300',
+                  'w-full h-9 md:h-8 text-xs md:text-[11px] font-semibold shadow-button transition-colors',
                   plan.popular
-                    ? 'bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 shadow-lg shadow-violet-500/25 hover:shadow-violet-500/40 md:hover:scale-[1.01]'
-                    : 'bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 shadow-lg shadow-amber-500/20 hover:shadow-amber-500/30 md:hover:scale-[1.01]',
-                  (plan.id === 'pro' ? !proConsent : !dedicatedConsent) &&
-                    '!opacity-40 !cursor-not-allowed !shadow-none'
+                    ? 'bg-violet-600 hover:bg-violet-700'
+                    : 'bg-amber-500 hover:bg-amber-600'
                 )}
               >
                 <span className="flex items-center gap-1.5">
                   {isLoading ? (
                     <>
-                      <span className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                      <span className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
                       Processing...
                     </>
                   ) : plan.popular ? (
@@ -427,7 +455,7 @@ export function PricingModalPlanCard({
 
         <div className="flex-1">
           {salesMeta && (
-            <ul className="space-y-1.5 mb-3 pb-3 border-b border-border/40">
+            <ul className="space-y-1.5 mb-3 pb-3 border-b border-border">
               {salesMeta.highlights.map((highlight) => (
                 <li key={highlight} className="flex items-start gap-2">
                   <Check
@@ -445,7 +473,7 @@ export function PricingModalPlanCard({
               ))}
             </ul>
           )}
-          <p className="text-[10px] uppercase tracking-wide font-semibold text-muted-foreground mb-2">
+          <p className="text-[10px] font-semibold text-muted-foreground mb-2">
             Full feature list
           </p>
           <ul className="space-y-1.5 md:space-y-1 max-h-[min(280px,42vh)] overflow-y-auto pr-0.5">
@@ -460,21 +488,13 @@ export function PricingModalPlanCard({
                 <div
                   className={cn(
                     'mt-0.5 flex-shrink-0 rounded-full p-0.5 md:p-px',
-                    plan.popular
-                      ? 'bg-violet-500/10'
-                      : plan.id === 'dedicated'
-                        ? 'bg-amber-500/10'
-                        : 'bg-muted'
+                    'bg-emerald-50 dark:bg-emerald-950'
                   )}
                 >
                   <Check
                     className={cn(
                       'w-2.5 h-2.5 md:w-2 md:h-2',
-                      plan.popular
-                        ? 'text-violet-600 dark:text-violet-400'
-                        : plan.id === 'dedicated'
-                          ? 'text-amber-600 dark:text-amber-400'
-                          : 'text-muted-foreground'
+                      'text-emerald-600 dark:text-emerald-400'
                     )}
                   />
                 </div>

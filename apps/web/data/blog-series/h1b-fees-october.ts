@@ -3,6 +3,7 @@ import { policySources as s, policyVisual } from './october-policy-sources';
 
 export const h1bFeeOctoberArticle = defineArticle({
   slug: 'dhs-proposes-103265-h1b-fee-2026',
+  hub: 'policy-news',
   title:
     'H-1B Fees in October 2026: The $100,000 Payment and $103,265 Proposal',
   seoTitle: 'H-1B Fees October 2026: $100K vs. $103,265 Proposal',
@@ -186,6 +187,10 @@ export const h1bFeeOctoberArticle = defineArticle({
     s.feeUniversity,
   ],
   related: [
+    {
+      label: 'Does the $100,000 fee apply to F-1 and OPT students?',
+      href: '/blog/h1b-100k-fee-f1-opt-students',
+    },
     {
       label: 'H-1B employer scrutiny update',
       href: '/blog/h1b-employer-scrutiny-september-2026',

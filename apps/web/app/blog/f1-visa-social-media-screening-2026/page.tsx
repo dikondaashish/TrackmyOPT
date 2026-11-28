@@ -1,21 +1,13 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import {
-  AlertTriangle,
-  ArrowRight,
-  CheckCircle2,
-  Clock,
-  ExternalLink,
-  Eye,
-  ShieldCheck,
-  Smartphone,
-} from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Clock, ExternalLink, Eye, ShieldCheck, Smartphone } from 'lucide-react';
 import { AuthorBio } from '@/components/blog/AuthorBio';
 import { RelatedPosts } from "@/components/blog/RelatedPosts";
 import { getRelatedPostsForSlug } from "@/lib/blog/related-posts";
 import { BlogPostSchema } from '@/components/blog/BlogPostSchema';
 import { BreadcrumbSchema } from '@/components/BreadcrumbSchema';
+import { BlogProductCTA } from '@/components/blog/BlogProductCTA';
 
 const CANONICAL =
   'https://www.trackmyopt.com/blog/f1-visa-social-media-screening-2026';
@@ -114,14 +106,6 @@ export default function F1VisaSocialMediaScreeningPage() {
       />
 
       <header className="mb-10">
-        <div className="flex flex-wrap items-center gap-2 text-sm font-semibold mb-4">
-          <span className="bg-violet-100 dark:bg-violet-900/30 text-violet-700 dark:text-violet-300 px-3 py-1 rounded-full">
-            Visa Screening Update
-          </span>
-          <span className="bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 px-3 py-1 rounded-full">
-            F, M & J Applicants
-          </span>
-        </div>
         <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white leading-tight mb-6">
           F-1 Visa Social Media Screening in 2026: What Officers Can Review
         </h1>
@@ -132,6 +116,8 @@ export default function F1VisaSocialMediaScreeningPage() {
           requirements from rumors and provides a practical accuracy audit.
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
+          <span>Visa Screening Update · F, M & J Applicants</span>
+          <span>•</span>
           <span className="flex items-center gap-1">
             <Clock className="w-4 h-4" /> 9 min read
           </span>
@@ -143,7 +129,7 @@ export default function F1VisaSocialMediaScreeningPage() {
       </header>
 
       <figure className="mb-12">
-        <div className="relative w-full h-[400px] md:h-[500px] rounded-2xl overflow-hidden shadow-xl">
+        <div className="relative w-full h-[400px] md:h-[500px] rounded-xl overflow-hidden border border-border shadow-card">
           <Image
             src="/blog/f1-visa-social-media-screening-2026.png"
             alt="Smartphone with abstract social profiles beside a passport and visa review checklist"
@@ -159,8 +145,8 @@ export default function F1VisaSocialMediaScreeningPage() {
         </figcaption>
       </figure>
 
-      <div className="bg-gradient-to-r from-violet-50 to-blue-50 dark:from-violet-900/20 dark:to-blue-900/20 border border-violet-200 dark:border-violet-800 rounded-2xl p-6 mb-10">
-        <p className="text-xs font-semibold text-violet-700 dark:text-violet-300 uppercase tracking-wider mb-2">
+      <div className="bg-violet-50 dark:bg-violet-950 border border-violet-200 dark:border-violet-800 rounded-xl p-6 mb-10">
+        <p className="text-xs font-semibold text-violet-700 dark:text-violet-300 mb-2">
           Direct Answer
         </p>
         <p className="text-lg text-gray-800 dark:text-gray-100 font-medium leading-relaxed mb-0">
@@ -175,7 +161,7 @@ export default function F1VisaSocialMediaScreeningPage() {
       </div>
 
       <nav
-        className="bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-xl p-6 mb-12"
+        className="border border-border rounded-xl p-6 mb-12 bg-surface"
         aria-label="Table of contents"
       >
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4">
@@ -216,6 +202,8 @@ export default function F1VisaSocialMediaScreeningPage() {
       </nav>
 
       <div className="prose prose-lg prose-longform dark:prose-invert max-w-none prose-a:text-blue-600 dark:prose-a:text-blue-400">
+        <BlogProductCTA variant="dashboard" sourcePage="/blog/f1-visa-social-media-screening-2026" placement="top" />
+
         <section id="confirmed" className="scroll-mt-24">
           <h2>
             What Is Officially Confirmed About F-1 Social Media Screening?
@@ -252,7 +240,7 @@ export default function F1VisaSocialMediaScreeningPage() {
             applicants from the process.
           </p>
           <div className="not-prose grid sm:grid-cols-3 gap-4 my-8">
-            <div className="p-5 rounded-xl border border-violet-200 dark:border-violet-800 bg-violet-50 dark:bg-violet-900/20">
+            <div className="p-5 rounded-xl border border-violet-200 dark:border-violet-800 bg-violet-50 dark:bg-violet-950">
               <Eye className="w-7 h-7 text-violet-600 mb-3" />
               <p className="font-bold text-violet-900 dark:text-violet-200 mb-1">
                 Online review
@@ -261,7 +249,7 @@ export default function F1VisaSocialMediaScreeningPage() {
                 Confirmed for F, M, and J visa applicants.
               </p>
             </div>
-            <div className="p-5 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-900/20">
+            <div className="p-5 rounded-xl border border-primary-muted bg-primary-soft">
               <Smartphone className="w-7 h-7 text-blue-600 mb-3" />
               <p className="font-bold text-blue-900 dark:text-blue-200 mb-1">
                 Public profiles
@@ -270,12 +258,12 @@ export default function F1VisaSocialMediaScreeningPage() {
                 Applicants are instructed to change profiles to public or open.
               </p>
             </div>
-            <div className="p-5 rounded-xl border border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-900/20">
-              <ShieldCheck className="w-7 h-7 text-green-600 mb-3" />
-              <p className="font-bold text-green-900 dark:text-green-200 mb-1">
+            <div className="p-5 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950">
+              <ShieldCheck className="w-7 h-7 text-emerald-600 mb-3" />
+              <p className="font-bold text-emerald-900 dark:text-emerald-200 mb-1">
                 No passwords
               </p>
-              <p className="text-xs text-green-800 dark:text-green-300 mb-0">
+              <p className="text-xs text-emerald-800 dark:text-emerald-300 mb-0">
                 The official FAQ says officers do not request account passwords.
               </p>
             </div>
@@ -335,17 +323,17 @@ export default function F1VisaSocialMediaScreeningPage() {
             the practical concern is whether public information conflicts with
             the application and immigration record.
           </p>
-          <div className="not-prose overflow-x-auto my-6">
+          <div className="not-prose overflow-x-auto my-6 surface-card [&>table]:border-hidden [&>table]:my-0">
             <table className="w-full border-collapse text-sm">
               <thead>
-                <tr className="bg-gray-100 dark:bg-zinc-800">
-                  <th className="text-left p-4 border border-gray-200 dark:border-zinc-700">
+                <tr className="bg-surface-strong">
+                  <th className="text-left p-4 border border-border">
                     Public information
                   </th>
-                  <th className="text-left p-4 border border-gray-200 dark:border-zinc-700">
+                  <th className="text-left p-4 border border-border">
                     Record it may be compared with
                   </th>
-                  <th className="text-left p-4 border border-gray-200 dark:border-zinc-700">
+                  <th className="text-left p-4 border border-border">
                     Common consistency question
                   </th>
                 </tr>
@@ -380,15 +368,15 @@ export default function F1VisaSocialMediaScreeningPage() {
                 ].map(([publicInfo, record, question]) => (
                   <tr
                     key={publicInfo}
-                    className="odd:bg-white even:bg-gray-50/60 dark:odd:bg-zinc-950 dark:even:bg-zinc-900/50"
+                    className="odd:bg-white even:bg-gray-50 dark:odd:bg-zinc-950 dark:even:bg-zinc-900"
                   >
-                    <td className="p-4 border border-gray-200 dark:border-zinc-700 font-semibold">
+                    <td className="p-4 border border-border font-semibold">
                       {publicInfo}
                     </td>
-                    <td className="p-4 border border-gray-200 dark:border-zinc-700">
+                    <td className="p-4 border border-border">
                       {record}
                     </td>
-                    <td className="p-4 border border-gray-200 dark:border-zinc-700">
+                    <td className="p-4 border border-border">
                       {question}
                     </td>
                   </tr>
@@ -437,14 +425,14 @@ export default function F1VisaSocialMediaScreeningPage() {
               in visa issuance.
             </li>
           </ul>
-          <div className="not-prose bg-amber-50 dark:bg-amber-900/20 border-l-4 border-amber-500 p-6 rounded-r-xl my-8">
+          <div className="not-prose bg-amber-50 dark:bg-amber-950 border-l-4 border-l-amber-500 p-6 rounded-r-xl my-8">
             <div className="flex gap-3">
               <AlertTriangle className="w-6 h-6 text-amber-600 flex-shrink-0 mt-0.5" />
               <div>
                 <p className="font-bold text-amber-900 dark:text-amber-200 mb-1">
                   Do not manufacture a cleaner history
                 </p>
-                <p className="text-amber-800 dark:text-amber-200/80 text-sm mb-0">
+                <p className="text-amber-800 dark:text-amber-200 text-sm mb-0">
                   Concealing requested identifiers, deleting evidence of
                   unauthorized work, or changing dates to match an application
                   can create a credibility or misrepresentation issue. Correct
@@ -491,9 +479,9 @@ export default function F1VisaSocialMediaScreeningPage() {
             ].map(([title, description]) => (
               <div
                 key={title}
-                className="flex gap-3 p-5 bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-xl"
+                className="border flex gap-3 p-5 border-border rounded-xl bg-card shadow-card"
               >
-                <CheckCircle2 className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
                 <div>
                   <h3 className="font-bold text-gray-900 dark:text-white mb-1">
                     {title}
@@ -522,7 +510,7 @@ export default function F1VisaSocialMediaScreeningPage() {
             {faqItems.map((faq) => (
               <div
                 key={faq.question}
-                className="p-5 bg-gray-50 dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800"
+                className="border p-5 rounded-xl border-border bg-card shadow-card"
               >
                 <h3 className="font-bold text-gray-900 dark:text-white mb-2">
                   {faq.question}
@@ -548,27 +536,7 @@ export default function F1VisaSocialMediaScreeningPage() {
           </p>
         </section>
 
-        <section className="not-prose bg-gradient-to-br from-violet-600 to-blue-700 rounded-2xl p-8 text-white my-12 shadow-xl">
-          <div className="flex items-start gap-4">
-            <ShieldCheck className="w-9 h-9 text-violet-100 flex-shrink-0" />
-            <div>
-              <h2 className="text-2xl font-bold text-white mb-3 mt-0">
-                Keep the Immigration Record Consistent
-              </h2>
-              <p className="text-violet-100 mb-6 text-lg">
-                TrackMyOPT helps students track employment dates, unemployment
-                days, reporting obligations, and documents—the facts that should
-                match a visa application and public professional history.
-              </p>
-              <Link
-                href="/login"
-                className="inline-flex items-center gap-2 bg-white text-violet-700 px-6 py-3 rounded-xl font-bold hover:bg-violet-50 transition-colors"
-              >
-                Create Your Free Account <ArrowRight className="w-5 h-5" />
-              </Link>
-            </div>
-          </div>
-        </section>
+        <BlogProductCTA variant="dashboard" sourcePage="/blog/f1-visa-social-media-screening-2026" placement="bottom" />
 
         <section className="text-sm">
           <h2>Official Sources</h2>

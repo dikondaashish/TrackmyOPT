@@ -5,6 +5,7 @@ import { ArrowRight, Clock, ExternalLink, ShieldCheck, Lightbulb } from "lucide-
 import { BlogPostSchema } from "@/components/blog/BlogPostSchema";
 import { BreadcrumbSchema } from "@/components/BreadcrumbSchema";
 import { AuthorBio } from "@/components/blog/AuthorBio";
+import { BlogProductCTA } from "@/components/blog/BlogProductCTA";
 
 const CANONICAL = "https://www.trackmyopt.com/blog/opt-job-related-to-degree";
 
@@ -45,29 +46,28 @@ export default function OptJobRelatedToDegreePage() {
       <BreadcrumbSchema items={[{ name: "Home", url: "https://www.trackmyopt.com" }, { name: "Blog", url: "https://www.trackmyopt.com/blog" }, { name: "OPT Job Related to Degree", url: CANONICAL }]} />
 
       <header className="mb-10">
-        <div className="flex flex-wrap items-center gap-2 text-sm font-semibold mb-4">
-          <span className="bg-primary/10 text-primary px-3 py-1 rounded-full">OPT Employment</span>
-        </div>
         <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white leading-tight mb-6">
           How to Explain How Your OPT Job Relates to Your Degree (SEVP Field + Examples)
         </h1>
         <p className="text-xl text-gray-600 dark:text-gray-300">
-          When reporting employment in the SEVP portal, you may see: <em>&quot;Explain how this job relates to the degree that qualified you for this OPT.&quot;</em> This is a duties test, not a job-title test. Below: what to write, copy-ready examples, and common mistakes.
+          When reporting employment in the SEVP portal, you may see: &quot;Explain how this job relates to the degree that qualified you for this OPT.&quot; This is a duties test, not a job-title test. Below: what to write, copy-ready examples, and common mistakes.
         </p>
-        <div className="mt-6 flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
+        <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
+          <span>OPT Employment</span>
+          <span>•</span>
           <span className="flex items-center gap-1"><Clock className="w-4 h-4" /> 12 min read</span>
           <span>•</span>
           <span>Updated September 1, 2026</span>
         </div>
       </header>
 
-      <div className="relative w-full h-[420px] md:h-[520px] rounded-2xl overflow-hidden mb-12 shadow-xl">
+      <div className="relative w-full h-[420px] md:h-[520px] rounded-xl overflow-hidden mb-12 border border-border shadow-card">
         <BlogPostImage src="/blog/opt-job-related-to-degree.png" alt="Degree relationship statement letter, university diploma, and LinkedIn job posting on laptop" className="object-cover w-full h-full" sizes="(max-width: 768px) 100vw, 768px" priority />
       </div>
 
       {/* Direct Answer */}
-      <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-2xl p-6 mb-10">
-        <p className="text-xs font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-wider mb-2">Direct Answer</p>
+      <div className="border rounded-xl p-6 mb-10 border-primary-muted bg-primary-soft">
+        <p className="text-xs font-semibold text-blue-600 dark:text-blue-400 mb-2">Direct Answer</p>
         <p className="text-gray-800 dark:text-gray-100 font-medium leading-relaxed">
           An OPT job is related to your degree when the role&apos;s actual duties require knowledge,
           skills, or techniques that you developed through your major or course of study. The standard
@@ -80,6 +80,8 @@ export default function OptJobRelatedToDegreePage() {
 
       <div className="prose prose-lg dark:prose-invert max-w-none">
 
+        <BlogProductCTA variant="opt-timeline" sourcePage="/blog/opt-job-related-to-degree" placement="top" />
+
         <h2>What to Write in the SEVP Portal &quot;Relation to Field of Study&quot; Field</h2>
         <p>
           When you report a new employer in the{" "}
@@ -87,7 +89,7 @@ export default function OptJobRelatedToDegreePage() {
           the form may require a free-text explanation of how your employment relates to your qualifying degree.
           The prompt often reads exactly:
         </p>
-        <blockquote className="border-l-4 border-primary pl-4 italic text-gray-700 dark:text-gray-300 my-4">
+        <blockquote className="border-l-4 border-l-primary pl-4 text-gray-700 dark:text-gray-300 my-4">
           &quot;Explain how this job relates to the degree that qualified you for this OPT.&quot;
         </blockquote>
         <p>
@@ -98,8 +100,8 @@ export default function OptJobRelatedToDegreePage() {
           <li><strong>Duties:</strong> List 3–5 recurring job tasks (not the job title alone).</li>
           <li><strong>Connection:</strong> For each duty, name the specific coursework or degree skill it uses.</li>
         </ol>
-        <div className="not-prose bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-xl p-5 my-6">
-          <p className="text-xs font-semibold text-green-700 dark:text-green-400 uppercase mb-2">Copy-ready SEVP field example (Computer Science)</p>
+        <div className="not-prose bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 rounded-xl p-5 my-6">
+          <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 mb-2">Copy-ready SEVP field example (Computer Science)</p>
           <p className="text-sm text-gray-800 dark:text-gray-200 leading-relaxed">
             I hold an MS in Computer Science with coursework in Database Systems, Software Engineering, and Data Structures. As a Software Engineer at [Company], I design REST APIs and write backend services in Python (applying Software Engineering and algorithm design), optimize SQL queries and data models (applying Database Systems), and participate in code reviews using object-oriented design patterns from my degree program. Each core duty requires technical knowledge from my qualifying degree.
           </p>
@@ -141,7 +143,7 @@ export default function OptJobRelatedToDegreePage() {
           <li>Immigration officers evaluating future visa petitions cannot verify job titles—they can read and evaluate duty descriptions</li>
         </ul>
 
-        <div className="not-prose bg-amber-50 dark:bg-amber-900/20 border-l-4 border-amber-500 p-5 rounded-r-xl my-6">
+        <div className="not-prose bg-amber-50 dark:bg-amber-950 border-l-4 border-l-amber-500 p-5 rounded-r-xl my-6">
           <div className="flex gap-3">
             <Lightbulb className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
             <div>
@@ -162,12 +164,12 @@ export default function OptJobRelatedToDegreePage() {
         </p>
         <div className="not-prose grid grid-cols-1 sm:grid-cols-3 gap-4 my-6">
           {[
-            { num: "01", q: "What did you study?", desc: "Degree, concentration, and 3–5 specific courses or skill areas most relevant to the role." },
-            { num: "02", q: "What do you do?", desc: "3–5 core recurring duties—not everything in the job description, just the key technical ones." },
-            { num: "03", q: "What connects them?", desc: "For each duty, name the specific course, skill, or knowledge area from your degree that applies." },
+            { num: "1", q: "What did you study?", desc: "Degree, concentration, and 3–5 specific courses or skill areas most relevant to the role." },
+            { num: "2", q: "What do you do?", desc: "3–5 core recurring duties—not everything in the job description, just the key technical ones." },
+            { num: "3", q: "What connects them?", desc: "For each duty, name the specific course, skill, or knowledge area from your degree that applies." },
           ].map((item) => (
-            <div key={item.num} className="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl p-4">
-              <p className="text-3xl font-black text-primary/30 mb-2">{item.num}</p>
+            <div key={item.num} className="border border-border rounded-xl p-4 bg-card shadow-card">
+              <p className="text-lg font-bold text-primary mb-2">{item.num}</p>
               <p className="font-bold text-gray-900 dark:text-white mb-2 text-sm">{item.q}</p>
               <p className="text-xs text-gray-600 dark:text-gray-400">{item.desc}</p>
             </div>
@@ -181,8 +183,8 @@ export default function OptJobRelatedToDegreePage() {
         </p>
 
         <h3>Computer Science — Data Engineer</h3>
-        <div className="not-prose bg-gray-50 dark:bg-zinc-800 rounded-xl p-5 my-4 border border-gray-200 dark:border-zinc-700">
-          <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase mb-3">Relationship Statement Example</p>
+        <div className="border not-prose rounded-xl p-5 my-4 border-border bg-card shadow-card">
+          <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-3">Relationship Statement Example</p>
           <p className="text-sm text-gray-800 dark:text-gray-200 leading-relaxed">
             I hold a Master of Science in Computer Science from [University], with coursework in
             Database Systems, Distributed Computing, Machine Learning, and Data Structures. In my
@@ -196,8 +198,8 @@ export default function OptJobRelatedToDegreePage() {
         </div>
 
         <h3>Business Administration — Financial Analyst</h3>
-        <div className="not-prose bg-gray-50 dark:bg-zinc-800 rounded-xl p-5 my-4 border border-gray-200 dark:border-zinc-700">
-          <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase mb-3">Relationship Statement Example</p>
+        <div className="border not-prose rounded-xl p-5 my-4 border-border bg-card shadow-card">
+          <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-3">Relationship Statement Example</p>
           <p className="text-sm text-gray-800 dark:text-gray-200 leading-relaxed">
             I hold a Master of Business Administration from [University] with concentrations in
             Finance and Strategy, including coursework in Corporate Finance, Financial Modeling,
@@ -211,8 +213,8 @@ export default function OptJobRelatedToDegreePage() {
         </div>
 
         <h3>Biology — Research Associate</h3>
-        <div className="not-prose bg-gray-50 dark:bg-zinc-800 rounded-xl p-5 my-4 border border-gray-200 dark:border-zinc-700">
-          <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase mb-3">Relationship Statement Example</p>
+        <div className="border not-prose rounded-xl p-5 my-4 border-border bg-card shadow-card">
+          <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-3">Relationship Statement Example</p>
           <p className="text-sm text-gray-800 dark:text-gray-200 leading-relaxed">
             I hold a Bachelor of Science in Biology from [University] with coursework in Cell
             Biology, Genetics, Biochemistry, and Molecular Laboratory Techniques. In my role as
@@ -225,8 +227,8 @@ export default function OptJobRelatedToDegreePage() {
         </div>
 
         <h3>Mechanical Engineering — Product Design Engineer</h3>
-        <div className="not-prose bg-gray-50 dark:bg-zinc-800 rounded-xl p-5 my-4 border border-gray-200 dark:border-zinc-700">
-          <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase mb-3">Relationship Statement Example</p>
+        <div className="border not-prose rounded-xl p-5 my-4 border-border bg-card shadow-card">
+          <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-3">Relationship Statement Example</p>
           <p className="text-sm text-gray-800 dark:text-gray-200 leading-relaxed">
             I hold a Master of Science in Mechanical Engineering from [University] with
             specialization in Product Design and Manufacturing, including coursework in CAD/CAM,
@@ -240,8 +242,8 @@ export default function OptJobRelatedToDegreePage() {
         </div>
 
         <h3>Public Health — Epidemiologist / Data Analyst</h3>
-        <div className="not-prose bg-gray-50 dark:bg-zinc-800 rounded-xl p-5 my-4 border border-gray-200 dark:border-zinc-700">
-          <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase mb-3">Relationship Statement Example</p>
+        <div className="border not-prose rounded-xl p-5 my-4 border-border bg-card shadow-card">
+          <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-3">Relationship Statement Example</p>
           <p className="text-sm text-gray-800 dark:text-gray-200 leading-relaxed">
             I hold a Master of Public Health in Epidemiology from [University] with coursework in
             Biostatistics, Epidemiological Methods, Health Policy, and Survey Research Design.
@@ -274,12 +276,12 @@ export default function OptJobRelatedToDegreePage() {
         </p>
 
         <h2>What Weakens a Degree Relationship Statement</h2>
-        <div className="not-prose overflow-x-auto my-6">
+        <div className="not-prose overflow-x-auto my-6 surface-card [&>table]:border-hidden [&>table]:my-0">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="bg-red-50 dark:bg-red-900/20">
-                <th className="text-left p-3 font-semibold border border-gray-200 dark:border-zinc-700 text-red-800 dark:text-red-300">Weak Approach</th>
-                <th className="text-left p-3 font-semibold border border-gray-200 dark:border-zinc-700 text-green-800 dark:text-green-300">Stronger Approach</th>
+              <tr className="bg-red-50 dark:bg-red-950">
+                <th className="text-left p-3 font-semibold border border-border text-red-800 dark:text-red-300">Weak Approach</th>
+                <th className="text-left p-3 font-semibold border border-border text-emerald-800 dark:text-emerald-300">Stronger Approach</th>
               </tr>
             </thead>
             <tbody>
@@ -291,8 +293,8 @@ export default function OptJobRelatedToDegreePage() {
                 ['"The job description mentions my field."', "Quote specific duties from the job description and explain the connection to your coursework."],
               ].map(([weak, strong], i) => (
                 <tr key={i} className={i % 2 === 0 ? "bg-white dark:bg-zinc-900" : "bg-gray-50 dark:bg-zinc-800"}>
-                  <td className="p-3 border border-gray-200 dark:border-zinc-700 text-red-700 dark:text-red-400 italic">{weak}</td>
-                  <td className="p-3 border border-gray-200 dark:border-zinc-700 text-gray-700 dark:text-gray-300">{strong}</td>
+                  <td className="p-3 border border-border text-red-700 dark:text-red-400">{weak}</td>
+                  <td className="p-3 border border-border text-gray-700 dark:text-gray-300">{strong}</td>
                 </tr>
               ))}
             </tbody>
@@ -343,7 +345,7 @@ export default function OptJobRelatedToDegreePage() {
             },
           ].map((item, i) => (
             <div key={i} itemScope itemProp="mainEntity" itemType="https://schema.org/Question"
-              className="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl p-5">
+              className="border border-border rounded-xl p-5 bg-card shadow-card">
               <p itemProp="name" className="font-bold text-gray-900 dark:text-white mb-2">{item.q}</p>
               <div itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer">
                 <p itemProp="text" className="text-gray-600 dark:text-gray-300 text-sm">{item.a}</p>
@@ -362,14 +364,14 @@ export default function OptJobRelatedToDegreePage() {
             { label: "USCIS OPT Information", href: "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students" },
           ].map((s) => (
             <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer"
-              className="flex items-center gap-2 p-3 bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 rounded-lg text-sm text-gray-700 dark:text-gray-300 hover:text-primary hover:border-primary/30 transition-colors">
+              className="border flex items-center gap-2 p-3 border-border rounded-lg text-sm text-gray-700 dark:text-gray-300 hover:text-primary hover:border-primary-muted hover:shadow-elevated transition-[color,border-color,box-shadow] bg-card shadow-card">
               <ExternalLink className="w-4 h-4 text-gray-400 flex-shrink-0" />
               {s.label}
             </a>
           ))}
         </div>
 
-        <div className="not-prose mt-10 bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 rounded-xl p-5">
+        <div className="border not-prose mt-10 border-border rounded-xl p-5 bg-card shadow-card">
           <div className="flex gap-3">
             <ShieldCheck className="w-5 h-5 text-gray-400 flex-shrink-0 mt-0.5" />
             <p className="text-xs text-gray-500 dark:text-gray-400">
@@ -391,7 +393,7 @@ export default function OptJobRelatedToDegreePage() {
               { href: "/blog/laid-off-on-opt", title: "Laid Off on OPT", desc: "What to do if your OPT employment ends — reporting, tracking, and next steps." },
             ].map((r) => (
               <Link key={r.href} href={r.href} className="group block">
-                <div className="border border-gray-200 dark:border-zinc-800 rounded-xl p-5 h-full hover:border-primary/50 hover:shadow-lg transition-all bg-white dark:bg-zinc-900">
+                <div className="surface-card-interactive p-5 h-full">
                   <h3 className="font-bold text-gray-900 dark:text-white mb-2 group-hover:text-primary transition-colors text-base">{r.title}</h3>
                   <p className="text-gray-500 dark:text-gray-400 text-sm mb-3">{r.desc}</p>
                   <span className="text-primary font-medium text-sm flex items-center gap-1 group-hover:gap-2 transition-all">Read Guide <ArrowRight className="w-4 h-4" /></span>
@@ -401,6 +403,8 @@ export default function OptJobRelatedToDegreePage() {
           </div>
         </div>
       </div>
+
+      <BlogProductCTA variant="opt-timeline" sourcePage="/blog/opt-job-related-to-degree" placement="bottom" />
 
       <AuthorBio />
     </article>

@@ -99,7 +99,7 @@ export function JobTrackerToolbar({
     const selectClass = "h-9 px-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none cursor-pointer";
 
     return (
-        <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg p-2 mb-2 shadow-sm">
+        <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg p-2 mb-2 shadow-card">
             <div className="flex flex-col lg:flex-row lg:items-center gap-4">
                 {/* Search Input */}
                 <div className="relative flex-1 max-w-md">
@@ -115,7 +115,7 @@ export function JobTrackerToolbar({
                         <button
                             type="button"
                             onClick={handleClearSearch}
-                            className="absolute right-1 top-1/2 min-h-11 min-w-11 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                            className="absolute right-1 top-1/2 max-md:min-h-11 max-md:min-w-11 -translate-y-1/2 text-gray-400 hover:text-gray-600"
                             aria-label="Clear job search"
                         >
                             <X className="w-4 h-4" />

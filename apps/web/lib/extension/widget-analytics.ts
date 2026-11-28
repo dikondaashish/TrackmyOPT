@@ -120,6 +120,9 @@ const SAFE_STRING_VALUES: Record<string, readonly string[]> = {
     'academic',
     'executive',
     'creative',
+    'classic',
+    'traditional',
+    'corporate',
   ],
   error_code: [
     'network',

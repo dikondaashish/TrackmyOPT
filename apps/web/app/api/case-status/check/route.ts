@@ -6,6 +6,7 @@ import {
   withSentryApiErrors,
 } from '@/lib/sentry/api-errors';
 import { recordObservation } from '@/lib/opt-forecast/service';
+import { isFinalCaseStatus } from '@/lib/case-status/final-status';
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyCronAuth } from '@/lib/api/verify-cron-auth';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
@@ -22,6 +23,8 @@ import {
 } from '@/lib/posthog/case-status-analytics';
 import { redactReceiptNumber, secureLog } from '@/lib/secure-logger';
 import { applyFreeUserChangeWedgeToUpdate } from '@/lib/case-status/free-change-wedge';
+import { sendFreeCaseUpdateEmail } from '@/lib/notifications/transactional/case-updates';
+import { captureServerEvent } from '@/lib/posthog-server';
 import { resolveReceivedDate } from '@/lib/case-status/filing-date';
 import { resolvePpStartDateForStorage } from '@/lib/case-status/premium-processing';
 import { recordPendingCaseEmailSequence } from '@/lib/notifications/pending-case-email';
@@ -180,13 +183,13 @@ async function handlePOST(req: NextRequest) {
       source: analyticsSource,
     });
 
-    // SMART POLLING: Check if case is in a final state before calling external API
-    // Only apply this optimization for automated checks (Cron), not manual user refreshes
+    // SMART POLLING: Skip cases in a final state before calling USCIS. Daily
+    // worker checks honour this too; only a user's manual refresh rechecks.
     const forceRefresh = req.headers.get('X-Force-Refresh') === 'true';
     const isDailyWorker = req.headers.get('X-Check-Trigger') === 'daily';
     const isManualRefresh = forceRefresh && !isDailyWorker;
 
-    if (!forceRefresh) {
+    if (!isManualRefresh) {
       const { data: existingCase } = await supabase
         .from('case_status')
         .select('current_status, last_checked_at')
@@ -195,18 +198,7 @@ async function handlePOST(req: NextRequest) {
         .single();
 
       if (existingCase?.current_status) {
-        const FINAL_STATUS_KEYWORDS = [
-          'Card Was Delivered',
-          'Case Was Denied',
-          'Withdrawal Acknowledged',
-          'Notice Explaining USCIS Actions Was Mailed',
-          'Termination Notice Sent',
-          'Refund Of An Unused Fee',
-        ];
-
-        const isFinalState = FINAL_STATUS_KEYWORDS.some((keyword) =>
-          existingCase.current_status!.includes(keyword)
-        );
+        const isFinalState = isFinalCaseStatus(existingCase.current_status);
 
         if (isFinalState) {
           secureLog.log(
@@ -653,6 +645,30 @@ async function handlePOST(req: NextRequest) {
         .catch(() => {
           console.error('USCIS notification request failed');
         });
+    }
+
+    // A Free account is told that its case changed, without the status, so the
+    // change is not missed. Only scheduled checks send it: on a manual refresh
+    // the person is already looking at the page.
+    if (
+      hasStatusChanged &&
+      currentCase &&
+      !isPremium &&
+      isDailyWorker &&
+      currentCase.notifications_enabled
+    ) {
+      try {
+        const notice = await sendFreeCaseUpdateEmail({
+          supabase,
+          userId: bodyUserId,
+          caseId,
+        });
+        if (!notice.ok) console.error('Free case update email failed');
+        else if (notice.skipped === false)
+          await captureServerEvent(bodyUserId, 'free_case_update_email_sent');
+      } catch {
+        console.error('Free case update email failed');
+      }
     }
 
     await finishCompleted(uscisStatus.status, 200);

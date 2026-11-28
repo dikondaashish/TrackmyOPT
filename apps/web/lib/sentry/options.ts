@@ -49,6 +49,7 @@ function scrubFrame(frame: StackFrame): StackFrame {
 const DIAGNOSTIC_TAGS = new Set([
   'db_error_code',
   'db_operation',
+  'document_scan',
   'extension_code',
   'extension_version',
   'job_board_dispatch_reason',
@@ -140,17 +141,23 @@ export function scrubSentryEvent(
 // crashes are not TrackMyOPT failures and would otherwise exhaust the quota.
 // MetaMask's injected provider reports as `app:///scripts/inpage.js`
 // (TRACKMYOPT-1Y); our own scripts are always served from /_next/.
+// A `tracking_script.js` loading Google's apis.google.com/js/client.js
+// (TRACKMYOPT-2K) is likewise injected by the visitor's browser or a host app.
+// Another extension's `contentScript/inject.js` logs "chrome.runtime is not
+// available." through console.error (TRACKMYOPT-2Z); captureConsole adds the
+// SDK's own frames beside it, so those are ignored here.
 const FOREIGN_SCRIPT =
-  /^(?:chrome|moz|safari(?:-web)?|ms-browser)-extension:\/\/|userscript|^<anonymous>$|^app:\/\/\/scripts\/inpage\.js$/i;
+  /^(?:chrome|moz|safari(?:-web)?|ms-browser)-extension:\/\/|userscript|^<anonymous>$|^app:\/\/\/(?:scripts\/inpage|tracking_script|contentScript\/inject)\.js$/i;
 const EXPLICIT_FOREIGN_SCRIPT =
-  /^(?:chrome|moz|safari(?:-web)?|ms-browser)-extension:\/\/|userscript|^app:\/\/\/scripts\/inpage\.js$/i;
+  /^(?:chrome|moz|safari(?:-web)?|ms-browser)-extension:\/\/|userscript|^app:\/\/\/(?:scripts\/inpage|tracking_script|contentScript\/inject)\.js$/i;
 
-/** True when every stack frame belongs to injected third-party script. */
+/** True when every non-SDK stack frame belongs to injected third-party script. */
 export function isForeignScriptEvent(event: ErrorEvent): boolean {
   const files = (event.exception?.values ?? []).flatMap((exception) =>
     (exception.stacktrace?.frames ?? [])
       .map((frame) => frame.filename ?? frame.abs_path)
       .filter((file): file is string => Boolean(file))
+      .filter((file) => !SENTRY_SDK_FRAME.test(file))
   );
   return (
     files.length > 0 &&
@@ -163,8 +170,12 @@ export function isForeignScriptEvent(event: ErrorEvent): boolean {
 // their own inside our pages, and an `executors/<n>.js` script that is not one
 // of our files (TrackMyOPT bundles are served from /_next/). Sentry's global
 // handlers wrap them, so the SDK's own frames appear beside theirs; ignore those.
+// AdSense frames can also be reported as `app:///i/ca-pub-<id>` (TRACKMYOPT-3H)
+// or Google's `boq-content-ads-contributor` loader (TRACKMYOPT-3J).
 const THIRD_PARTY_SCRIPT =
-  /\/pagead\/|googlesyndication\.com|doubleclick\.net|adtrafficquality\.google|\/executors\/\d+\.js(?:[?#]|$)/i;
+  /\/pagead\/|googlesyndication\.com|doubleclick\.net|adtrafficquality\.google|\/executors\/\d+\.js(?:[?#]|$)|^app:\/\/\/i\/ca-pub-\d+$|\/boq-content-ads-contributor\//i;
+// Browser built-ins the ad script calls (e.g. postMessage) have no script URL.
+const NATIVE_FRAME = '[native code]';
 const SENTRY_SDK_FRAME = /[/+]@?sentry[+/]|\/@sentry\//i;
 const BUNDLE_FRAME = /\/_next\//i;
 // In the browser the SDK is part of our minified bundle, so its frames are
@@ -203,7 +214,35 @@ export function isThirdPartyScriptEvent(event: ErrorEvent): boolean {
   ) {
     files = files.slice(1);
   }
+  files = files.filter((file) => file !== NATIVE_FRAME);
   return files.length > 0 && files.every((file) => THIRD_PARTY_SCRIPT.test(file));
+}
+
+// Obfuscator output (`_0x1a2b3c` identifiers) evaluated as `<anonymous>` script
+// is injected by an extension or host app; TrackMyOPT ships no such code and
+// its bundles always have a /_next/ URL (TRACKMYOPT-3G).
+const OBFUSCATED_NAME = /\b_0x[0-9a-f]{4,}\b/;
+// Playwright's `UtilityScript.evaluate` runs a bot's or monitor's own script in
+// the page; its errors are that automation's, not TrackMyOPT's (TRACKMYOPT-3S).
+const AUTOMATION_FUNCTION = /^UtilityScript\./;
+
+/**
+ * True when every frame is `<anonymous>` and the error names obfuscated code
+ * or comes from browser-automation script.
+ */
+export function isObfuscatedInjectedScriptEvent(event: ErrorEvent): boolean {
+  const values = event.exception?.values ?? [];
+  const frames = values.flatMap((v) => v.stacktrace?.frames ?? []);
+  return (
+    frames.length > 0 &&
+    frames.every((f) => (f.filename ?? f.abs_path) === '<anonymous>') &&
+    (values.some((v) => OBFUSCATED_NAME.test(v.value ?? '')) ||
+      frames.some(
+        (f) =>
+          OBFUSCATED_NAME.test(f.function ?? '') ||
+          AUTOMATION_FUNCTION.test(f.function ?? '')
+      ))
+  );
 }
 
 // Chrome's built-in page translator runs as script evaluated in the page
@@ -298,6 +337,24 @@ const NETWORK_FAILURE =
 // Fixed TrackMyOPT diagnostics for a request that received no HTTP response,
 // e.g. "OPT tools: failed to load plan status (stage=network, status=none)".
 const NETWORK_DIAGNOSTIC = /\(stage=network, status=none\)$/;
+
+// Google Analytics / Tag Manager requests are blocked by ad blockers and privacy
+// tools, so a probe of the host fails too and the outage path would report it
+// (TRACKMYOPT-37). Their delivery is never a TrackMyOPT failure.
+const ANALYTICS_HOST =
+  /^(?:[a-z0-9-]+\.)*(?:google-analytics\.com|googletagmanager\.com|analytics\.google\.com)$/i;
+
+/** True for a network failure of a request to Google's analytics hosts. */
+export function isAnalyticsHostNetworkFailure(event: ErrorEvent): boolean {
+  const values = event.exception?.values ?? [];
+  return (
+    values.length > 0 &&
+    values.every((v) => {
+      const host = NETWORK_FAILURE.exec(v.value ?? '')?.[1];
+      return v.type === 'TypeError' && Boolean(host) && ANALYTICS_HOST.test(host!);
+    })
+  );
+}
 
 /** True when every exception is a request that failed before any HTTP response. */
 export function isBrowserNetworkFailure(event: ErrorEvent): boolean {
@@ -396,9 +453,21 @@ export function shouldDropNetworkFailure(
   isReachable: (origin: string) => Promise<boolean> = isOriginReachable
 ): boolean | Promise<boolean> {
   if (!state || !isBrowserNetworkFailure(event)) return false;
+  return dropNetworkFailure(
+    state,
+    networkFailureOrigin(event, state.origin ?? ''),
+    isReachable
+  );
+}
+
+function dropNetworkFailure(
+  state: BrowserState,
+  origin: string,
+  isReachable: (origin: string) => Promise<boolean>
+): boolean | Promise<boolean> {
   if (state.offline || state.hidden || networkFailureReported || networkProbe)
     return true;
-  const probe = isReachable(networkFailureOrigin(event, state.origin ?? ''))
+  const probe = isReachable(origin)
     .catch(() => false)
     .then((reachable) => {
       const transient =
@@ -415,18 +484,17 @@ export function shouldDropNetworkFailure(
 }
 
 /**
- * The same policy for app code that catches a network failure and reports it
- * with its own fixed message (which `isBrowserNetworkFailure` cannot match).
- * Shares the once-per-page-load budget with uncaught network failures.
+ * The same policy for app code that catches a network failure of a request to
+ * this origin and reports it with its own fixed message (which
+ * `isBrowserNetworkFailure` cannot match): the same probe, transient allowance
+ * and once-per-page-load budget as uncaught network failures.
  */
-export function shouldReportCaughtNetworkFailure(
-  state: BrowserState | null = browserState()
-): boolean {
+export async function shouldReportCaughtNetworkFailure(
+  state: BrowserState | null = browserState(),
+  isReachable: (origin: string) => Promise<boolean> = isOriginReachable
+): Promise<boolean> {
   if (!state) return true;
-  if (state.offline || state.hidden || networkFailureReported || networkProbe)
-    return false;
-  networkFailureReported = true;
-  return true;
+  return !(await dropNetworkFailure(state, state.origin ?? '', isReachable));
 }
 
 // posthog-node reports its own delivery problems through console.error, which
@@ -435,6 +503,10 @@ export function shouldReportCaughtNetworkFailure(
 // TrackMyOPT failure. PostHog HTTP errors (e.g. a rejected key) still report.
 const POSTHOG_SHUTDOWN_TIMEOUT =
   /^\[PostHog\] Timeout while shutting down PostHog\b/;
+// posthog-js drops events past its own client-side rate limit and says so with
+// console.error (TRACKMYOPT-38). Analytics throttling, not a TrackMyOPT failure.
+const POSTHOG_CLIENT_RATE_LIMIT =
+  /^\[PostHog\.js\] This capture call is ignored due to client rate limiting\.$/;
 const POSTHOG_NETWORK_TYPES = new Set([
   'PostHogFetchNetworkError',
   'AbortError',
@@ -454,7 +526,9 @@ export function isAnalyticsTransportFailure(event: ErrorEvent): boolean {
   ].filter((m): m is string => Boolean(m));
   return (
     messages.length > 0 &&
-    messages.every((m) => POSTHOG_SHUTDOWN_TIMEOUT.test(m))
+    messages.every(
+      (m) => POSTHOG_SHUTDOWN_TIMEOUT.test(m) || POSTHOG_CLIENT_RATE_LIMIT.test(m)
+    )
   );
 }
 
@@ -476,12 +550,42 @@ export function isPageUnloadAbortEvent(event: ErrorEvent): boolean {
   );
 }
 
+// The Next.js RSC client rejects its pending stream with "Connection closed."
+// (React error 412) when the response stream is cut: the visitor navigated away,
+// reloaded or lost their connection mid-render (TRACKMYOPT-2J). Every frame is in
+// the framework's react-server-dom client, so no TrackMyOPT code is involved.
+const RSC_CONNECTION_CLOSED = /^Connection closed\.$/;
+const RSC_CLIENT_FRAME = /react-server-dom-[a-z]+-client/;
+
+/** True for the RSC client's unhandled "Connection closed." stream rejection. */
+export function isRscStreamClosedEvent(event: ErrorEvent): boolean {
+  const values = event.exception?.values ?? [];
+  return (
+    values.length > 0 &&
+    values.every((v) => {
+      const frames = v.stacktrace?.frames ?? [];
+      return (
+        v.mechanism?.type === 'auto.browser.global_handlers.onunhandledrejection' &&
+        RSC_CONNECTION_CLOSED.test(v.value ?? '') &&
+        frames.length > 0 &&
+        frames.every((frame) =>
+          RSC_CLIENT_FRAME.test(frame.filename ?? frame.abs_path ?? '')
+        )
+      );
+    })
+  );
+}
+
 // iOS in-app browsers (WKWebView hosts such as social apps) reject their own
 // native-bridge promises with this message (TRACKMYOPT-2A). TrackMyOPT never
 // uses webkit.messageHandlers, so a frameless rejection is the host app's.
-const IN_APP_BRIDGE_REJECTION = /^Script message handler is unavailable$/;
+// Safari's extension bridge rejects another extension's page-world
+// runtime.sendMessage with "Tab not found." (TRACKMYOPT-9); TrackMyOPT's own
+// extension messages go through sendExtensionMessage, which catches it.
+const IN_APP_BRIDGE_REJECTION =
+  /^(?:Script message handler is unavailable|Invalid call to runtime\.sendMessage\(\)\. Tab not found\.)$/;
 
-/** True for a frameless unhandled rejection from an iOS in-app browser bridge. */
+/** True for a frameless unhandled rejection from a browser host bridge (in-app WebView or Safari extension). */
 export function isInAppBrowserBridgeEvent(event: ErrorEvent): boolean {
   const values = event.exception?.values ?? [];
   return (
@@ -495,11 +599,48 @@ export function isInAppBrowserBridgeEvent(event: ErrorEvent): boolean {
   );
 }
 
+// Crypto-wallet extensions inject an inline script that assigns
+// window.ethereum.selectedAddress; when no provider exists it throws on the
+// page document itself (TRACKMYOPT-2X). TrackMyOPT never touches window.ethereum.
+const WALLET_PROVIDER_ERROR = /\bwindow\.ethereum\b/;
+// Outlook Safe Links and similar link scanners render shared links in a
+// headless WebView whose host bridge rejects with this frameless string
+// (TRACKMYOPT-2W). It names no TrackMyOPT code.
+const LINK_SCANNER_REJECTION =
+  /^Non-Error promise rejection captured with value: Object Not Found Matching Id:\d+, MethodName:\w+, ParamCount:\d+$/;
+
+/** True for a wallet extension's injected-script error or a link scanner's bridge rejection. */
+export function isInjectedHostNoiseEvent(event: ErrorEvent): boolean {
+  const values = event.exception?.values ?? [];
+  if (values.length === 0) return false;
+  return values.every((v) => {
+    const frames = v.stacktrace?.frames ?? [];
+    if (
+      v.mechanism?.type === 'auto.browser.global_handlers.onunhandledrejection' &&
+      frames.length === 0 &&
+      LINK_SCANNER_REJECTION.test(v.value ?? '')
+    )
+      return true;
+    return (
+      v.type === 'TypeError' &&
+      WALLET_PROVIDER_ERROR.test(v.value ?? '') &&
+      frames.length > 0 &&
+      frames.every((frame) => {
+        const file = frame.filename ?? frame.abs_path ?? '';
+        return isPageDocumentFrame(file);
+      })
+    );
+  });
+}
+
 // Supabase auth-js logs a definitive refresh failure with console.error
 // (GoTrueClient _recoverAndRefresh). A refresh token that was already used or
 // revoked (TRACKMYOPT-1Z) signs the visitor out: an expected auth outcome.
+// Parallel requests that arrive with the same expired session each try to
+// refresh it; Supabase rejects the extras with "Too many concurrent token
+// refresh requests" (TRACKMYOPT-1Z, -39) while one refresh succeeds.
 const EXPECTED_AUTH_REFRESH =
-  /^Invalid Refresh Token: (?:Already Used|Refresh Token Not Found)$/;
+  /^(?:Invalid Refresh Token: (?:Already Used|Refresh Token Not Found)|Too many concurrent token refresh requests on the same session or refresh token)$/;
 
 /** True for Supabase's console report of an expired or reused refresh token. */
 export function isExpectedAuthRefreshEvent(event: ErrorEvent): boolean {
@@ -569,13 +710,17 @@ export function sentryOptions(
       if (
         isForeignScriptEvent(event) ||
         isThirdPartyScriptEvent(event) ||
+        isObfuscatedInjectedScriptEvent(event) ||
         isBrowserFeatureConsoleEvent(event) ||
         isNodeRuntimeNoticeEvent(event) ||
         isInjectedPageScriptEvent(event) ||
         isAnalyticsTransportFailure(event) ||
         isPageUnloadAbortEvent(event) ||
+        isRscStreamClosedEvent(event) ||
         isInAppBrowserBridgeEvent(event) ||
+        isInjectedHostNoiseEvent(event) ||
         isExpectedAuthRefreshEvent(event) ||
+        isAnalyticsHostNetworkFailure(event) ||
         isProviderOutageHttpEvent(event)
       )
         return null;

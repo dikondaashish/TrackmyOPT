@@ -115,14 +115,6 @@ export default function USCISDenyWithoutRFEPolicyPage() {
       />
 
       <header className="mb-10">
-        <div className="flex flex-wrap items-center gap-2 text-sm font-semibold mb-4">
-          <span className="bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300 px-3 py-1 rounded-full">
-            Critical USCIS Update
-          </span>
-          <span className="bg-primary/10 text-primary px-3 py-1 rounded-full">
-            August 2026
-          </span>
-        </div>
         <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white leading-tight mb-6">
           USCIS Can Deny Your Case Without an RFE: What Changed August 5, 2026
         </h1>
@@ -133,6 +125,8 @@ export default function USCISDenyWithoutRFEPolicyPage() {
           get wrong, and how to submit a complete case.
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
+          <span>Critical USCIS Update</span>
+          <span>•</span>
           <span className="flex items-center gap-1">
             <Clock className="w-4 h-4" /> 10 min read
           </span>
@@ -144,7 +138,7 @@ export default function USCISDenyWithoutRFEPolicyPage() {
       </header>
 
       <figure className="mb-12">
-        <div className="relative w-full h-[400px] md:h-[500px] rounded-2xl overflow-hidden shadow-xl">
+        <div className="relative w-full h-[400px] md:h-[500px] rounded-xl overflow-hidden border border-border shadow-card">
           <Image
             src="/blog/uscis-deny-without-rfe-policy-2026.png"
             alt="Immigration application evidence packet beside a completed checklist and deadline warning"
@@ -160,8 +154,8 @@ export default function USCISDenyWithoutRFEPolicyPage() {
         </figcaption>
       </figure>
 
-      <div className="bg-gradient-to-r from-red-50 to-amber-50 dark:from-red-900/20 dark:to-amber-900/20 border border-red-200 dark:border-red-800 rounded-2xl p-6 mb-10">
-        <p className="text-xs font-semibold text-red-700 dark:text-red-300 uppercase tracking-wider mb-2">
+      <div className="border-l-4 border-l-red-500 bg-red-50 dark:bg-red-950 rounded-r-xl p-6 mb-10">
+        <p className="text-xs font-semibold text-red-700 dark:text-red-300 mb-2">
           Direct Answer
         </p>
         <p className="text-lg text-gray-800 dark:text-gray-100 font-medium leading-relaxed mb-0">
@@ -175,7 +169,7 @@ export default function USCISDenyWithoutRFEPolicyPage() {
       </div>
 
       <nav
-        className="bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-xl p-6 mb-12"
+        className="border border-border rounded-xl p-6 mb-12 bg-surface"
         aria-label="Table of contents"
       >
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4">
@@ -226,6 +220,8 @@ export default function USCISDenyWithoutRFEPolicyPage() {
       </nav>
 
       <div className="prose prose-lg prose-longform dark:prose-invert max-w-none prose-a:text-blue-600 dark:prose-a:text-blue-400">
+        <BlogProductCTA variant="case-status" sourcePage="/blog/uscis-deny-without-rfe-policy-2026" placement="top" />
+
         <section id="what-changed" className="scroll-mt-24">
           <h2>What Changed in the August 5, 2026 USCIS RFE Policy?</h2>
           <p>
@@ -250,11 +246,8 @@ export default function USCISDenyWithoutRFEPolicyPage() {
                 aria-hidden="true"
               />
             </a>
-            , titled{' '}
-            <em>
-              Evidence, Requests for Evidence, and Notices of Intent to Deny
-            </em>
-            .
+            , titled &ldquo;Evidence, Requests for Evidence, and Notices of
+            Intent to Deny.&rdquo;
           </p>
           <p>The policy makes four changes that matter in practice:</p>
           <ol>
@@ -284,14 +277,14 @@ export default function USCISDenyWithoutRFEPolicyPage() {
             </li>
           </ol>
 
-          <div className="not-prose bg-red-50 dark:bg-red-900/20 border-l-4 border-red-500 p-6 rounded-r-xl my-8">
+          <div className="not-prose bg-red-50 dark:bg-red-950 border-l-4 border-l-red-500 p-6 rounded-r-xl my-8">
             <div className="flex gap-3">
               <ShieldAlert className="w-6 h-6 text-red-600 flex-shrink-0 mt-0.5" />
               <div>
                 <p className="font-bold text-red-900 dark:text-red-200 mb-1">
                   The practical safety net is smaller—not completely gone
                 </p>
-                <p className="text-red-800 dark:text-red-200/80 text-sm mb-0">
+                <p className="text-red-800 dark:text-red-200 text-sm mb-0">
                   USCIS may still send an RFE or NOID. The risk is that an
                   officer no longer has to provide that opportunity in the
                   situations covered by the new guidance. Prepare the filing as
@@ -342,66 +335,66 @@ export default function USCISDenyWithoutRFEPolicyPage() {
 
         <section id="before-after" className="scroll-mt-24">
           <h2>USCIS RFE Policy Before and After August 5, 2026</h2>
-          <div className="not-prose overflow-x-auto my-6">
+          <div className="not-prose overflow-x-auto my-6 surface-card [&>table]:border-hidden [&>table]:my-0">
             <table className="w-full border-collapse text-sm">
               <thead>
-                <tr className="bg-gray-100 dark:bg-zinc-800">
-                  <th className="text-left p-4 border border-gray-200 dark:border-zinc-700">
+                <tr className="bg-surface-strong">
+                  <th className="text-left p-4 border border-border">
                     Issue
                   </th>
-                  <th className="text-left p-4 border border-gray-200 dark:border-zinc-700">
+                  <th className="text-left p-4 border border-border">
                     Prior USCIS policy
                   </th>
-                  <th className="text-left p-4 border border-gray-200 dark:border-zinc-700">
+                  <th className="text-left p-4 border border-border">
                     Policy from August 5, 2026
                   </th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td className="p-4 border border-gray-200 dark:border-zinc-700 font-semibold">
+                  <td className="p-4 border border-border font-semibold">
                     Missing required initial evidence
                   </td>
-                  <td className="p-4 border border-gray-200 dark:border-zinc-700">
+                  <td className="p-4 border border-border">
                     Officers were generally instructed to issue an RFE or NOID
                     when the deficiency might be addressed.
                   </td>
-                  <td className="p-4 border border-gray-200 dark:border-zinc-700">
+                  <td className="p-4 border border-border">
                     An officer may issue an RFE or deny without one.
                   </td>
                 </tr>
-                <tr className="bg-gray-50/60 dark:bg-zinc-900/50">
-                  <td className="p-4 border border-gray-200 dark:border-zinc-700 font-semibold">
+                <tr className="bg-surface">
+                  <td className="p-4 border border-border font-semibold">
                     RFE response time
                   </td>
-                  <td className="p-4 border border-gray-200 dark:border-zinc-700">
+                  <td className="p-4 border border-border">
                     USCIS generally provided the maximum 12-week period.
                   </td>
-                  <td className="p-4 border border-gray-200 dark:border-zinc-700">
+                  <td className="p-4 border border-border">
                     The notice may set a shorter period; 12 weeks is the
                     maximum.
                   </td>
                 </tr>
                 <tr>
-                  <td className="p-4 border border-gray-200 dark:border-zinc-700 font-semibold">
+                  <td className="p-4 border border-border font-semibold">
                     Mail sent outside the U.S.
                   </td>
-                  <td className="p-4 border border-gray-200 dark:border-zinc-700">
+                  <td className="p-4 border border-border">
                     USCIS policy added 14 days for international correspondence.
                   </td>
-                  <td className="p-4 border border-gray-200 dark:border-zinc-700">
+                  <td className="p-4 border border-border">
                     Only 3 days are added when the notice is served by mail.
                   </td>
                 </tr>
-                <tr className="bg-gray-50/60 dark:bg-zinc-900/50">
-                  <td className="p-4 border border-gray-200 dark:border-zinc-700 font-semibold">
+                <tr className="bg-surface">
+                  <td className="p-4 border border-border font-semibold">
                     Partial RFE or NOID response
                   </td>
-                  <td className="p-4 border border-gray-200 dark:border-zinc-700">
+                  <td className="p-4 border border-border">
                     Some filers assumed they could supplement the response
                     later.
                   </td>
-                  <td className="p-4 border border-gray-200 dark:border-zinc-700">
+                  <td className="p-4 border border-border">
                     Any response is treated as a request for a decision on the
                     available record.
                   </td>
@@ -538,9 +531,9 @@ export default function USCISDenyWithoutRFEPolicyPage() {
             ].map(([title, description]) => (
               <div
                 key={title}
-                className="flex gap-3 p-5 bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-xl"
+                className="border flex gap-3 p-5 border-border rounded-xl bg-card shadow-card"
               >
-                <CheckCircle2 className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
                 <div>
                   <h3 className="font-bold text-gray-900 dark:text-white mb-1">
                     {title}
@@ -585,7 +578,7 @@ export default function USCISDenyWithoutRFEPolicyPage() {
               address current.
             </li>
           </ol>
-          <div className="not-prose bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl p-5 my-6">
+          <div className="border-l-4 border-l-amber-500 not-prose bg-amber-50 dark:bg-amber-950 rounded-r-xl p-5 my-6">
             <div className="flex gap-3">
               <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
               <p className="text-sm text-amber-900 dark:text-amber-200 mb-0">
@@ -619,7 +612,7 @@ export default function USCISDenyWithoutRFEPolicyPage() {
           </p>
 
           <div className="not-prose grid sm:grid-cols-3 gap-4 my-8">
-            <div className="p-5 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-900/20">
+            <div className="p-5 rounded-xl border border-primary-muted bg-primary-soft">
               <Timer className="w-7 h-7 text-blue-600 mb-3" />
               <p className="font-bold text-blue-900 dark:text-blue-200 mb-1">
                 Up to 12 weeks
@@ -628,7 +621,7 @@ export default function USCISDenyWithoutRFEPolicyPage() {
                 Maximum for an RFE, not a guaranteed response period.
               </p>
             </div>
-            <div className="p-5 rounded-xl border border-purple-200 dark:border-purple-800 bg-purple-50 dark:bg-purple-900/20">
+            <div className="p-5 rounded-xl border border-purple-200 dark:border-purple-800 bg-purple-50 dark:bg-purple-950">
               <Clock className="w-7 h-7 text-purple-600 mb-3" />
               <p className="font-bold text-purple-900 dark:text-purple-200 mb-1">
                 Up to 30 days
@@ -637,7 +630,7 @@ export default function USCISDenyWithoutRFEPolicyPage() {
                 Maximum response time for a Notice of Intent to Deny.
               </p>
             </div>
-            <div className="p-5 rounded-xl border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/20">
+            <div className="border-l-4 border-l-red-500 p-5 rounded-r-xl bg-red-50 dark:bg-red-950">
               <ShieldAlert className="w-7 h-7 text-red-600 mb-3" />
               <p className="font-bold text-red-900 dark:text-red-200 mb-1">
                 No extension
@@ -714,7 +707,7 @@ export default function USCISDenyWithoutRFEPolicyPage() {
             {faqItems.map((faq) => (
               <div
                 key={faq.question}
-                className="p-5 bg-gray-50 dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800"
+                className="border p-5 rounded-xl border-border bg-card shadow-card"
                 itemScope
                 itemType="https://schema.org/Question"
               >
@@ -758,21 +751,21 @@ export default function USCISDenyWithoutRFEPolicyPage() {
           </p>
         </section>
 
-        <section className="not-prose bg-gradient-to-br from-blue-600 to-indigo-700 rounded-2xl p-8 text-white my-12 shadow-xl">
+        <section className="not-prose rounded-xl p-8 text-ink-foreground my-12 bg-ink border border-ink-border shadow-elevated">
           <div className="flex items-start gap-4">
-            <FileCheck2 className="w-9 h-9 text-blue-100 flex-shrink-0" />
+            <FileCheck2 className="w-9 h-9 text-ink-muted flex-shrink-0" />
             <div>
               <h2 className="text-2xl font-bold text-white mb-3 mt-0">
                 Keep Every USCIS Deadline in One Place
               </h2>
-              <p className="text-blue-100 mb-6 text-lg">
+              <p className="text-ink-muted mb-6 text-lg">
                 TrackMyOPT helps F-1 students monitor OPT milestones, employment
                 changes, and immigration-document deadlines without relying on
                 memory or scattered spreadsheets.
               </p>
               <Link
                 href="/login"
-                className="inline-flex items-center gap-2 bg-white text-blue-700 px-6 py-3 rounded-xl font-bold hover:bg-blue-50 transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-bold transition-colors bg-blue-600 text-white hover:bg-blue-500 shadow-button"
               >
                 Create Your Free Account <ArrowRight className="w-5 h-5" />
               </Link>
