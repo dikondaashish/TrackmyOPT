@@ -44,7 +44,7 @@ SPF, DKIM and DMARC must pass and align with the From domain.
 ## Before sending
 
 - The owner approves the final copy, sender mailbox and provider.
-- `{{POSTAL_ADDRESS}}` is filled and the `[APPLY TIME]` placeholder is replaced or removed.
+- The `[APPLY TIME]` placeholder is replaced or removed. The postal address (28 Geary St Ste 650 #1892, San Francisco, CA 94108) is already in the signature.
 - Someone is assigned to read replies and turn every "no thanks" into `marketing_emails = false` within 10 business days.
 - Re-run `audience.sql` on the send day; counts and dates change.
 - Never commit the query's output; it contains email addresses and immigration dates.
