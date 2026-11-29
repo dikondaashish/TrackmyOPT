@@ -1,6 +1,7 @@
 import { expect, it, vi } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import {
+  approvalCurves,
   getCaseForecast,
   loadObservations,
   recordObservation,
@@ -37,6 +38,7 @@ function database(results: Record<string, unknown[]>) {
       in: () => q,
       order: () => q,
       limit: () => q,
+      range: () => q,
       insert: (payload: unknown) => {
         call.operation = 'insert';
         call.payload = payload;
@@ -246,4 +248,52 @@ it('keeps unpromoted cohorts in validation', async () => {
   );
   expect(f).toMatchObject({ state: 'shadow', medianDate: null });
   expect(m.calls.map((c) => c.table)).not.toContain('opt_forecast_runs');
+});
+
+const regularCases = Array.from({ length: 40 }, (_, i) => ({
+  id: `c${i}`,
+  receipt_number: `IOE09000000${String(i).padStart(2, '0')}`,
+  case_type: 'I-765',
+  received_date: '2026-03-02',
+  current_status: 'Case Was Approved',
+  status_history: [
+    {
+      status: 'Your Form I-765, Application for Employment Authorization, has been approved.',
+      date: `2026-07-${String(1 + (i % 20)).padStart(2, '0')}`,
+    },
+    {
+      status: 'We received your Form I-765, Application for Employment Authorization, and sent you a receipt notice.',
+      date: '2026-03-02',
+    },
+  ],
+  last_checked_at: '2026-10-13T14:01:00.000Z',
+  filing_category: 'initial_opt',
+  filing_category_confirmed_at: null,
+  reported_filing_date: null,
+  reported_premium_start: null,
+  pp_start_date: null,
+}));
+it('returns counts only, and only for promoted cohorts', async () => {
+  const policyFor = (cohorts: string[]) => ({
+    ...promotedPolicy,
+    validation: { ...promotedPolicy.validation, cohorts },
+  });
+  const open = database({
+    opt_forecast_policy: [
+      { data: policyFor(['initial_opt:regular_unconfirmed']), error: null },
+    ],
+    case_status: [{ data: regularCases, error: null }],
+  });
+  const curves = await approvalCurves(open.db, new Date('2026-10-13T18:00:00Z'));
+  expect(Object.keys(curves.cohorts)).toEqual(['initial_opt:regular_unconfirmed']);
+  const cohort = curves.cohorts['initial_opt:regular_unconfirmed']!;
+  expect(cohort).toMatchObject({ size: 40, approvals: 40 });
+  expect(cohort.points.every((p) => p.length === 5)).toBe(true);
+  expect(JSON.stringify(curves)).not.toMatch(/IOE|c\d+"|2026-07/);
+
+  const closed = database({
+    opt_forecast_policy: [{ data: policyFor([]), error: null }],
+  });
+  expect((await approvalCurves(closed.db)).cohorts).toEqual({});
+  expect(closed.calls.map((c) => c.table)).toEqual(['opt_forecast_policy']);
 });

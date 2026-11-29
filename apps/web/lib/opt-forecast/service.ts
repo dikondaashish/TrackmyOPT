@@ -5,7 +5,13 @@ import { getSupabaseAdminClient } from '@/lib/supabase/admin';
 import { backtest, type CommunityObservation } from './backtest';
 import { addDays, normalizeObservations, trainingRecords } from './normalize';
 import { reconstructObservations, type CaseHistoryRow } from './retrospective';
-import { emptyForecast, fitCurve, predict } from './survival';
+import {
+  emptyForecast,
+  fitCurve,
+  MIN_APPROVALS,
+  MIN_CASES,
+  predict,
+} from './survival';
 import {
   MODEL_VERSION,
   type Curve,
@@ -411,4 +417,63 @@ export async function getCaseForecast(
     'shown forecast write'
   );
   return forecast;
+}
+
+export type ApprovalCurves = {
+  asOf: string;
+  modelVersion: string;
+  /** Keyed "<kind>:<processing>". A point is [day, atRisk, riskAfter, approvals, competing]. */
+  cohorts: Record<
+    string,
+    { size: number; approvals: number; points: number[][] }
+  >;
+};
+
+/**
+ * Daily counts behind each reviewed cohort's approval curve, for the partner API.
+ * Counts only: no case, receipt, user or date leaves this function. A cohort is
+ * left out unless it is promoted in the policy and passes the support guards.
+ */
+export async function approvalCurves(
+  db: SupabaseClient = getSupabaseAdminClient(),
+  now = new Date()
+): Promise<ApprovalCurves> {
+  const cutoff = now.toISOString();
+  const out: ApprovalCurves = {
+    asOf: cutoff,
+    modelVersion: MODEL_VERSION,
+    cohorts: {},
+  };
+  const p = await policy(db);
+  const keys = (['initial_opt', 'stem_extension'] as const).flatMap((kind) =>
+    (['regular_unconfirmed', 'premium'] as const).map(
+      (processing) => [kind, processing] as const
+    )
+  );
+  if (!keys.some(([k, pr]) => isPromoted(p, `${k}:${pr}`))) return out;
+  const observations = reconstructObservations(await loadCaseHistories(db), {
+    landmarks: [],
+    assumeCategory: true,
+  });
+  for (const [kind, processing] of keys) {
+    const key = `${kind}:${processing}`;
+    if (!isPromoted(p, key)) continue;
+    const curve = fitCurve(
+      trainingRecords(observations, cutoff, kind, processing)
+    );
+    const approvals = curve.points.reduce((n, pt) => n + pt.approvals, 0);
+    if (curve.size < MIN_CASES || approvals < MIN_APPROVALS) continue;
+    out.cohorts[key] = {
+      size: curve.size,
+      approvals,
+      points: curve.points.map((pt) => [
+        pt.day,
+        pt.atRisk,
+        pt.riskAfter,
+        pt.approvals,
+        pt.competing,
+      ]),
+    };
+  }
+  return out;
 }
