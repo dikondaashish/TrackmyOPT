@@ -1,0 +1,27 @@
+/**
+ * Private API for the partner's server (never a browser). Bearer PARTNER_API_KEY.
+ *
+ *   GET → daily counts behind the reviewed approval-time curves, by kind and
+ *         processing. Counts only: no case, receipt, user or date is returned.
+ *
+ * The curves are refit from the enrolled cases on each call, so the partner is
+ * expected to cache the answer for several hours.
+ */
+import { NextRequest, NextResponse } from 'next/server';
+import { withSentryApiErrors } from '@/lib/sentry/api-errors';
+import { approvalCurves } from '@/lib/opt-forecast/service';
+import { verifyPartnerAuth } from '@/lib/partner-cases/service';
+
+export const dynamic = 'force-dynamic';
+export const maxDuration = 60;
+
+async function handleGET(req: NextRequest) {
+  const denied = verifyPartnerAuth(req);
+  if (denied) return denied;
+  return NextResponse.json(
+    { ok: true, ...(await approvalCurves()) },
+    { headers: { 'Cache-Control': 'no-store' } }
+  );
+}
+
+export const GET = withSentryApiErrors(handleGET, '/api/partner/timing', 'GET');
