@@ -2,6 +2,7 @@ import { expect, it, vi } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import {
   approvalCurves,
+  recentActivity,
   speedByMonth,
   summarizeNextStatuses,
   getCaseForecast,
@@ -415,4 +416,81 @@ it('reads a month median only once half its cases are approved', () => {
       bandDays: 30,
     },
   ]);
+});
+
+it('counts recent decisions and updates by USCIS date, not by when we checked', () => {
+  const stamp = (day: string) => day + 'T12:00:00.000Z';
+  const app = (
+    id: number,
+    status: string,
+    events: Array<{ date: string; status: string }>,
+    category = 'initial_opt'
+  ) => ({
+    id,
+    case_id: `case-${id}`,
+    application_id: `app-${id}`,
+    // Every case was first loaded on the same day: that must not show as a spike.
+    observed_at: stamp('2026-11-20'),
+    synced_at: stamp('2026-11-20'),
+    provider: { status, form: 'I-765', received: '2026-06-01', events },
+    reported: {
+      category,
+      category_confirmed_at: stamp('2026-06-01'),
+      filing_date: '2026-05-30',
+      premium_start: null,
+    },
+  });
+  const received = { date: '2026-06-01', status: 'Case Was Received' };
+  const rows = [
+    app(1, 'Case Was Approved', [
+      received,
+      { date: '2026-11-03', status: 'Case Was Approved' },
+    ]),
+    app(2, 'Case Was Approved', [
+      received,
+      { date: '2026-10-20', status: 'Case Was Approved' },
+    ]),
+    app(3, 'Case Was Denied', [
+      received,
+      { date: '2026-11-10', status: 'Case Was Denied' },
+    ]),
+    app(4, 'Request for Evidence Was Sent', [
+      received,
+      { date: '2026-11-18', status: 'Request for Evidence Was Sent' },
+    ]),
+    app(
+      5,
+      'Case Was Approved',
+      [received, { date: '2026-11-03', status: 'Case Was Approved' }],
+      'stem_extension'
+    ),
+  ];
+  const a = recentActivity(rows, stamp('2026-11-21'), 'initial_opt');
+  expect(a.pace.map((p) => p.month)).toEqual(['2026-10', '2026-11']);
+  expect(a.pace[0]!.days).toHaveLength(31);
+  expect(a.pace[1]!.days).toHaveLength(21);
+  expect(a.pace[0]!.days[19]).toBe(1);
+  expect(a.pace[1]!.days[2]).toBe(1);
+  expect(a.pace[1]!.days.reduce((n, d) => n + d, 0)).toBe(1);
+  expect(a.outcomes).toMatchObject({
+    approved: 2,
+    denied: 1,
+    withdrawn: 0,
+    windowDays: 90,
+  });
+  expect(a.outcomes.statuses[0]).toEqual({
+    status: 'Case Was Approved',
+    cases: 2,
+  });
+  expect(a.daily.days).toHaveLength(30);
+  expect(a.daily.days.at(-1)!.date).toBe('2026-11-21');
+  const day = (d: string) => a.daily.days.find((x) => x.date === d)!;
+  expect(day('2026-11-03').approved).toBe(1);
+  expect(day('2026-11-18').evidence).toBe(1);
+  expect(day('2026-11-20')).toMatchObject({
+    approved: 0,
+    evidence: 0,
+    premium: 0,
+    other: 0,
+  });
 });
