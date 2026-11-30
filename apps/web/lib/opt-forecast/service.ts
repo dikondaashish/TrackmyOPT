@@ -6,6 +6,7 @@ import { backtest, type CommunityObservation } from './backtest';
 import {
   addDays,
   classify,
+  days as daysBetween,
   fatalFlags,
   isoDay,
   normalizeObservations,
@@ -474,9 +475,56 @@ export type Activity = {
       other: number;
     }>;
   };
+  /**
+   * How long cases approved lately on regular processing took, from the day USCIS received
+   * them to the approval: 25th, 50th and 75th percentile in days. The window is 30 days, or 60
+   * when 30 holds too few; null when even 60 holds fewer than RECENT_MIN approvals.
+   */
+  recent: {
+    windowDays: number;
+    cases: number;
+    days: [number, number, number];
+  } | null;
 };
 const OUTCOME_WINDOW_DAYS = 90;
 const DAILY_WINDOW_DAYS = 30;
+const RECENT_WINDOWS = [30, 60];
+const RECENT_MIN = 20;
+
+/** Days from receipt to approval for regular-processing approvals in the last 30 (or 60) days. */
+function recentApprovalTimes(
+  timelines: Timeline[],
+  today: string
+): Activity['recent'] {
+  for (const windowDays of RECENT_WINDOWS) {
+    const since = addDays(today, -windowDays);
+    const taken = timelines
+      .filter(
+        (t) =>
+          t.outcome === 'approval' &&
+          t.processing === 'regular_unconfirmed' &&
+          !t.premiumStart &&
+          t.origin &&
+          t.eventDate &&
+          t.eventDate > since &&
+          t.eventDate <= today
+      )
+      .map((t) => daysBetween(t.origin!, t.eventDate!))
+      .filter((d) => Number.isFinite(d) && d >= 0)
+      .sort((x, y) => x - y);
+    if (taken.length >= RECENT_MIN)
+      return {
+        windowDays,
+        cases: taken.length,
+        days: [
+          percentile(taken, 0.25),
+          percentile(taken, 0.5),
+          percentile(taken, 0.75),
+        ],
+      };
+  }
+  return null;
+}
 const STATUSES_SHOWN = 6;
 
 function updateType(
@@ -582,6 +630,7 @@ export function recentActivity(
         .map(([status, cases]) => ({ status, cases })),
     },
     daily: { windowDays: DAILY_WINDOW_DAYS, days },
+    recent: recentApprovalTimes(timelines, today),
   };
 }
 export type MonthSpeed = {
