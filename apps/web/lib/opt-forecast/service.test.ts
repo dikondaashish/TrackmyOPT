@@ -303,7 +303,15 @@ it('returns counts only, and only for promoted cohorts', async () => {
   expect(cohort).toMatchObject({ size: 40, approvals: 40 });
   expect(cohort.points.every((p) => p.length === 5)).toBe(true);
   expect(cohort.months).toEqual([
-    { month: '2026-03', cases: 40, approved: 40, switched: 0, median: 130 },
+    {
+      month: '2026-03',
+      cases: 40,
+      approved: 40,
+      switched: 0,
+      median: 130,
+      bands: [0, 0, 0, 0, 40, 0, 0, 0, 0, 0, 0, 0],
+      bandDays: 30,
+    },
   ]);
   expect(JSON.stringify(curves)).not.toMatch(/IOE|c\d+"|2026-07/);
 
@@ -388,7 +396,23 @@ it('reads a month median only once half its cases are approved', () => {
     ...group('2026-03', [50, 60], 5),
   ];
   expect(speedByMonth(records, monthOf)).toEqual([
-    { month: '2026-01', cases: 40, approved: 30, switched: 0, median: 109 },
-    { month: '2026-02', cases: 40, approved: 10, switched: 0, median: null },
+    {
+      month: '2026-01',
+      cases: 40,
+      approved: 30,
+      switched: 0,
+      median: 109,
+      bands: [0, 0, 0, 30, 0, 0, 0, 0, 0, 0, 0, 0],
+      bandDays: 30,
+    },
+    {
+      month: '2026-02',
+      cases: 40,
+      approved: 10,
+      switched: 0,
+      median: null,
+      bands: [0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0],
+      bandDays: 30,
+    },
   ]);
 });

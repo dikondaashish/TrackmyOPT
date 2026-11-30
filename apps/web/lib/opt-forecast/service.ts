@@ -454,13 +454,18 @@ export type MonthSpeed = {
   switched: number;
   /** Day by which half of the month's cases were approved; null until half are. */
   median: number | null;
+  /** Approvals by days taken, in `bandDays` steps: [0] is days 0 to bandDays-1; the last step holds everything from there on. */
+  bands: number[];
+  bandDays: number;
 };
 const MONTHS_SHOWN = 8;
+const BANDS = 12;
 
 /** How fast each receipt month's cases were approved. Counts only, and only months with enough cases. */
 export function speedByMonth(
   records: SurvivalRecord[],
-  monthOf: Map<string, string>
+  monthOf: Map<string, string>,
+  bandDays = 30
 ): MonthSpeed[] {
   const groups = new Map<string, SurvivalRecord[]>();
   for (const r of records) {
@@ -484,6 +489,15 @@ export function speedByMonth(
         switched: list.filter((r) => r.event === 'upgrade').length,
         // A median read off a handful of cases would be noise.
         median: half && half.atRisk >= MIN_APPROVALS ? half.day : null,
+        bands: list.reduce(
+          (bands, r) => {
+            if (r.event === 'approval')
+              bands[Math.min(BANDS - 1, Math.floor(r.exit / bandDays))]!++;
+            return bands;
+          },
+          Array.from({ length: BANDS }, () => 0)
+        ),
+        bandDays,
       };
     });
 }
@@ -643,7 +657,8 @@ export async function approvalCurves(
         pt.approvals,
         pt.competing,
       ]),
-      months: speedByMonth(records, monthOf),
+      // Premium cases are decided within weeks, so their steps are a week.
+      months: speedByMonth(records, monthOf, processing === 'premium' ? 7 : 30),
     };
   }
   return out;
