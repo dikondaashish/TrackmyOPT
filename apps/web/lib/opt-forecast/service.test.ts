@@ -494,3 +494,58 @@ it('counts recent decisions and updates by USCIS date, not by when we checked', 
     other: 0,
   });
 });
+
+it('gives recent approval times only with enough regular approvals', () => {
+  const stamp = (day: string) => day + 'T12:00:00.000Z';
+  const app = (
+    id: number,
+    approvedOn: string,
+    premiumStart: string | null = null
+  ) => ({
+    id,
+    case_id: `case-${id}`,
+    application_id: `app-${id}`,
+    observed_at: stamp('2026-11-20'),
+    synced_at: stamp('2026-11-20'),
+    provider: {
+      status: 'Case Was Approved',
+      form: 'I-765',
+      received: '2026-06-01',
+      events: [
+        { date: '2026-06-01', status: 'Case Was Received' },
+        { date: approvedOn, status: 'Case Was Approved' },
+      ],
+    },
+    reported: {
+      category: 'initial_opt',
+      category_confirmed_at: stamp('2026-06-01'),
+      filing_date: '2026-05-30',
+      premium_start: premiumStart,
+    },
+  });
+  // 19 regular approvals in the last 30 days: too few, so the window widens to 60.
+  const inside = Array.from({ length: 19 }, (_, i) =>
+    app(i + 1, `2026-11-${String(i + 1).padStart(2, '0')}`)
+  );
+  const older = app(30, '2026-10-05');
+  const premium = app(31, '2026-11-10', '2026-11-01');
+  const a = recentActivity(
+    [...inside, older, premium],
+    stamp('2026-11-21'),
+    'initial_opt'
+  );
+  expect(a.recent).not.toBeNull();
+  expect(a.recent!.windowDays).toBe(60);
+  expect(a.recent!.cases).toBe(20);
+  const [p25, p50, p75] = a.recent!.days;
+  expect(p25).toBeLessThanOrEqual(p50);
+  expect(p50).toBeLessThanOrEqual(p75);
+  expect(p25).toBeGreaterThan(100);
+
+  const few = recentActivity(
+    inside.slice(0, 5),
+    stamp('2026-11-21'),
+    'initial_opt'
+  );
+  expect(few.recent).toBeNull();
+});
