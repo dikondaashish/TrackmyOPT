@@ -22,6 +22,7 @@ import {
   type Curve,
   type Forecast,
   type Observation,
+  type SurvivalRecord,
 } from './types';
 
 /** Static errors only: caught database errors can contain applicant data. */
@@ -433,11 +434,60 @@ export type ApprovalCurves = {
   /** Keyed "<kind>:<processing>". A point is [day, atRisk, riskAfter, approvals, competing]. */
   cohorts: Record<
     string,
-    { size: number; approvals: number; points: number[][] }
+    {
+      size: number;
+      approvals: number;
+      points: number[][];
+      /** By the month USCIS received the case, oldest first. */
+      months: MonthSpeed[];
+    }
   >;
   /** Keyed by a status title: where OPT and STEM OPT cases went next, as counts. */
   next: Record<string, NextStatus>;
 };
+export type MonthSpeed = {
+  /** "YYYY-MM": the month USCIS received the cases. */
+  month: string;
+  cases: number;
+  approved: number;
+  /** Left regular processing for premium before a decision. */
+  switched: number;
+  /** Day by which half of the month's cases were approved; null until half are. */
+  median: number | null;
+};
+const MONTHS_SHOWN = 8;
+
+/** How fast each receipt month's cases were approved. Counts only, and only months with enough cases. */
+export function speedByMonth(
+  records: SurvivalRecord[],
+  monthOf: Map<string, string>
+): MonthSpeed[] {
+  const groups = new Map<string, SurvivalRecord[]>();
+  for (const r of records) {
+    const month = monthOf.get(r.id);
+    if (!month) continue;
+    const list = groups.get(month) ?? [];
+    groups.set(month, list);
+    list.push(r);
+  }
+  return [...groups.entries()]
+    .filter(([, list]) => list.length >= MIN_CASES)
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .slice(-MONTHS_SHOWN)
+    .map(([month, list]) => {
+      const curve = fitCurve(list);
+      const half = curve.points.find((pt) => pt.approval + 1e-12 >= 0.5);
+      return {
+        month,
+        cases: list.length,
+        approved: list.filter((r) => r.event === 'approval').length,
+        switched: list.filter((r) => r.event === 'upgrade').length,
+        // A median read off a handful of cases would be noise.
+        median: half && half.atRisk >= MIN_APPROVALS ? half.day : null,
+      };
+    });
+}
+
 export type NextStatus = {
   /** Every recorded change away from the status in the window. */
   total: number;
@@ -573,12 +623,14 @@ export async function approvalCurves(
     landmarks: [],
     assumeCategory: true,
   });
+  const monthOf = new Map<string, string>();
+  for (const t of normalizeObservations(observations, cutoff))
+    if (t.origin) monthOf.set(t.applicationId, t.origin.slice(0, 7));
   for (const [kind, processing] of keys) {
     const key = `${kind}:${processing}`;
     if (!isPromoted(p, key)) continue;
-    const curve = fitCurve(
-      trainingRecords(observations, cutoff, kind, processing)
-    );
+    const records = trainingRecords(observations, cutoff, kind, processing);
+    const curve = fitCurve(records);
     const approvals = curve.points.reduce((n, pt) => n + pt.approvals, 0);
     if (curve.size < MIN_CASES || approvals < MIN_APPROVALS) continue;
     out.cohorts[key] = {
@@ -591,6 +643,7 @@ export async function approvalCurves(
         pt.approvals,
         pt.competing,
       ]),
+      months: speedByMonth(records, monthOf),
     };
   }
   return out;

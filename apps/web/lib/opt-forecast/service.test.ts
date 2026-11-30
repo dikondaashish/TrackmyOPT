@@ -2,6 +2,7 @@ import { expect, it, vi } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import {
   approvalCurves,
+  speedByMonth,
   summarizeNextStatuses,
   getCaseForecast,
   loadObservations,
@@ -301,6 +302,9 @@ it('returns counts only, and only for promoted cohorts', async () => {
   const cohort = curves.cohorts['initial_opt:regular_unconfirmed']!;
   expect(cohort).toMatchObject({ size: 40, approvals: 40 });
   expect(cohort.points.every((p) => p.length === 5)).toBe(true);
+  expect(cohort.months).toEqual([
+    { month: '2026-03', cases: 40, approved: 40, switched: 0, median: 130 },
+  ]);
   expect(JSON.stringify(curves)).not.toMatch(/IOE|c\d+"|2026-07/);
 
   const closed = database({
@@ -347,5 +351,44 @@ it('counts where cases went next, without small groups or case data', () => {
   expect(s.destinations).toEqual([
     { to: 'Approved', cases: 25, days: [184, 184, 184] },
     { to: 'Premium processing', cases: 12, days: [123, 123, 123] },
+  ]);
+});
+
+it('reads a month median only once half its cases are approved', () => {
+  const monthOf = new Map<string, string>();
+  const group = (month: string, approvedBy: number[], waiting: number) => {
+    const records = [
+      ...approvedBy.map((exit, i) => ({
+        id: `${month}-a${i}`,
+        entry: 0,
+        exit,
+        event: 'approval' as const,
+      })),
+      ...Array.from({ length: waiting }, (_, i) => ({
+        id: `${month}-w${i}`,
+        entry: 0,
+        exit: 200,
+        event: 'censored' as const,
+      })),
+    ];
+    for (const r of records) monthOf.set(r.id, month);
+    return records;
+  };
+  const records = [
+    ...group(
+      '2026-01',
+      Array.from({ length: 30 }, (_, i) => 90 + i),
+      10
+    ),
+    ...group(
+      '2026-02',
+      Array.from({ length: 10 }, () => 100),
+      30
+    ),
+    ...group('2026-03', [50, 60], 5),
+  ];
+  expect(speedByMonth(records, monthOf)).toEqual([
+    { month: '2026-01', cases: 40, approved: 30, switched: 0, median: 109 },
+    { month: '2026-02', cases: 40, approved: 10, switched: 0, median: null },
   ]);
 });
