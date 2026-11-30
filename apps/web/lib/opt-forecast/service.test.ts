@@ -2,6 +2,7 @@ import { expect, it, vi } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import {
   approvalCurves,
+  summarizeNextStatuses,
   getCaseForecast,
   loadObservations,
   recordObservation,
@@ -187,7 +188,8 @@ const promotedPolicy = {
     modelVersion: MODEL_VERSION,
     approved: true,
     reviewedAt: '2026-10-13',
-    reportReference: 'docs/predictions/OPT_FORECAST_RETROSPECTIVE_2026-10-13.md',
+    reportReference:
+      'docs/predictions/OPT_FORECAST_RETROSPECTIVE_2026-10-13.md',
     cohorts: ['initial_opt:premium'],
   },
 };
@@ -258,11 +260,13 @@ const regularCases = Array.from({ length: 40 }, (_, i) => ({
   current_status: 'Case Was Approved',
   status_history: [
     {
-      status: 'Your Form I-765, Application for Employment Authorization, has been approved.',
+      status:
+        'Your Form I-765, Application for Employment Authorization, has been approved.',
       date: `2026-07-${String(1 + (i % 20)).padStart(2, '0')}`,
     },
     {
-      status: 'We received your Form I-765, Application for Employment Authorization, and sent you a receipt notice.',
+      status:
+        'We received your Form I-765, Application for Employment Authorization, and sent you a receipt notice.',
       date: '2026-03-02',
     },
   ],
@@ -282,10 +286,18 @@ it('returns counts only, and only for promoted cohorts', async () => {
     opt_forecast_policy: [
       { data: policyFor(['initial_opt:regular_unconfirmed']), error: null },
     ],
-    case_status: [{ data: regularCases, error: null }],
+    case_status: [
+      { data: [], error: null },
+      { data: regularCases, error: null },
+    ],
   });
-  const curves = await approvalCurves(open.db, new Date('2026-10-13T18:00:00Z'));
-  expect(Object.keys(curves.cohorts)).toEqual(['initial_opt:regular_unconfirmed']);
+  const curves = await approvalCurves(
+    open.db,
+    new Date('2026-10-13T18:00:00Z')
+  );
+  expect(Object.keys(curves.cohorts)).toEqual([
+    'initial_opt:regular_unconfirmed',
+  ]);
   const cohort = curves.cohorts['initial_opt:regular_unconfirmed']!;
   expect(cohort).toMatchObject({ size: 40, approvals: 40 });
   expect(cohort.points.every((p) => p.length === 5)).toBe(true);
@@ -296,4 +308,44 @@ it('returns counts only, and only for promoted cohorts', async () => {
   });
   expect((await approvalCurves(closed.db)).cohorts).toEqual({});
   expect(closed.calls.map((c) => c.table)).toEqual(['opt_forecast_policy']);
+});
+
+it('counts where cases went next, without small groups or case data', () => {
+  const now = new Date('2026-11-29T18:00:00Z');
+  const change = (to: string, date: string) => ({
+    received_date: '2026-05-01',
+    change_log: [
+      {
+        old_status: 'USCIS Is currently Processing the Case',
+        new_status: to,
+        date,
+      },
+    ],
+  });
+  const rows = [
+    ...Array.from({ length: 25 }, (_, i) =>
+      change(
+        i % 2 ? 'Card Was Produced' : 'Approval Case Decision Rendered',
+        '2026-11-01T14:00:00Z'
+      )
+    ),
+    ...Array.from({ length: 12 }, () =>
+      change(
+        'Case Was Changed To A Premium Processing Case',
+        '2026-09-01T14:00:00Z'
+      )
+    ),
+    ...Array.from({ length: 3 }, () =>
+      change('Case Was Transferred', '2026-09-01T14:00:00Z')
+    ),
+    change('Card Was Produced', '2026-01-01T14:00:00Z'),
+  ];
+  const next = summarizeNextStatuses(rows, now);
+  expect(Object.keys(next)).toEqual(['USCIS Is currently Processing the Case']);
+  const s = next['USCIS Is currently Processing the Case']!;
+  expect(s.total).toBe(40);
+  expect(s.destinations).toEqual([
+    { to: 'Approved', cases: 25, days: [184, 184, 184] },
+    { to: 'Premium processing', cases: 12, days: [123, 123, 123] },
+  ]);
 });

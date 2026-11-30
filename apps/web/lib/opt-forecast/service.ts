@@ -3,7 +3,12 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { USCISStatus } from '@/lib/immigration/uscis-checker';
 import { getSupabaseAdminClient } from '@/lib/supabase/admin';
 import { backtest, type CommunityObservation } from './backtest';
-import { addDays, normalizeObservations, trainingRecords } from './normalize';
+import {
+  addDays,
+  classify,
+  normalizeObservations,
+  trainingRecords,
+} from './normalize';
 import { reconstructObservations, type CaseHistoryRow } from './retrospective';
 import {
   emptyForecast,
@@ -30,7 +35,10 @@ const STATIC_FORECAST_ERROR = /^OPT forecast [a-z ]+$/;
 export function forecastFailureMessage(error: unknown): string {
   if (error instanceof Error && STATIC_FORECAST_ERROR.test(error.message))
     return error.message;
-  const name = error instanceof Error && /^\w{1,40}$/.test(error.name) ? error.name : 'unknown';
+  const name =
+    error instanceof Error && /^\w{1,40}$/.test(error.name)
+      ? error.name
+      : 'unknown';
   return `OPT forecast refresh failed (${name})`;
 }
 
@@ -427,7 +435,115 @@ export type ApprovalCurves = {
     string,
     { size: number; approvals: number; points: number[][] }
   >;
+  /** Keyed by a status title: where OPT and STEM OPT cases went next, as counts. */
+  next: Record<string, NextStatus>;
 };
+export type NextStatus = {
+  /** Every recorded change away from the status in the window. */
+  total: number;
+  windowDays: number;
+  destinations: Array<{
+    /** "Approved", "Premium processing", or the next status title. */
+    to: string;
+    cases: number;
+    /** Days from USCIS receiving the case to the change: 25th, 50th, 75th percentile. */
+    days: [number, number, number] | null;
+  }>;
+};
+const NEXT_WINDOW_DAYS = 180;
+const NEXT_MIN_TOTAL = 30;
+const NEXT_MIN_CASES = 10;
+
+function destination(status: string): string {
+  if (
+    classify(status) === 'approval' ||
+    /card.*(?:produc|mail|deliver|picked up)/i.test(status)
+  )
+    return 'Approved';
+  if (/premium/i.test(status)) return 'Premium processing';
+  return status.trim();
+}
+const percentile = (sorted: number[], q: number) =>
+  sorted[Math.min(sorted.length - 1, Math.round((sorted.length - 1) * q))]!;
+
+/** Counts of recorded status changes, grouped by the status left. No case rows. */
+export function summarizeNextStatuses(
+  rows: Array<{ received_date: string | null; change_log: unknown }>,
+  now: Date
+): Record<string, NextStatus> {
+  const since = now.getTime() - NEXT_WINDOW_DAYS * 86_400_000;
+  const byStatus = new Map<string, Map<string, number[]>>();
+  for (const row of rows) {
+    if (!Array.isArray(row.change_log)) continue;
+    const seen = new Set<string>();
+    for (const e of row.change_log) {
+      const from = typeof e?.old_status === 'string' ? e.old_status.trim() : '';
+      const to = typeof e?.new_status === 'string' ? e.new_status.trim() : '';
+      const at = Date.parse(typeof e?.date === 'string' ? e.date : '');
+      if (!from || !to || from === to || !(at >= since) || at > now.getTime())
+        continue;
+      // One change per case and status, so a case that flips back is counted once.
+      if (seen.has(from)) continue;
+      seen.add(from);
+      const received = Date.parse((row.received_date ?? '') + 'T00:00:00Z');
+      const waited = Math.floor((at - received) / 86_400_000);
+      const group = byStatus.get(from) ?? new Map<string, number[]>();
+      byStatus.set(from, group);
+      const key = destination(to);
+      const list = group.get(key) ?? [];
+      group.set(key, list);
+      list.push(waited >= 0 && waited <= 1500 ? waited : NaN);
+    }
+  }
+  const out: Record<string, NextStatus> = {};
+  for (const [from, group] of byStatus) {
+    const total = [...group.values()].reduce((n, l) => n + l.length, 0);
+    if (total < NEXT_MIN_TOTAL) continue;
+    const destinations = [...group.entries()]
+      .filter(([, l]) => l.length >= NEXT_MIN_CASES)
+      .sort((a, b) => b[1].length - a[1].length)
+      .slice(0, 5)
+      .map(([to, l]) => {
+        const d = l.filter(Number.isFinite).sort((a, b) => a - b);
+        return {
+          to,
+          cases: l.length,
+          days:
+            d.length >= NEXT_MIN_CASES
+              ? ([
+                  percentile(d, 0.25),
+                  percentile(d, 0.5),
+                  percentile(d, 0.75),
+                ] as [number, number, number])
+              : null,
+        };
+      });
+    if (destinations.length)
+      out[from] = { total, windowDays: NEXT_WINDOW_DAYS, destinations };
+  }
+  return out;
+}
+
+async function loadChangeLogs(db: SupabaseClient) {
+  const rows: Array<{ received_date: string | null; change_log: unknown }> = [];
+  for (let page = 0; page < 100; page++) {
+    const batch = checked(
+      await db
+        .from('case_status')
+        .select('received_date,change_log')
+        .eq('case_type', 'I-765')
+        .in('filing_category', ['initial_opt', 'stem_extension'])
+        .order('id')
+        .range(page * 1000, page * 1000 + 999),
+      'change log read'
+    ) as typeof rows | null;
+    if (!Array.isArray(batch))
+      throw new Error('OPT forecast change log shape invalid');
+    rows.push(...batch);
+    if (batch.length < 1000) return rows;
+  }
+  throw new Error('OPT forecast change log capacity exceeded');
+}
 
 /**
  * Daily counts behind each reviewed cohort's approval curve, for the partner API.
@@ -443,6 +559,7 @@ export async function approvalCurves(
     asOf: cutoff,
     modelVersion: MODEL_VERSION,
     cohorts: {},
+    next: {},
   };
   const p = await policy(db);
   const keys = (['initial_opt', 'stem_extension'] as const).flatMap((kind) =>
@@ -451,6 +568,7 @@ export async function approvalCurves(
     )
   );
   if (!keys.some(([k, pr]) => isPromoted(p, `${k}:${pr}`))) return out;
+  out.next = summarizeNextStatuses(await loadChangeLogs(db), now);
   const observations = reconstructObservations(await loadCaseHistories(db), {
     landmarks: [],
     assumeCategory: true,
