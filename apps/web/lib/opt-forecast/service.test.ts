@@ -188,7 +188,8 @@ const promotedPolicy = {
     modelVersion: MODEL_VERSION,
     approved: true,
     reviewedAt: '2026-10-13',
-    reportReference: 'docs/predictions/OPT_FORECAST_RETROSPECTIVE_2026-10-13.md',
+    reportReference:
+      'docs/predictions/OPT_FORECAST_RETROSPECTIVE_2026-10-13.md',
     cohorts: ['initial_opt:premium'],
   },
 };
@@ -259,11 +260,13 @@ const regularCases = Array.from({ length: 40 }, (_, i) => ({
   current_status: 'Case Was Approved',
   status_history: [
     {
-      status: 'Your Form I-765, Application for Employment Authorization, has been approved.',
+      status:
+        'Your Form I-765, Application for Employment Authorization, has been approved.',
       date: `2026-07-${String(1 + (i % 20)).padStart(2, '0')}`,
     },
     {
-      status: 'We received your Form I-765, Application for Employment Authorization, and sent you a receipt notice.',
+      status:
+        'We received your Form I-765, Application for Employment Authorization, and sent you a receipt notice.',
       date: '2026-03-02',
     },
   ],
@@ -288,8 +291,13 @@ it('returns counts only, and only for promoted cohorts', async () => {
       { data: regularCases, error: null },
     ],
   });
-  const curves = await approvalCurves(open.db, new Date('2026-10-13T18:00:00Z'));
-  expect(Object.keys(curves.cohorts)).toEqual(['initial_opt:regular_unconfirmed']);
+  const curves = await approvalCurves(
+    open.db,
+    new Date('2026-10-13T18:00:00Z')
+  );
+  expect(Object.keys(curves.cohorts)).toEqual([
+    'initial_opt:regular_unconfirmed',
+  ]);
   const cohort = curves.cohorts['initial_opt:regular_unconfirmed']!;
   expect(cohort).toMatchObject({ size: 40, approvals: 40 });
   expect(cohort.points.every((p) => p.length === 5)).toBe(true);
@@ -307,13 +315,29 @@ it('counts where cases went next, without small groups or case data', () => {
   const change = (to: string, date: string) => ({
     received_date: '2026-05-01',
     change_log: [
-      { old_status: 'USCIS Is currently Processing the Case', new_status: to, date },
+      {
+        old_status: 'USCIS Is currently Processing the Case',
+        new_status: to,
+        date,
+      },
     ],
   });
   const rows = [
-    ...Array.from({ length: 25 }, (_, i) => change(i % 2 ? 'Card Was Produced' : 'Approval Case Decision Rendered', '2026-11-01T14:00:00Z')),
-    ...Array.from({ length: 12 }, () => change('Case Was Changed To A Premium Processing Case', '2026-09-01T14:00:00Z')),
-    ...Array.from({ length: 3 }, () => change('Case Was Transferred', '2026-09-01T14:00:00Z')),
+    ...Array.from({ length: 25 }, (_, i) =>
+      change(
+        i % 2 ? 'Card Was Produced' : 'Approval Case Decision Rendered',
+        '2026-11-01T14:00:00Z'
+      )
+    ),
+    ...Array.from({ length: 12 }, () =>
+      change(
+        'Case Was Changed To A Premium Processing Case',
+        '2026-09-01T14:00:00Z'
+      )
+    ),
+    ...Array.from({ length: 3 }, () =>
+      change('Case Was Transferred', '2026-09-01T14:00:00Z')
+    ),
     change('Card Was Produced', '2026-01-01T14:00:00Z'),
   ];
   const next = summarizeNextStatuses(rows, now);

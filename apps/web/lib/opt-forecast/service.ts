@@ -35,7 +35,10 @@ const STATIC_FORECAST_ERROR = /^OPT forecast [a-z ]+$/;
 export function forecastFailureMessage(error: unknown): string {
   if (error instanceof Error && STATIC_FORECAST_ERROR.test(error.message))
     return error.message;
-  const name = error instanceof Error && /^\w{1,40}$/.test(error.name) ? error.name : 'unknown';
+  const name =
+    error instanceof Error && /^\w{1,40}$/.test(error.name)
+      ? error.name
+      : 'unknown';
   return `OPT forecast refresh failed (${name})`;
 }
 
@@ -507,7 +510,11 @@ export function summarizeNextStatuses(
           cases: l.length,
           days:
             d.length >= NEXT_MIN_CASES
-              ? ([percentile(d, 0.25), percentile(d, 0.5), percentile(d, 0.75)] as [number, number, number])
+              ? ([
+                  percentile(d, 0.25),
+                  percentile(d, 0.5),
+                  percentile(d, 0.75),
+                ] as [number, number, number])
               : null,
         };
       });
