@@ -6,6 +6,8 @@ import { backtest, type CommunityObservation } from './backtest';
 import {
   addDays,
   classify,
+  fatalFlags,
+  isoDay,
   normalizeObservations,
   trainingRecords,
 } from './normalize';
@@ -23,6 +25,7 @@ import {
   type Forecast,
   type Observation,
   type SurvivalRecord,
+  type Timeline,
 } from './types';
 
 /** Static errors only: caught database errors can contain applicant data. */
@@ -444,7 +447,143 @@ export type ApprovalCurves = {
   >;
   /** Keyed by a status title: where OPT and STEM OPT cases went next, as counts. */
   next: Record<string, NextStatus>;
+  /** Keyed by kind: recent decisions and status updates, by USCIS's own dates. */
+  activity: Record<string, Activity>;
 };
+
+export type Activity = {
+  /** Approvals per day by USCIS's date: last month, then this month so far. days[0] is the 1st. */
+  pace: Array<{ month: string; days: number[] }>;
+  /** Cases decided in the window, by USCIS's decision date. */
+  outcomes: {
+    windowDays: number;
+    approved: number;
+    denied: number;
+    withdrawn: number;
+    /** Where those cases are now, most common first (for example "Card Was Delivered To Me By The Post Office"). */
+    statuses: Array<{ status: string; cases: number }>;
+  };
+  /** Status updates per day by USCIS's date, oldest first, the last day being today. */
+  daily: {
+    windowDays: number;
+    days: Array<{
+      date: string;
+      approved: number;
+      evidence: number;
+      premium: number;
+      other: number;
+    }>;
+  };
+};
+const OUTCOME_WINDOW_DAYS = 90;
+const DAILY_WINDOW_DAYS = 30;
+const STATUSES_SHOWN = 6;
+
+function updateType(
+  status: string
+): 'approved' | 'evidence' | 'premium' | 'other' {
+  if (
+    classify(status) === 'approval' ||
+    /card.*(?:produc|mail|deliver|picked up)/i.test(status)
+  )
+    return 'approved';
+  if (/evidence|notice of intent/i.test(status)) return 'evidence';
+  if (/premium/i.test(status)) return 'premium';
+  return 'other';
+}
+
+/**
+ * Recent decisions and status updates for one kind of case, all dated by USCIS's
+ * own history (never by when we happened to check, so a bulk history load shows no
+ * spike). Counts only: no case, receipt or user leaves this function.
+ */
+export function recentActivity(
+  observations: Observation[],
+  cutoff: string,
+  kind: NonNullable<Timeline['kind']>
+): Activity {
+  const now = new Date(cutoff);
+  const today = cutoff.slice(0, 10);
+  const timelines = normalizeObservations(observations, cutoff).filter(
+    (t) => t.kind === kind && !t.flags.some((f) => fatalFlags.has(f))
+  );
+  const ids = new Set(timelines.map((t) => t.applicationId));
+
+  const thisMonth = today.slice(0, 7);
+  const last = new Date(
+    Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1)
+  );
+  const lastMonth = last.toISOString().slice(0, 7);
+  const length = (month: string) =>
+    new Date(Date.UTC(+month.slice(0, 4), +month.slice(5, 7), 0)).getUTCDate();
+  const pace = [lastMonth, thisMonth].map((month) => ({
+    month,
+    days: Array.from(
+      { length: month === thisMonth ? +today.slice(8, 10) : length(month) },
+      () => 0
+    ),
+  }));
+  const since = addDays(today, -OUTCOME_WINDOW_DAYS);
+  const outcomes = { approved: 0, denied: 0, withdrawn: 0 };
+  const statuses = new Map<string, number>();
+  for (const t of timelines) {
+    const day = t.eventDate;
+    if (!day || day > today) continue;
+    if (t.outcome === 'approval') {
+      const slot = pace.find((p) => p.month === day.slice(0, 7));
+      if (slot) slot.days[+day.slice(8, 10) - 1]!++;
+    }
+    if (day <= since) continue;
+    if (t.outcome === 'approval') outcomes.approved++;
+    else if (t.outcome === 'denial') outcomes.denied++;
+    else if (t.outcome === 'withdrawal') outcomes.withdrawn++;
+    else continue;
+    const status = t.currentStatus.trim();
+    statuses.set(status, (statuses.get(status) ?? 0) + 1);
+  }
+
+  // Each application's latest history from USCIS, one count per event.
+  const latest = new Map<string, Observation>();
+  for (const o of observations) {
+    if (!ids.has(o.application_id) || o.observed_at > cutoff) continue;
+    const seen = latest.get(o.application_id);
+    if (!seen || o.observed_at > seen.observed_at)
+      latest.set(o.application_id, o);
+  }
+  const first = addDays(today, -(DAILY_WINDOW_DAYS - 1));
+  const days = Array.from({ length: DAILY_WINDOW_DAYS }, (_, i) => ({
+    date: addDays(first, i),
+    approved: 0,
+    evidence: 0,
+    premium: 0,
+    other: 0,
+  }));
+  for (const o of latest.values()) {
+    const counted = new Set<string>();
+    for (const e of o.provider.events ?? []) {
+      const day = isoDay(e.date);
+      if (!day || day < first || day > today) continue;
+      const type = updateType(e.status);
+      // One update per case, day and type.
+      if (counted.has(day + type)) continue;
+      counted.add(day + type);
+      days.find((d) => d.date === day)![type]++;
+    }
+  }
+
+  return {
+    pace,
+    outcomes: {
+      windowDays: OUTCOME_WINDOW_DAYS,
+      ...outcomes,
+      statuses: [...statuses.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, STATUSES_SHOWN)
+        .map(([status, cases]) => ({ status, cases })),
+    },
+    daily: { windowDays: DAILY_WINDOW_DAYS, days },
+  };
+}
 export type MonthSpeed = {
   /** "YYYY-MM": the month USCIS received the cases. */
   month: string;
@@ -624,6 +763,7 @@ export async function approvalCurves(
     modelVersion: MODEL_VERSION,
     cohorts: {},
     next: {},
+    activity: {},
   };
   const p = await policy(db);
   const keys = (['initial_opt', 'stem_extension'] as const).flatMap((kind) =>
@@ -640,6 +780,9 @@ export async function approvalCurves(
   const monthOf = new Map<string, string>();
   for (const t of normalizeObservations(observations, cutoff))
     if (t.origin) monthOf.set(t.applicationId, t.origin.slice(0, 7));
+  for (const kind of ['initial_opt', 'stem_extension'] as const)
+    if (keys.some(([k, pr]) => k === kind && isPromoted(p, `${k}:${pr}`)))
+      out.activity[kind] = recentActivity(observations, cutoff, kind);
   for (const [kind, processing] of keys) {
     const key = `${kind}:${processing}`;
     if (!isPromoted(p, key)) continue;

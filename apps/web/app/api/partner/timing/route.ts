@@ -2,7 +2,8 @@
  * Private API for the partner's server (never a browser). Bearer PARTNER_API_KEY.
  *
  *   GET → daily counts behind the reviewed approval-time curves, by kind and
- *         processing. Counts only: no case, receipt, user or date is returned.
+ *         processing, plus recent decisions and status updates per day by kind.
+ *         Counts only: no case, receipt or user, and no date tied to a case.
  *
  * The curves are refit from the enrolled cases on each call, so the partner is
  * expected to cache the answer for several hours.
