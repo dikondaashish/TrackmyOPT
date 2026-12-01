@@ -279,7 +279,7 @@ const regularCases = Array.from({ length: 40 }, (_, i) => ({
   reported_premium_start: null,
   pp_start_date: null,
 }));
-it('returns counts only, and only for promoted cohorts', async () => {
+it('returns no receipt or case id, and only promoted cohorts', async () => {
   const policyFor = (cohorts: string[]) => ({
     ...promotedPolicy,
     validation: { ...promotedPolicy.validation, cohorts },
@@ -314,7 +314,19 @@ it('returns counts only, and only for promoted cohorts', async () => {
       bandDays: 30,
     },
   ]);
-  expect(JSON.stringify(curves)).not.toMatch(/IOE|c\d+"|2026-07/);
+  // No receipt or case id anywhere. Decision dates appear only as the dated rows of the
+  // newest decided cases, each holding two dates and an outcome and nothing else.
+  expect(JSON.stringify(curves)).not.toMatch(/IOE|c\d+"/);
+  const { decided, ...counts } = curves.activity.initial_opt!;
+  expect(
+    JSON.stringify({ ...curves, activity: { initial_opt: counts } })
+  ).not.toMatch(/2026-07/);
+  expect(decided.regular.total).toBe(40);
+  expect(
+    decided.regular.cases.every(
+      (c) => Object.keys(c).sort().join() === 'decided,outcome,received'
+    )
+  ).toBe(true);
 
   const closed = database({
     opt_forecast_policy: [{ data: policyFor([]), error: null }],
@@ -600,4 +612,69 @@ it('gives the last five regular decisions, whenever they were', () => {
   expect(
     recentActivity(rows.slice(0, 4), stamp('2026-11-21'), 'stem_extension').last
   ).toBeNull();
+
+  // The same cases as dated rows: newest decision first, regular apart from premium.
+  expect(a.decided.regular.total).toBe(6);
+  expect(a.decided.regular.cases.map((c) => c.decided)).toEqual([
+    '2026-11-15',
+    '2026-11-01',
+    '2026-10-20',
+    '2026-10-01',
+    '2026-09-10',
+    '2026-08-01',
+  ]);
+  expect(a.decided.regular.cases[3]).toEqual({
+    received: '2026-06-01',
+    decided: '2026-10-01',
+    outcome: 'denied',
+  });
+  expect(a.decided.premium).toEqual({
+    total: 1,
+    // Counted from the day USCIS received it, not from the premium upgrade.
+    cases: [
+      { received: '2026-06-01', decided: '2026-11-18', outcome: 'approved' },
+    ],
+  });
+  // Nothing but two dates and an outcome goes out for a case.
+  expect(Object.keys(a.decided.regular.cases[0]!).sort()).toEqual([
+    'decided',
+    'outcome',
+    'received',
+  ]);
+});
+
+it('sends only the newest decided cases but counts them all', () => {
+  const stamp = (day: string) => day + 'T12:00:00.000Z';
+  const rows = Array.from({ length: 45 }, (_, i) => {
+    const decidedOn = new Date(Date.UTC(2026, 8, 1 + i))
+      .toISOString()
+      .slice(0, 10);
+    return {
+      id: i + 1,
+      case_id: `case-${i + 1}`,
+      application_id: `app-${i + 1}`,
+      observed_at: stamp('2026-11-20'),
+      synced_at: stamp('2026-11-20'),
+      provider: {
+        status: 'Case Was Approved',
+        form: 'I-765',
+        received: '2026-06-01',
+        events: [
+          { date: '2026-06-01', status: 'Case Was Received' },
+          { date: decidedOn, status: 'Case Was Approved' },
+        ],
+      },
+      reported: {
+        category: 'initial_opt',
+        category_confirmed_at: stamp('2026-06-01'),
+        filing_date: '2026-05-30',
+        premium_start: null,
+      },
+    };
+  });
+  const { decided } = recentActivity(rows, stamp('2026-11-21'), 'initial_opt');
+  expect(decided.regular.total).toBe(45);
+  expect(decided.regular.cases).toHaveLength(40);
+  expect(decided.regular.cases[0]!.decided).toBe('2026-10-15');
+  expect(decided.premium).toEqual({ total: 0, cases: [] });
 });
