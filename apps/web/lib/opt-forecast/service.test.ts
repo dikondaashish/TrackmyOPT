@@ -549,3 +549,55 @@ it('gives recent approval times only with enough regular approvals', () => {
   );
   expect(few.recent).toBeNull();
 });
+
+it('gives the last five regular decisions, whenever they were', () => {
+  const stamp = (day: string) => day + 'T12:00:00.000Z';
+  const app = (
+    id: number,
+    decidedOn: string,
+    status = 'Case Was Approved',
+    premiumStart: string | null = null
+  ) => ({
+    id,
+    case_id: `case-${id}`,
+    application_id: `app-${id}`,
+    observed_at: stamp('2026-11-20'),
+    synced_at: stamp('2026-11-20'),
+    provider: {
+      status,
+      form: 'I-765',
+      received: '2026-06-01',
+      events: [
+        { date: '2026-06-01', status: 'Case Was Received' },
+        { date: decidedOn, status },
+      ],
+    },
+    reported: {
+      category: 'stem_extension',
+      category_confirmed_at: stamp('2026-06-01'),
+      filing_date: '2026-05-30',
+      premium_start: premiumStart,
+    },
+  });
+  const rows = [
+    app(1, '2026-08-01'),
+    app(2, '2026-09-10'),
+    app(3, '2026-10-01', 'Case Was Denied'),
+    app(4, '2026-10-20'),
+    app(5, '2026-11-01'),
+    app(6, '2026-11-15'),
+    // Premium: left out.
+    app(7, '2026-11-18', 'Case Was Approved', '2026-11-01'),
+  ];
+  const a = recentActivity(rows, stamp('2026-11-21'), 'stem_extension');
+  expect(a.last).not.toBeNull();
+  expect(a.last!.cases).toBe(5);
+  // The oldest decision (Aug 1, 61 days) is not among the last five.
+  expect(a.last!.days[0]).toBeGreaterThan(61);
+  expect([...a.last!.days].sort((x, y) => x - y)).toEqual(a.last!.days);
+  expect(a.last!.days.at(-1)).toBe(167);
+
+  expect(
+    recentActivity(rows.slice(0, 4), stamp('2026-11-21'), 'stem_extension').last
+  ).toBeNull();
+});

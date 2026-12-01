@@ -485,6 +485,12 @@ export type Activity = {
     cases: number;
     days: [number, number, number];
   } | null;
+  /**
+   * The last LAST_DECIDED cases decided (approved or denied) on regular processing, whenever
+   * that was: days from the day USCIS received each to its decision, shortest first. Day
+   * counts only, no date or case; null when fewer have been decided.
+   */
+  last: { cases: number; days: number[] } | null;
 };
 const OUTCOME_WINDOW_DAYS = 90;
 const DAILY_WINDOW_DAYS = 30;
@@ -524,6 +530,32 @@ function recentApprovalTimes(
       };
   }
   return null;
+}
+const LAST_DECIDED = 5;
+
+/** Days from receipt to decision for the most recently decided regular-processing cases. */
+function lastDecisionTimes(
+  timelines: Timeline[],
+  today: string
+): Activity['last'] {
+  const decided = timelines
+    .filter(
+      (t) =>
+        (t.outcome === 'approval' || t.outcome === 'denial') &&
+        t.processing === 'regular_unconfirmed' &&
+        !t.premiumStart &&
+        t.origin &&
+        t.eventDate &&
+        t.eventDate <= today
+    )
+    .sort((x, y) =>
+      x.eventDate! < y.eventDate! ? 1 : x.eventDate! > y.eventDate! ? -1 : 0
+    )
+    .map((t) => daysBetween(t.origin!, t.eventDate!))
+    .filter((d) => Number.isFinite(d) && d >= 0)
+    .slice(0, LAST_DECIDED);
+  if (decided.length < LAST_DECIDED) return null;
+  return { cases: decided.length, days: decided.sort((x, y) => x - y) };
 }
 const STATUSES_SHOWN = 6;
 
@@ -631,6 +663,7 @@ export function recentActivity(
     },
     daily: { windowDays: DAILY_WINDOW_DAYS, days },
     recent: recentApprovalTimes(timelines, today),
+    last: lastDecisionTimes(timelines, today),
   };
 }
 export type MonthSpeed = {
