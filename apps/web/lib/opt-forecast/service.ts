@@ -448,7 +448,7 @@ export type ApprovalCurves = {
   >;
   /** Keyed by a status title: where OPT and STEM OPT cases went next, as counts. */
   next: Record<string, NextStatus>;
-  /** Keyed by kind: recent decisions and status updates, by USCIS's own dates. */
+  /** Keyed by kind: recent decisions and status updates, by USCIS's own dates, and the newest decided cases. */
   activity: Record<string, Activity>;
 };
 
@@ -491,6 +491,21 @@ export type Activity = {
    * counts only, no date or case; null when fewer have been decided.
    */
   last: { cases: number; days: number[] } | null;
+  /**
+   * The most recently decided cases (approved or denied), newest decision first, for regular
+   * and for premium processing: the day USCIS received each, the day it decided, and how it
+   * ended. `total` counts every such case, including those beyond the DECIDED_SENT listed.
+   * Two dates and an outcome per case: no receipt, user or id.
+   */
+  decided: Record<'regular' | 'premium', DecidedCases>;
+};
+export type DecidedCases = {
+  total: number;
+  cases: Array<{
+    received: string;
+    decided: string;
+    outcome: 'approved' | 'denied';
+  }>;
 };
 const OUTCOME_WINDOW_DAYS = 90;
 const DAILY_WINDOW_DAYS = 30;
@@ -557,6 +572,40 @@ function lastDecisionTimes(
   if (decided.length < LAST_DECIDED) return null;
   return { cases: decided.length, days: decided.sort((x, y) => x - y) };
 }
+const DECIDED_SENT = 40;
+
+/** The newest decided cases on one kind of processing, by USCIS's own receipt and decision dates. */
+function decidedCases(
+  timelines: Timeline[],
+  today: string,
+  processing: Timeline['processing']
+): DecidedCases {
+  const decided = timelines
+    .filter(
+      (t) =>
+        (t.outcome === 'approval' || t.outcome === 'denial') &&
+        t.processing === processing &&
+        // Regular means no premium upgrade at any point.
+        (processing === 'premium' || !t.premiumStart) &&
+        t.receiptDate &&
+        t.eventDate &&
+        t.eventDate <= today &&
+        t.eventDate > t.receiptDate
+    )
+    .sort(
+      (x, y) =>
+        y.eventDate!.localeCompare(x.eventDate!) ||
+        y.receiptDate!.localeCompare(x.receiptDate!)
+    );
+  return {
+    total: decided.length,
+    cases: decided.slice(0, DECIDED_SENT).map((t) => ({
+      received: t.receiptDate!,
+      decided: t.eventDate!,
+      outcome: t.outcome === 'approval' ? 'approved' : 'denied',
+    })),
+  };
+}
 const STATUSES_SHOWN = 6;
 
 function updateType(
@@ -575,7 +624,8 @@ function updateType(
 /**
  * Recent decisions and status updates for one kind of case, all dated by USCIS's
  * own history (never by when we happened to check, so a bulk history load shows no
- * spike). Counts only: no case, receipt or user leaves this function.
+ * spike). Counts, plus the dates and outcome of the newest decided cases: no receipt,
+ * user or case id leaves this function.
  */
 export function recentActivity(
   observations: Observation[],
@@ -664,6 +714,10 @@ export function recentActivity(
     daily: { windowDays: DAILY_WINDOW_DAYS, days },
     recent: recentApprovalTimes(timelines, today),
     last: lastDecisionTimes(timelines, today),
+    decided: {
+      regular: decidedCases(timelines, today, 'regular_unconfirmed'),
+      premium: decidedCases(timelines, today, 'premium'),
+    },
   };
 }
 export type MonthSpeed = {
@@ -832,8 +886,9 @@ async function loadChangeLogs(db: SupabaseClient) {
 
 /**
  * Daily counts behind each reviewed cohort's approval curve, for the partner API.
- * Counts only: no case, receipt, user or date leaves this function. A cohort is
- * left out unless it is promoted in the policy and passes the support guards.
+ * No receipt, user or case id leaves this function; the only dates tied to a case are
+ * the receipt and decision dates of the newest decided ones (`activity.decided`). A
+ * cohort is left out unless it is promoted in the policy and passes the support guards.
  */
 export async function approvalCurves(
   db: SupabaseClient = getSupabaseAdminClient(),
