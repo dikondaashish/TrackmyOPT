@@ -246,6 +246,37 @@ export function descriptionFilterFlags(
   return textFilterFlags(description) | atsFilterFlags(ats);
 }
 
+/** Character limits of the free-text JOBS columns (sql/oracle/jobs-schema.sql). */
+export const JOB_TEXT_COLUMN_CHARS = {
+  title: 500,
+  company_name: 500,
+  location: 1000,
+  department: 500,
+  employer_board_name: 500,
+} as const;
+
+const UTF8_MAX_BYTES_PER_CHAR = 4;
+const ORACLE_BIND_MAX_BYTES = 4_000;
+
+/**
+ * Fits display text into a VARCHAR2(n CHAR) column. Some boards list every
+ * office in one location (DLR Group: 1,183 characters); storing the first
+ * offices keeps the job instead of failing the whole source. Cuts on a list
+ * separator when possible and never splits a surrogate pair.
+ */
+export function clampOracleText<T extends string | null | undefined>(
+  value: T,
+  limit: number,
+): T {
+  if (typeof value !== 'string') return value;
+  const codePoints = Array.from(value);
+  if (codePoints.length <= limit) return value;
+  const head = codePoints.slice(0, limit).join('');
+  const separator = Math.max(head.lastIndexOf(';'), head.lastIndexOf('|'));
+  const cut = separator > limit / 2 ? head.slice(0, separator) : head;
+  return cut.trimEnd() as T;
+}
+
 type OracleBindDefinition = {
   type: unknown;
   maxSize?: number;
@@ -269,6 +300,11 @@ export function jobBindDefinitions(
     type: stringType,
     maxSize,
   });
+  // node-oracledb checks maxSize in UTF-8 bytes, but these columns are sized
+  // in characters (VARCHAR2(n CHAR)). Allow up to 4 bytes per character so a
+  // value that fits its column is never rejected client-side (NJS-058).
+  const chars = (limit: number) =>
+    text(Math.min(limit * UTF8_MAX_BYTES_PER_CHAR, ORACLE_BIND_MAX_BYTES));
 
   return {
     id: text(36),
@@ -276,10 +312,10 @@ export function jobBindDefinitions(
     source_ats: text(32),
     board_token: text(255),
     external_job_id: text(255),
-    title: text(500),
-    company_name: text(500),
-    location: text(1000),
-    department: text(500),
+    title: chars(JOB_TEXT_COLUMN_CHARS.title),
+    company_name: chars(JOB_TEXT_COLUMN_CHARS.company_name),
+    location: chars(JOB_TEXT_COLUMN_CHARS.location),
+    department: chars(JOB_TEXT_COLUMN_CHARS.department),
     description: driver.CLOB ? { type: driver.CLOB } : text(4_000),
     job_url: text(2_000),
     posted_at: text(timestampSize),
@@ -292,7 +328,7 @@ export function jobBindDefinitions(
     first_seen_at: text(timestampSize),
     last_confirmed_at: text(timestampSize),
     listing_status: text(16),
-    employer_board_name: text(500),
+    employer_board_name: chars(JOB_TEXT_COLUMN_CHARS.employer_board_name),
     source_trust_tier: text(32),
     employer_match_id: text(36),
     missing_since_at: text(timestampSize),
@@ -363,10 +399,16 @@ export function toJobUpsertBinds(row: JobStoreRecord) {
     source_ats: row.sourceAts,
     board_token: row.boardToken,
     external_job_id: row.externalJobId,
-    title: row.title,
-    company_name: row.companyName,
-    location: row.location,
-    department: row.department,
+    title: clampOracleText(row.title, JOB_TEXT_COLUMN_CHARS.title),
+    company_name: clampOracleText(
+      row.companyName,
+      JOB_TEXT_COLUMN_CHARS.company_name,
+    ),
+    location: clampOracleText(row.location, JOB_TEXT_COLUMN_CHARS.location),
+    department: clampOracleText(
+      row.department,
+      JOB_TEXT_COLUMN_CHARS.department,
+    ),
     description: row.description,
     job_url: row.jobUrl,
     posted_at: toOracleTimestamp(row.postedAt),
@@ -379,7 +421,10 @@ export function toJobUpsertBinds(row: JobStoreRecord) {
     first_seen_at: toOracleTimestamp(row.firstSeenAt),
     last_confirmed_at: toOracleTimestamp(row.lastConfirmedAt),
     listing_status: row.listingStatus,
-    employer_board_name: row.employerBoardName,
+    employer_board_name: clampOracleText(
+      row.employerBoardName,
+      JOB_TEXT_COLUMN_CHARS.employer_board_name,
+    ),
     source_trust_tier: row.sourceTrustTier,
     employer_match_id: row.employerMatchId,
     missing_since_at: toOracleTimestamp(row.missingSinceAt),
