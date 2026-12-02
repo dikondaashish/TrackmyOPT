@@ -1,35 +1,60 @@
+# Render infrastructure for TrackMyOPT (workspace: Zyene's workspace).
+#
+# This file documents what runs on Render. The Render dashboard is the source of
+# truth: change plans, deploy settings and environment variables there, then
+# keep this file in step. Last checked against Render on 2026-12-02.
+#
+# Both web services build the same NestJS API image (apps/api/Dockerfile) and
+# split the work by role. Secrets are set in the dashboard and never stored here.
+
 services:
-  # Backend Service (NestJS)
+  # Production API: case sync, worker callbacks, email enrollment, resume tools.
+  # Redeploys on every merge to main. Should run with
+  # JOB_BOARD_WORKER_ENABLED=false so trackmyopt-api is the only ingestion
+  # consumer (see docs/ops/ingestion-automation.md).
   - type: web
-    name: trackmyopt-api
-    env: docker
+    name: TrackmyOPT
+    runtime: docker
     dockerfilePath: ./apps/api/Dockerfile
+    dockerContext: .
     region: oregon
-    plan: free
+    plan: starter
     numInstances: 1
     healthCheckPath: /
+    autoDeployTrigger: commit
+    envVars:
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: trackmyopt-queue-v2
+          property: connectionString
+
+  # Job-board ingestion worker. The Vercel cron job-board-ingestion-dispatch and
+  # the job-board-ingestion GitHub workflow call https://trackmyopt-api.onrender.com.
+  # Auto-deploy is off: deploy it manually after job-board changes reach main.
+  - type: web
+    name: trackmyopt-api
+    runtime: docker
+    dockerfilePath: ./apps/api/Dockerfile
+    dockerContext: .
+    region: oregon
+    plan: starter
+    numInstances: 1
+    healthCheckPath: /
+    autoDeployTrigger: "off"
     envVars:
       - key: PORT
         value: 3000
       - key: REDIS_URL
         fromService:
-          type: redis
-          name: trackmyopt-queue
+          type: keyvalue
+          name: trackmyopt-queue-v2
           property: connectionString
-      - key: AWS_REGION
-        sync: false
-      - key: AWS_ACCESS_KEY_ID
-        sync: false
-      - key: AWS_SECRET_ACCESS_KEY
-        sync: false
-      - key: AWS_S3_BUCKET
-        sync: false
-      - key: LATEX_COMPILER_TOKEN
-        sync: false
 
-  # Redis Service (Managed)
-  - type: redis
-    name: trackmyopt-queue
+  # Queue shared by both services. Internal access only.
+  - type: keyvalue
+    name: trackmyopt-queue-v2
     region: oregon
-    plan: free # Free tier Redis on Render
-    ipAllowList: [] # Access internal only
+    plan: starter # 256 MB
+    maxmemoryPolicy: noeviction
+    ipAllowList: []
