@@ -31,7 +31,7 @@ services:
 
   # Job-board ingestion worker. The Vercel cron job-board-ingestion-dispatch and
   # the job-board-ingestion GitHub workflow call https://trackmyopt-api.onrender.com.
-  # Auto-deploy is off: deploy it manually after job-board changes reach main.
+  # Auto-deploy is on: every merge to main redeploys it, like TrackmyOPT.
   - type: web
     name: trackmyopt-api
     runtime: docker
@@ -41,7 +41,7 @@ services:
     plan: starter
     numInstances: 1
     healthCheckPath: /
-    autoDeployTrigger: "off"
+    autoDeployTrigger: commit
     envVars:
       - key: PORT
         value: 3000
