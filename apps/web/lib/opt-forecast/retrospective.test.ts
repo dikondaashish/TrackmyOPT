@@ -42,6 +42,60 @@ describe('retrospective reconstruction', () => {
     expect(now.eventDate).toBe('2026-06-10');
     expect(now.firstPendingAt?.slice(0, 10)).toBe('2026-03-02');
   });
+  it('dates a just-posted decision from its wording, before the dated line appears', () => {
+    const decided = {
+      ...row,
+      current_status: 'Approval Case Decision Rendered',
+      status_history: [
+        {
+          status: 'Approval Case Decision Rendered',
+          date: '',
+          description:
+            'On December 5, 2026, we approved your Form I-765, Application for Employment Authorization, Receipt Number IOE0000000000.',
+        },
+        row.status_history[2],
+      ],
+      last_checked_at: '2026-12-06T14:09:44.274Z',
+    };
+    const obs = reconstructObservations([decided], { landmarks: [], assumeCategory: true });
+    const now = normalizeObservations(obs, '2026-12-07T00:00:00.000Z')[0]!;
+    expect(now.outcome).toBe('approval');
+    expect(now.eventDate).toBe('2026-12-05');
+    expect(now.flags).not.toContain('missing_event_date');
+    // A check before the decision day still sees the case as pending.
+    const before = normalizeObservations(obs, '2026-12-04T23:59:59.999Z')[0]!;
+    expect(before.outcome).toBe('pending');
+  });
+  it('leaves undated card steps undated even when their wording has a date', () => {
+    const card = {
+      ...row,
+      status_history: [
+        {
+          status: 'Card Was Delivered To Me By The Post Office',
+          date: '',
+          description: 'On October 1, 2026, the Post Office delivered your new card.',
+        },
+        ...row.status_history.slice(1),
+      ],
+    };
+    const obs = reconstructObservations([card], { landmarks: [], assumeCategory: true });
+    expect(obs.at(-1)!.provider.events.map((e) => e.date)).toEqual(['2026-03-02', '2026-06-10']);
+    expect(normalizeObservations(obs, '2026-10-14T00:00:00.000Z')[0]!.eventDate).toBe('2026-06-10');
+  });
+  it('does not take a date from a decision whose wording has none', () => {
+    const odd = {
+      ...row,
+      current_status: 'Approval Case Decision Rendered',
+      status_history: [
+        { status: 'Approval Case Decision Rendered', date: '', description: 'We approved your case.' },
+        row.status_history[2],
+      ],
+    };
+    const obs = reconstructObservations([odd], { landmarks: [], assumeCategory: true });
+    const now = normalizeObservations(obs, '2026-10-14T00:00:00.000Z')[0]!;
+    expect(now.eventDate).toBeNull();
+    expect(now.flags).toContain('missing_event_date');
+  });
   it('keeps the unconfirmed category unless the sensitivity option is set', () => {
     const obs = reconstructObservations([row], { landmarks: [] });
     expect(

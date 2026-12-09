@@ -1,5 +1,5 @@
 import type { CommunityObservation } from './backtest';
-import { addDays, isoDay } from './normalize';
+import { addDays, classify, isoDay } from './normalize';
 import type { Observation } from './types';
 
 /**
@@ -35,12 +35,31 @@ export type CommunityTimelineRow = {
 
 const at = (day: string) => day + 'T12:00:00.000Z';
 
+const DECISIONS = new Set(['approval', 'denial', 'withdrawal']);
+
+/**
+ * USCIS leaves the newest line of a case's history undated: the date is only in its
+ * wording ("On December 5, 2026, we approved your Form I-765..."). The dated line for
+ * that decision appears only after the case moves on (card produced), days later, so
+ * reading the wording counts a decision on the day USCIS posts it. Only decisions:
+ * card and other steps stay undated, as before.
+ */
+function decisionDate(e: { status?: unknown; description?: unknown }) {
+  if (typeof e.status !== 'string' || !DECISIONS.has(classify(e.status)))
+    return null;
+  const text = typeof e.description === 'string' ? e.description : '';
+  const m = text.match(/^\s*On ([A-Za-z]+ \d{1,2}, \d{4}),/);
+  return m ? isoDay(m[1]) : null;
+}
+
 function datedEvents(history: unknown) {
   if (!Array.isArray(history)) return [];
   return history
     .map((e) => ({
       status: typeof e?.status === 'string' ? e.status : '',
-      date: isoDay(typeof e?.date === 'string' ? e.date : null),
+      date:
+        isoDay(typeof e?.date === 'string' ? e.date : null) ??
+        (e && typeof e === 'object' ? decisionDate(e) : null),
     }))
     .filter((e): e is { status: string; date: string } => !!e.status && !!e.date)
     .sort((a, b) => a.date.localeCompare(b.date));
