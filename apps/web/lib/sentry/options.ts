@@ -187,6 +187,10 @@ const SDK_WRAPPED_CALLBACK = /^auto\.browser\.browserapierrors\./;
 // (TRACKMYOPT-2C), so captureConsole events start with exactly one SDK wrapper
 // frame. Skip only that frame: our code calling the ad script still counts.
 const CONSOLE_MECHANISM = 'auto.core.capture_console';
+// Uncaught errors and rejections from a callback the SDK wrapped (an ad
+// script's XHR onreadystatechange, TRACKMYOPT-3D) also start with exactly one
+// SDK wrapper frame from our bundle.
+const GLOBAL_HANDLER_MECHANISM = /^auto\.browser\.global_handlers\./;
 
 const frameFiles = (event: ErrorEvent) =>
   (event.exception?.values ?? []).flatMap((exception) =>
@@ -209,7 +213,9 @@ export function isThirdPartyScriptEvent(event: ErrorEvent): boolean {
     files.length > 1 &&
     BUNDLE_FRAME.test(files[0]) &&
     (event.exception?.values ?? []).some(
-      (exception) => exception.mechanism?.type === CONSOLE_MECHANISM
+      (exception) =>
+        exception.mechanism?.type === CONSOLE_MECHANISM ||
+        GLOBAL_HANDLER_MECHANISM.test(exception.mechanism?.type ?? '')
     )
   ) {
     files = files.slice(1);
@@ -353,6 +359,33 @@ export function isAnalyticsHostNetworkFailure(event: ErrorEvent): boolean {
       const host = NETWORK_FAILURE.exec(v.value ?? '')?.[1];
       return v.type === 'TypeError' && Boolean(host) && ANALYTICS_HOST.test(host!);
     })
+  );
+}
+
+// Hosts TrackMyOPT's own code calls from the browser.
+const FIRST_PARTY_HOST =
+  /^(?:[a-z0-9-]+\.)*(?:trackmyopt\.com|onrender\.com|supabase\.co|posthog\.com|sentry\.io|stripe\.com|vercel\.app)$/i;
+
+/**
+ * True for a failed request to a host TrackMyOPT never calls, made by script
+ * evaluated as `<anonymous>` (a browser extension, TRACKMYOPT-48).
+ */
+export function isInjectedScriptNetworkFailure(event: ErrorEvent): boolean {
+  const values = event.exception?.values ?? [];
+  // Before source maps, the SDK's outer callback wrapper and inner fetch
+  // instrumentation are our /_next/ chunks: ignore one at each end.
+  let files = frameFiles(event);
+  if (files.length > 1 && BUNDLE_FRAME.test(files[0])) files = files.slice(1);
+  if (files.length > 1 && BUNDLE_FRAME.test(files[files.length - 1]))
+    files = files.slice(0, -1);
+  return (
+    values.length > 0 &&
+    values.every((v) => {
+      const host = NETWORK_FAILURE.exec(v.value ?? '')?.[1];
+      return v.type === 'TypeError' && Boolean(host) && !FIRST_PARTY_HOST.test(host!);
+    }) &&
+    files.length > 0 &&
+    files.every((file) => file === '<anonymous>')
   );
 }
 
@@ -711,6 +744,7 @@ export function sentryOptions(
         isForeignScriptEvent(event) ||
         isThirdPartyScriptEvent(event) ||
         isObfuscatedInjectedScriptEvent(event) ||
+        isInjectedScriptNetworkFailure(event) ||
         isBrowserFeatureConsoleEvent(event) ||
         isNodeRuntimeNoticeEvent(event) ||
         isInjectedPageScriptEvent(event) ||

@@ -8,8 +8,9 @@ import { DEFAULT_RESUME_TEMPLATE_ID, type TemplateColor } from '@/lib/documents/
 
 export type { AtsAnalysis };
 
-function resolveStoredJobTitle(title: string | undefined, text: string): string | null {
-    if (title === undefined) return null;
+// Saved resumes can store a null title (TRACKMYOPT-3Z).
+function resolveStoredJobTitle(title: string | null | undefined, text: string): string | null {
+    if (title == null) return null;
     if (!title.trim()) return null;
     if (isLikelyFilename(title)) return extractJobTitle(text);
     return normalizeRoleTitle(title);
@@ -31,7 +32,7 @@ interface ResumeState {
     isCompiling: boolean;
 
     setResumeText: (text: string, filename?: string) => void;
-    setJobDescription: (text: string, title?: string) => void;
+    setJobDescription: (text: string, title?: string | null) => void;
     setAlignJobTitles: (enabled: boolean) => void;
     setApplicationId: (id: string | null) => void;
     setSelectedTemplateId: (id: string) => void;
@@ -76,7 +77,7 @@ export const useResumeStore = create<ResumeState>()(
             isCompiling: false,
 
             setResumeText: (text: string, filename?: string) => set({ resumeText: text, resumeFilename: filename || null }),
-            setJobDescription: (text: string, title?: string) =>
+            setJobDescription: (text: string, title?: string | null) =>
                 set((state) => {
                     const trimmed = text.trim();
                     if (!trimmed) {

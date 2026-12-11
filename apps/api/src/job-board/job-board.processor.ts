@@ -36,6 +36,24 @@ export async function runSourceJob<T>(
 export const JOB_BOARD_SOURCE_CONCURRENCY = 1;
 export const JOB_BOARD_SLOW_SOURCE_CONCURRENCY = 1;
 
+/**
+ * A short, data-free reason for a Bull/Redis error (e.g. ECONNREFUSED or
+ * "Connection is closed."), so logs say why the queue failed.
+ */
+export function queueErrorReason(error: unknown): string {
+  if (typeof error !== 'object' || error === null) return 'unknown';
+  const { code, message, name } = error as {
+    code?: unknown;
+    message?: unknown;
+    name?: unknown;
+  };
+  if (typeof code === 'string' && /^[A-Z][A-Z0-9_]{1,40}$/.test(code))
+    return code;
+  if (typeof message === 'string' && /^[A-Za-z][A-Za-z .]{1,60}$/.test(message))
+    return message;
+  return typeof name === 'string' && /^\w{1,40}$/.test(name) ? name : 'unknown';
+}
+
 @Processor('job-board')
 export class JobBoardProcessor {
   private readonly logger = new Logger(JobBoardProcessor.name);
@@ -48,8 +66,8 @@ export class JobBoardProcessor {
 
   /** Redis/Bull connection or command errors; only a fixed signal is sent. */
   @OnQueueError()
-  onQueueError() {
-    this.logger.error('Job-board queue error');
+  onQueueError(error?: unknown) {
+    this.logger.error(`Job-board queue error: ${queueErrorReason(error)}`);
     void this.failureReporter?.report('queue-error');
   }
 
@@ -168,8 +186,8 @@ export class SlowJobBoardProcessor {
   ) {}
 
   @OnQueueError()
-  onQueueError() {
-    this.logger.error('Slow job-board queue error');
+  onQueueError(error?: unknown) {
+    this.logger.error(`Slow job-board queue error: ${queueErrorReason(error)}`);
     void this.failureReporter?.report('queue-error');
   }
 

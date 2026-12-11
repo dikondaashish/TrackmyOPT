@@ -130,3 +130,45 @@ it('propagates database errors instead of replacing them with approval estimates
     vi.unstubAllEnvs();
   }
 });
+
+it('names the database error code in the failure (TRACKMYOPT-41)', async () => {
+  vi.resetModules();
+  vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', 'https://example.supabase.co');
+  vi.stubEnv('SUPABASE_SERVICE_ROLE_KEY', 'synthetic-test-key');
+  query.limit.mockResolvedValue({
+    error: { code: '57014', message: 'canceling statement due to statement timeout' },
+    data: null,
+  });
+  try {
+    const { buildCommunityStats } = await import('../community-stats-builder');
+    await expect(buildCommunityStats()).rejects.toThrow(
+      'Approval statistics query failed (57014)'
+    );
+  } finally {
+    vi.unstubAllEnvs();
+  }
+});
+
+it('serves the last good stats when a later refresh fails', async () => {
+  vi.resetModules();
+  vi.useFakeTimers();
+  vi.setSystemTime(now);
+  vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', 'https://example.supabase.co');
+  vi.stubEnv('SUPABASE_SERVICE_ROLE_KEY', 'synthetic-test-key');
+  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+  try {
+    const { buildCommunityStats } = await import('../community-stats-builder');
+    query.limit.mockResolvedValueOnce({ error: null, data: rows() });
+    const fresh = await buildCommunityStats();
+    vi.setSystemTime(new Date(now.getTime() + 2 * 3600000));
+    query.limit.mockResolvedValueOnce({ error: { code: '57014' }, data: null });
+    await expect(buildCommunityStats()).resolves.toBe(fresh);
+    expect(warn).toHaveBeenCalledWith(
+      'Approval statistics query failed (57014); serving cached stats'
+    );
+  } finally {
+    warn.mockRestore();
+    vi.useRealTimers();
+    vi.unstubAllEnvs();
+  }
+});

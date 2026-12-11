@@ -75,7 +75,16 @@ export const appConfigValidationSchema = Joi.object({
   JOB_BOARD_EXCLUDED_SOURCE_IDS: Joi.string().allow('').optional(),
 });
 
-/** Fail fast on bad Redis instead of hanging Render health checks for ~15m. */
+/** Longest wait between Redis reconnect attempts. */
+export const REDIS_MAX_RECONNECT_DELAY_MS = 10_000;
+
+/**
+ * Commands fail fast on bad Redis (connectTimeout, maxRetriesPerRequest) so
+ * Render health checks do not hang, but the connection always reconnects.
+ * Giving up after a few attempts left both services on "Connection is closed"
+ * until a restart whenever Render restarted the Key Value instance
+ * (maintenance on 2026-12-09, Blueprint sync on 2026-12-02): TRACKMYOPT-40.
+ */
 export function bullRedisOptions(opts: {
   url?: string;
   host?: string;
@@ -87,8 +96,7 @@ export function bullRedisOptions(opts: {
     // Keep offline queue on — Bull issues commands during boot before the
     // socket is writable; enableOfflineQueue:false crashes the process.
     retryStrategy(times: number) {
-      if (times > 5) return null;
-      return Math.min(times * 200, 2000);
+      return Math.min(times * 200, REDIS_MAX_RECONNECT_DELAY_MS);
     },
   };
 

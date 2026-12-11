@@ -1,4 +1,8 @@
-import { appConfigValidationSchema, bullRedisOptions } from './app.module';
+import {
+  appConfigValidationSchema,
+  bullRedisOptions,
+  REDIS_MAX_RECONNECT_DELAY_MS,
+} from './app.module';
 
 const completeConfig = {
   NODE_ENV: 'production',
@@ -86,7 +90,7 @@ describe('AppModule environment validation', () => {
 });
 
 describe('bullRedisOptions', () => {
-  it('parses REDIS_URL into host/port with a finite retry strategy', () => {
+  it('parses REDIS_URL into host/port and always reconnects', () => {
     const options = bullRedisOptions({
       url: 'redis://:secret%40pw@red-abc:6379',
     });
@@ -102,7 +106,10 @@ describe('bullRedisOptions', () => {
     expect(redis.port).toBe(6379);
     expect(redis.password).toBe('secret@pw');
     expect(redis.connectTimeout).toBe(10_000);
-    expect(redis.retryStrategy(6)).toBeNull();
+    // Never give up: a Key Value restart must not close the connection for good.
+    expect(redis.retryStrategy(1)).toBe(200);
+    expect(redis.retryStrategy(6)).toBe(1200);
+    expect(redis.retryStrategy(10_000)).toBe(REDIS_MAX_RECONNECT_DELAY_MS);
   });
 
   it('enables TLS for rediss:// URLs', () => {
