@@ -3,6 +3,7 @@ import {
   findUsCountryFilter,
   parseWorkdayBoard,
   workdayJobId,
+  workdayRateLimitDelayMs,
 } from './workday-fetcher';
 
 const BOARD = 'https://acme.wd5.myworkdayjobs.com/External';
@@ -161,6 +162,35 @@ describe('Workday board helpers', () => {
 });
 
 describe('fetchWorkdayJobs', () => {
+  it('waits out HTTP 429 using Retry-After instead of failing the source (TRACKMYOPT-27)', async () => {
+    const { fetchImpl: inner } = site([posting(1), posting(2)]);
+    let limited = 0;
+    const fetchImpl = ((input: string | URL | Request, init?: RequestInit) => {
+      if (limited < 2) {
+        limited++;
+        return new Response('', {
+          status: 429,
+          headers: { 'retry-after': '0' },
+        });
+      }
+      return inner(input, init);
+    }) as unknown as typeof fetch;
+    const result = await fetchWorkdayJobs(source, { fetchImpl });
+    expect(limited).toBe(2);
+    expect(result.jobs).toHaveLength(2);
+  });
+
+  it('gives up on a persistent 429 with the HTTP status', async () => {
+    const fetchImpl = (() =>
+      new Response('', {
+        status: 429,
+        headers: { 'retry-after': '0' },
+      })) as unknown as typeof fetch;
+    await expect(fetchWorkdayJobs(source, { fetchImpl })).rejects.toThrow(
+      'Workday HTTP 429',
+    );
+  });
+
   it('lists only US postings through the country filter and reads their details', async () => {
     const postings = [
       ...Array.from({ length: 45 }, (_, i) => posting(i)),
@@ -306,5 +336,15 @@ describe('fetchWorkdayJobs', () => {
     await expect(fetchWorkdayJobs(source, { fetchImpl })).rejects.toThrow(
       'Workday site not found',
     );
+  });
+});
+
+describe('workdayRateLimitDelayMs', () => {
+  it('honors Retry-After seconds, caps waits and backs off without it', () => {
+    expect(workdayRateLimitDelayMs('7', 1)).toBe(7_000);
+    expect(workdayRateLimitDelayMs('600', 1)).toBe(60_000);
+    expect(workdayRateLimitDelayMs(null, 1)).toBe(5_000);
+    expect(workdayRateLimitDelayMs(null, 3)).toBe(20_000);
+    expect(workdayRateLimitDelayMs('soon', 2)).toBe(10_000);
   });
 });

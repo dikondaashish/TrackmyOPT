@@ -1,5 +1,15 @@
 export const AMBIGUOUS_EMPTY_RESPONSE = 'Ambiguous empty ATS response';
 
+/**
+ * A board-level 404 from a public ATS API: the company deleted or moved its
+ * Greenhouse, Lever or Ashby board. One 404 can be an outage; two in a row
+ * are treated like an empty board so the listings retire (TRACKMYOPT-27).
+ */
+const BOARD_GONE = /^(?:greenhouse|lever|ashby) HTTP 404$/;
+export function isBoardGoneError(message: string | null | undefined): boolean {
+  return BOARD_GONE.test(message ?? '');
+}
+
 export type PersistedJobListing = {
   id: string;
   external_job_id: string;
@@ -42,8 +52,12 @@ export function planListingReconciliation(
     throw new Error('ATS response is not complete; reconciliation is unsafe');
   }
   const currentIds = new Set(currentExternalJobIds);
+  // Only listings still shown can be wrongly retired. Once every listing is
+  // removed, an empty board is just still empty; counting removed rows here
+  // failed such sources on every run after their listings were retired
+  // (TRACKMYOPT-27).
   if (
-    persistedJobs.length > 0 &&
+    persistedJobs.some((job) => job.listing_status !== 'removed') &&
     currentIds.size === 0 &&
     !response.nonEmptyResponse &&
     !response.confirmedEmpty

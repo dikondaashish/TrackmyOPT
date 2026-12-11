@@ -26,11 +26,29 @@ import type {
 export const WORKDAY_PAGE_LIMIT = 20;
 export const WORKDAY_RESULT_CAP = 2000;
 const MAX_SPLIT_DEPTH = 3;
-const DEFAULT_CONCURRENCY = 4;
+// Large tenants (Intel, Citi, Amgen, ...) answered HTTP 429 to four parallel
+// requests and failed every few runs (TRACKMYOPT-27); two stay under the limit.
+const DEFAULT_CONCURRENCY = 2;
 const DEFAULT_MAX_NEW_DETAILS = 400;
 const DEFAULT_DEADLINE_MS = 10 * 60_000;
 const REQUEST_TIMEOUT_MS = 30_000;
 const MAX_ATTEMPTS = 3;
+/** Rate-limited requests wait and retry more patiently than other failures. */
+const MAX_RATE_LIMIT_ATTEMPTS = 6;
+const MAX_RATE_LIMIT_WAIT_MS = 60_000;
+
+/** Wait before retrying a 429: Retry-After when sent, else exponential. */
+export function workdayRateLimitDelayMs(
+  retryAfter: string | null,
+  attempt: number,
+): number {
+  const seconds = retryAfter ? Number(retryAfter) : NaN;
+  const wait =
+    Number.isFinite(seconds) && seconds >= 0
+      ? seconds * 1000
+      : 5_000 * 2 ** (attempt - 1);
+  return Math.min(wait, MAX_RATE_LIMIT_WAIT_MS);
+}
 const USER_AGENT =
   'Mozilla/5.0 (compatible; TrackMyOPT/1.0; +https://www.trackmyopt.com)';
 
@@ -182,6 +200,7 @@ export async function fetchWorkdayJobs(
 
   const request = async <T>(url: string, body?: unknown): Promise<T | null> =>
     limiter.run(async () => {
+      let rateLimited = 0;
       for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
         if (Date.now() > deadline)
           throw new Error('Workday fetch exceeded its time limit');
@@ -201,7 +220,21 @@ export async function fetchWorkdayJobs(
             signal: controller.signal,
           });
           if (response.status === 404) return null;
-          if (response.status === 429 || response.status >= 500) {
+          if (response.status === 429) {
+            rateLimited++;
+            if (rateLimited >= MAX_RATE_LIMIT_ATTEMPTS)
+              throw new Error('Workday HTTP 429');
+            const wait = workdayRateLimitDelayMs(
+              response.headers.get('retry-after'),
+              rateLimited,
+            );
+            if (Date.now() + wait > deadline)
+              throw new Error('Workday HTTP 429');
+            await new Promise((resolve) => setTimeout(resolve, wait));
+            attempt--; // A rate limit is not a failed attempt.
+            continue;
+          }
+          if (response.status >= 500) {
             if (attempt === MAX_ATTEMPTS)
               throw new Error(`Workday HTTP ${response.status}`);
             await new Promise((resolve) =>

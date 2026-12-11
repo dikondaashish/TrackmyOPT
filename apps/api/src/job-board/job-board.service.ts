@@ -20,6 +20,7 @@ import { EmployerMatchService } from './employer-match.service';
 import { JobVisaSignalService } from './job-visa-signal.service';
 import {
   AMBIGUOUS_EMPTY_RESPONSE,
+  isBoardGoneError,
   planListingReconciliation,
   type PersistedJobListing,
 } from './job-listing-reconciliation';
@@ -757,13 +758,39 @@ export class JobBoardService
           : MIN_INTER_REQUEST_GAP_MS,
         source.ats_type,
       );
-      const fetched = await this.runStage(source.id, 'fetch', async () =>
-        source.ats_type === 'workday' || source.ats_type === 'smartrecruiters'
-          ? fetchAuthorizedAtsJobs(source, {
-              workday: await this.workdayFetchOptions(source.id),
-            })
-          : fetchAuthorizedAtsJobs(source),
-      );
+      const runStartedAt = (context as IngestionStoreContext).runStartedAt;
+      let fetched: Awaited<ReturnType<typeof fetchAuthorizedAtsJobs>>;
+      try {
+        fetched = await this.runStage(source.id, 'fetch', async () =>
+          source.ats_type === 'workday' || source.ats_type === 'smartrecruiters'
+            ? fetchAuthorizedAtsJobs(source, {
+                workday: await this.workdayFetchOptions(source.id),
+              })
+            : fetchAuthorizedAtsJobs(source),
+        );
+      } catch (error) {
+        // A board that is still not found on the next run is gone: read it
+        // as empty so its listings retire instead of staying open while the
+        // source fails every run (TRACKMYOPT-27).
+        if (
+          !(error instanceof Error && isBoardGoneError(error.message)) ||
+          !(await this.runStage(source.id, 'board-gone-check', () =>
+            this.previousRunReturnedEmptyBoard(source.id, runStartedAt),
+          ))
+        )
+          throw error;
+        this.logger.warn(
+          `Job-board source ${source.id}: board not found on consecutive runs; retiring its listings`,
+        );
+        fetched = {
+          jobs: [],
+          metadata: {
+            adapter: source.ats_type,
+            complete: true,
+            requests_made: 1,
+          },
+        };
+      }
       if (this.shuttingDown)
         throw new Error('instance restarting before persistence');
       // Eligibility first: only US jobs, and jobs that name no country, are
@@ -776,7 +803,7 @@ export class JobBoardService
         source,
         eligible,
         fetched.metadata.complete,
-        (context as IngestionStoreContext).runStartedAt,
+        runStartedAt,
         outsideUsIds,
       );
       // A completed persistence operation must retain its successful audit,
@@ -1018,8 +1045,8 @@ export class JobBoardService
 
   /**
    * True when this source's latest finished run before the current one also
-   * saw an empty board: it failed only on the empty-response guard, or it
-   * succeeded with no US jobs. A second empty response in a row is then
+   * saw an empty board: it failed only on the empty-response guard, found the
+   * board missing (HTTP 404), or succeeded with no US jobs. A second empty response in a row is then
    * authoritative, so the listings can go stale and later be removed
    * (TRACKMYOPT-27). A retry within the same run never confirms itself.
    */
@@ -1045,7 +1072,10 @@ export class JobBoardService
     } | null;
     if (!previous) return false;
     if (previous.status === 'succeeded') return previous.jobs_found === 0;
-    return (previous.error_message ?? '').startsWith(AMBIGUOUS_EMPTY_RESPONSE);
+    return (
+      (previous.error_message ?? '').startsWith(AMBIGUOUS_EMPTY_RESPONSE) ||
+      isBoardGoneError(previous.error_message)
+    );
   }
 
   private async persistSourceJobs(

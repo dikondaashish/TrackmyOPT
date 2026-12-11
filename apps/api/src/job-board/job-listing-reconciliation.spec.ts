@@ -1,4 +1,7 @@
-import { planListingReconciliation } from './job-listing-reconciliation';
+import {
+  isBoardGoneError,
+  planListingReconciliation,
+} from './job-listing-reconciliation';
 
 describe('job listing reconciliation', () => {
   it('does not treat a retry as a second missing observation, but permits a later run', () => {
@@ -170,5 +173,27 @@ describe('job listing reconciliation', () => {
         nonEmptyResponse: true,
       }).staleJobIds,
     ).toEqual(['a']);
+  });
+
+  it('accepts an empty board whose listings are all already removed (TRACKMYOPT-27)', () => {
+    const retired = [
+      { id: 'a', external_job_id: 'A', listing_status: 'removed' as const },
+      { id: 'b', external_job_id: 'B', listing_status: 'removed' as const },
+    ];
+    expect(planListingReconciliation(retired, [], { complete: true })).toEqual({
+      staleJobIds: [],
+      removedJobIds: [],
+      reopenedJobIds: [],
+    });
+  });
+
+  it('recognises only a board-level 404 from the public ATS APIs as a gone board', () => {
+    expect(isBoardGoneError('greenhouse HTTP 404')).toBe(true);
+    expect(isBoardGoneError('ashby HTTP 404')).toBe(true);
+    expect(isBoardGoneError('lever HTTP 404')).toBe(true);
+    expect(isBoardGoneError('greenhouse HTTP 429')).toBe(false);
+    expect(isBoardGoneError('Workday HTTP 404')).toBe(false);
+    expect(isBoardGoneError('greenhouse request failed: HTTP 404')).toBe(false);
+    expect(isBoardGoneError(null)).toBe(false);
   });
 });
