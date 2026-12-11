@@ -21,6 +21,7 @@ import {
   isOriginReachable,
   isThirdPartyScriptEvent,
   isObfuscatedInjectedScriptEvent,
+  isInjectedScriptNetworkFailure,
   networkFailureOrigin,
   resetNetworkFailureReporting,
   sentryOptions,
@@ -349,6 +350,55 @@ describe('Sentry AdSense loader and obfuscated injected script', () => {
     expect(
       isObfuscatedInjectedScriptEvent(
         event([anon('_0x36684d'), { filename: 'https://www.trackmyopt.com/_next/static/chunks/a.js' }])
+      )
+    ).toBe(false);
+  });
+});
+
+describe('Sentry wrapped-callback and extension network noise', () => {
+  const chunk = 'https://www.trackmyopt.com/_next/static/chunks/4821-abc.js';
+  const event = (
+    mechanism: string,
+    type: string,
+    value: string,
+    ...files: string[]
+  ): ErrorEvent => ({
+    type: undefined,
+    exception: {
+      values: [
+        {
+          type,
+          value,
+          mechanism: { type: mechanism, handled: false },
+          stacktrace: { frames: files.map((filename) => ({ filename })) },
+        },
+      ],
+    },
+  });
+  const rejection = 'auto.browser.global_handlers.onunhandledrejection';
+
+  it('drops executors-script rejections behind the one SDK wrapper frame (TRACKMYOPT-3D)', () => {
+    const executors = 'https://www.trackmyopt.com/executors/200.js';
+    const e = event(rejection, 'TypeError', "reading 'M_ID'", chunk, executors, executors);
+    expect(isThirdPartyScriptEvent(e)).toBe(true);
+    expect(sentryOptions('https://key@example.test/1')?.beforeSend?.(e, {})).toBeNull();
+    // Our own frame between the wrapper and the foreign script still reports.
+    expect(isThirdPartyScriptEvent(event(rejection, 'TypeError', 'x', chunk, chunk, executors))).toBe(false);
+  });
+
+  it('drops extension fetches to foreign hosts only (TRACKMYOPT-48)', () => {
+    // As the browser sends it: SDK wrapper and fetch instrumentation are bundle chunks.
+    const foreign = event(rejection, 'TypeError', 'Failed to fetch (safesearchinc.com)', chunk, '<anonymous>', '<anonymous>', chunk);
+    expect(isInjectedScriptNetworkFailure(foreign)).toBe(true);
+    expect(sentryOptions('https://key@example.test/1')?.beforeSend?.(foreign, {})).toBeNull();
+    expect(
+      isInjectedScriptNetworkFailure(
+        event(rejection, 'TypeError', 'Failed to fetch (www.trackmyopt.com)', '<anonymous>')
+      )
+    ).toBe(false);
+    expect(
+      isInjectedScriptNetworkFailure(
+        event(rejection, 'TypeError', 'Failed to fetch (safesearchinc.com)', chunk, chunk, '<anonymous>', chunk)
       )
     ).toBe(false);
   });

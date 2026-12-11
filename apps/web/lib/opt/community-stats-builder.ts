@@ -164,7 +164,19 @@ export async function buildCommunityStats(): Promise<
     .not('filing_category_confirmed_at', 'is', null)
     .order('received_date', { ascending: false })
     .limit(1000);
-  if (error) throw new Error('Approval statistics query failed');
+  if (error) {
+    // Name the database error code, never its message (TRACKMYOPT-41).
+    const code =
+      typeof error.code === 'string' && /^[A-Z0-9]{5}$/.test(error.code)
+        ? error.code
+        : 'unknown';
+    // A recent good result beats an error page for the dashboard widget.
+    if (cache) {
+      console.warn(`Approval statistics query failed (${code}); serving cached stats`);
+      return cache.data;
+    }
+    throw new Error(`Approval statistics query failed (${code})`);
+  }
   const data = {
     ...empty,
     'opt-apply': aggregateApprovalStats(cases ?? [], 'initial_opt', now),
