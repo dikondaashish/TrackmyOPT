@@ -158,6 +158,20 @@ describe('OracleJobDataStore incremental ingestion', () => {
     expect(executed.some((call) => /JOB_SEARCH/i.test(call.sql))).toBe(true);
   });
 
+  it('matches stored jobs by id so a renamed board updates its rows', async () => {
+    for (const incremental of [false, true]) {
+      const { driver, executed } = setup();
+      const store = new OracleJobDataStore(config(incremental), driver);
+      quietLogger(store);
+      await store.upsertJobs([record({ contentHash: 'v1.x.y' })]);
+      const merge = executed.find((call) =>
+        call.sql.startsWith('MERGE INTO jobs'),
+      );
+      expect(merge?.sql).toContain('ON (target.id = incoming.id)');
+      expect(merge?.sql).toContain('target.board_token = incoming.board_token');
+    }
+  });
+
   it('writes content_hash and only the requested search rows when enabled', async () => {
     const { driver, executed } = setup();
     const store = new OracleJobDataStore(config(true), driver);
@@ -543,7 +557,7 @@ describe('OracleJobDataStore shadow adapter', () => {
     );
   });
 
-  it('upserts rows with the source/external identity key and commits atomically', async () => {
+  it('upserts rows by job id and commits atomically', async () => {
     const { driver, executed } = setup();
     const store = new OracleJobDataStore(
       {
@@ -558,9 +572,7 @@ describe('OracleJobDataStore shadow adapter', () => {
     await store.upsertJobs([record()]);
 
     expect(executed[0]?.sql).toContain('MERGE INTO jobs target');
-    expect(executed[0]?.sql).toContain(
-      'target.external_job_id = incoming.external_job_id',
-    );
+    expect(executed[0]?.sql).toContain('ON (target.id = incoming.id)');
     expect(executed[0]?.sql).toContain(':cpt_eligible cpt_eligible');
     const bindDefs = executed[0]?.options?.bindDefs as
       | Record<string, { type: unknown }>

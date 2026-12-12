@@ -4,7 +4,13 @@ import {
   ORACLE_JOB_SEARCH_TABLE,
 } from './oracle-job-data-helpers';
 
-/** MERGE statements used by the Oracle job store's upsert paths. */
+/**
+ * MERGE statements used by the Oracle job store's upsert paths.
+ *
+ * Jobs match by id: ingestion reuses the id of the row it loaded for the
+ * same source and external job id, so a source moved to a renamed board
+ * updates its rows instead of inserting duplicates of their ids.
+ */
 export const ORACLE_JOB_MERGE_SQL = `MERGE INTO jobs target
          USING (SELECT :id id, :source_id source_id, :source_ats source_ats,
                        :board_token board_token, :external_job_id external_job_id,
@@ -22,10 +28,10 @@ export const ORACLE_JOB_MERGE_SQL = `MERGE INTO jobs target
                        TO_TIMESTAMP_TZ(:missing_since_at, '${ORACLE_ISO_TZ_FORMAT}') missing_since_at,
                        TO_TIMESTAMP_TZ(:removed_at, '${ORACLE_ISO_TZ_FORMAT}') removed_at
                 FROM dual) incoming
-         ON (target.source_ats = incoming.source_ats
-             AND target.board_token = incoming.board_token
-             AND target.external_job_id = incoming.external_job_id)
+         ON (target.id = incoming.id)
          WHEN MATCHED THEN UPDATE SET
+           target.source_ats = incoming.source_ats,
+           target.board_token = incoming.board_token,
            target.title = incoming.title,
            target.company_name = incoming.company_name,
            target.location = incoming.location,
