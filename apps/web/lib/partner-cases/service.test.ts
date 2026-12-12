@@ -14,6 +14,7 @@ import { UnauthorizedReceiptLookupError } from '@/lib/uscis/errors';
 import {
   checkPartnerCase,
   deliverStatusChange,
+  extraLookup,
   MAX_NOTIFY_ATTEMPTS,
   NEVER,
   partnerCaseView,
@@ -114,6 +115,30 @@ describe('verifyPartnerAuth', () => {
     expect(verifyPartnerAuth(req())?.status).toBe(401);
     expect(verifyPartnerAuth(req('Bearer wrong'))?.status).toBe(401);
     expect(verifyPartnerAuth(req(`Bearer ${'k'.repeat(40)}`))).toBeNull();
+  });
+});
+
+describe('extraLookup', () => {
+  const at = Date.parse('2026-11-22T12:00:00.000Z');
+  const ago = (ms: number) => new Date(at - ms).toISOString();
+  const known = (updated: string) => row({ current_status: 'Case Was Received', updated_at: updated });
+  const missing = (updated: string) => row({ current_status: null, last_error_code: 404, updated_at: updated });
+
+  it('refreshes a known case at most once a minute', () => {
+    expect(extraLookup(known(ago(60_000)), { refresh: true }, at)).toBe('refresh');
+    expect(extraLookup(known(ago(59_000)), { refresh: true }, at)).toBeNull();
+  });
+
+  it('looks again only when asked, with a real true', () => {
+    expect(extraLookup(known(ago(3_600_000)), {}, at)).toBeNull();
+    expect(extraLookup(known(ago(3_600_000)), { refresh: 'true' }, at)).toBeNull();
+    expect(extraLookup(known(ago(3_600_000)), { recheck: true }, at)).toBeNull();
+  });
+
+  it('keeps a receipt USCIS never knew to hourly rechecks, even when a refresh is asked for', () => {
+    expect(extraLookup(missing(ago(10 * 60_000)), { refresh: true }, at)).toBeNull();
+    expect(extraLookup(missing(ago(10 * 60_000)), { recheck: true, refresh: true }, at)).toBeNull();
+    expect(extraLookup(missing(ago(3_600_000)), { recheck: true }, at)).toBe('recheck');
   });
 });
 
