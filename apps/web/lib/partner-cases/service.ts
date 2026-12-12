@@ -34,6 +34,11 @@ export const NOT_FOUND_RETRY_DAYS = [1, 3, 7] as const;
 export const NEVER = '9999-12-31T00:00:00.000Z';
 /** A partner may ask for one extra lookup of a not-found case at most this often. */
 export const RECHECK_MIN_MS = HOUR_MS;
+/**
+ * A partner may ask for a fresh lookup of a case USCIS knows (its users' "Refresh") at most this
+ * often per case. The partner limits its users to the same, so this is a floor, not the pace.
+ */
+export const REFRESH_MIN_MS = 60 * 1000;
 
 export const PARTNER_CASE_COLUMNS =
   'id, partner_user_ref, receipt_number, form_type, current_status, status_description, received_date, status_history, status_changed_at, last_checked_at, next_check_at, consecutive_failures, last_error_code, notify_pending, notify_previous_status, notify_attempts, created_at, updated_at';
@@ -68,6 +73,22 @@ export const isNotFound = (row: Pick<PartnerCaseRow, 'current_status' | 'last_er
 /** A not-found case we no longer check on a schedule. */
 export const checksStopped = (row: Pick<PartnerCaseRow, 'current_status' | 'last_error_code' | 'consecutive_failures'>) =>
   isNotFound(row) && row.consecutive_failures > NOT_FOUND_RETRY_DAYS.length;
+
+/**
+ * Whether a partner's request for a case it already enrolled also asks for one USCIS lookup now,
+ * and which kind: `recheck` for a receipt USCIS didn't know (hourly at most), `refresh` for a
+ * case USCIS knows (once a minute at most). Only ever the enrolled receipt itself is looked up.
+ * The last lookup is timed by updated_at, which every lookup and failure moves.
+ */
+export function extraLookup(
+  row: Pick<PartnerCaseRow, 'current_status' | 'last_error_code' | 'updated_at'>,
+  asked: { recheck?: unknown; refresh?: unknown },
+  now = Date.now()
+): 'recheck' | 'refresh' | null {
+  const since = now - new Date(row.updated_at).getTime();
+  if (isNotFound(row)) return asked.recheck === true && since >= RECHECK_MIN_MS ? 'recheck' : null;
+  return asked.refresh === true && since >= REFRESH_MIN_MS ? 'refresh' : null;
+}
 
 /** What the partner receives about a case. No TrackMyOPT internals. */
 export function partnerCaseView(row: PartnerCaseRow) {
