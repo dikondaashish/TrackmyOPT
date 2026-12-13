@@ -58,8 +58,13 @@ unavailable" (fingerprint `uscis-api` / `upstream-unavailable`, tag
 route marks that 503 `X-Upstream-Unavailable: uscis` and `reportedElsewhere`,
 `/api/case-status/refresh` passes it on as 503 (other failures stay a reported
 502), the initial-check trigger skips it, and the browser filter drops that
-refresh 503. Rejected credentials (401/403) and our own failures still report
-as errors. Also dropped as non-TrackMyOPT outcomes: MetaMask's injected
+refresh 503. Rejected credentials (401/403) still report as errors. Failures
+in our own code or the connection (no USCIS HTTP status, returned as code 500)
+report as "USCIS case-status request failed: <reason>" (fingerprint
+`uscis-api` / `internal-failure` / `<reason>`, tag `uscis_failure`) with a
+static reason: `timeout`, `network`, `invalid_case_response`,
+`invalid_oauth_response`, `invalid_json`, `governor`, `config` or `other`.
+The error text itself is not sent (TRACKMYOPT-4B). Also dropped as non-TrackMyOPT outcomes: MetaMask's injected
 `app:///scripts/inpage.js`, the frameless "browsing context is going away"
 AbortError of a page unloading, and Supabase auth-js's console report of a
 reused or missing refresh token (the visitor is signed out).

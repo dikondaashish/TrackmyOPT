@@ -60,6 +60,7 @@ const DIAGNOSTIC_TAGS = new Set([
   'policy_news',
   'policy_news_source',
   'source',
+  'uscis_failure',
   'uscis_status',
 ]);
 const MAX_TAG_LENGTH = 64;
