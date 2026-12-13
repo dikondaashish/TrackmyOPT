@@ -42,6 +42,32 @@ function reportUSCISUnavailable(code: number) {
     Sentry.captureMessage('USCIS case-status API unavailable', 'warning');
   });
 }
+/** A static reason for a failure in our own code (never the raw error text). */
+export function internalFailureReason(error: unknown): string {
+  const message = error instanceof Error ? error.message : '';
+  if (error instanceof Error && ['TimeoutError', 'AbortError'].includes(error.name))
+    return 'timeout';
+  if (/^Invalid USCIS (case status|history) response$/.test(message))
+    return 'invalid_case_response';
+  if (message === 'Invalid USCIS OAuth response') return 'invalid_oauth_response';
+  if (error instanceof SyntaxError) return 'invalid_json';
+  if (/request governor|allowance|cooldown/.test(message)) return 'governor';
+  if (/credentials missing|endpoint/i.test(message)) return 'config';
+  if (error instanceof TypeError) return 'network';
+  return 'other';
+}
+/**
+ * A failure in our own code or the connection, not a USCIS HTTP status. The
+ * reason is a static code; the error itself is not sent (it may hold a URL).
+ */
+function reportUSCISInternalFailure(error: unknown) {
+  const reason = internalFailureReason(error);
+  Sentry.withScope((scope) => {
+    scope.setFingerprint(['uscis-api', 'internal-failure', reason]);
+    scope.setTag('uscis_failure', reason);
+    Sentry.captureMessage(`USCIS case-status request failed: ${reason}`, 'error');
+  });
+}
 function approvedEndpoint(value: string) {
   const url = new URL(value);
   if (
@@ -272,6 +298,11 @@ async function requestEnrolledCaseStatus(
         : undefined;
     const upstreamUnavailable = error instanceof ProviderError && code >= 500;
     if (upstreamUnavailable) reportUSCISUnavailable(code);
+    else if (
+      !(error instanceof ProviderError) &&
+      !(error instanceof USCISRateLimitError)
+    )
+      reportUSCISInternalFailure(error);
     else if (![404, 422, 429].includes(code))
       console.error(`[USCIS] Case status request failed (${code})`);
     return {

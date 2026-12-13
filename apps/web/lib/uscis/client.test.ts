@@ -23,7 +23,12 @@ vi.mock('./request-governor', async (importOriginal) => ({
   acquireUSCISRequest: m.acquire,
   deferUSCISRequests: m.defer,
 }));
-import { fetchCaseStatus, fetchPartnerCaseStatus, parseUSCISResponse } from './client';
+import {
+  fetchCaseStatus,
+  fetchPartnerCaseStatus,
+  internalFailureReason,
+  parseUSCISResponse,
+} from './client';
 import { UnauthorizedReceiptLookupError } from './errors';
 const input = {
   receiptNumber: 'IOE0000000001',
@@ -148,6 +153,50 @@ it('still reports rejected credentials as an error', async () => {
   expect(m.capture).not.toHaveBeenCalled();
   expect(consoleError).toHaveBeenCalledWith('[USCIS] Case status request failed (403)');
   consoleError.mockRestore();
+});
+
+it('reports our own failures with a static reason, not a bare 500 console line (TRACKMYOPT-4B)', async () => {
+  const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+  m.fetch.mockImplementation(async (url: string) =>
+    url.includes('/oauth/')
+      ? Response.json({ access_token: 'synthetic-token', expires_in: 3600 })
+      : Response.json({ case_status: { receiptNumber: input.receiptNumber } })
+  );
+  const result = await fetchCaseStatus(input);
+  expect(result).toMatchObject({
+    success: false,
+    error: { code: 500, upstreamUnavailable: false },
+  });
+  expect(m.fingerprint).toHaveBeenCalledWith([
+    'uscis-api',
+    'internal-failure',
+    'invalid_case_response',
+  ]);
+  expect(m.capture).toHaveBeenCalledWith(
+    'USCIS case-status request failed: invalid_case_response',
+    'error'
+  );
+  expect(consoleError).not.toHaveBeenCalled();
+  consoleError.mockRestore();
+});
+
+it('classifies internal failures without reading their text into the report', () => {
+  const timeout = new Error('timed out');
+  timeout.name = 'TimeoutError';
+  expect(internalFailureReason(timeout)).toBe('timeout');
+  expect(internalFailureReason(new Error('Invalid USCIS history response'))).toBe(
+    'invalid_case_response'
+  );
+  expect(internalFailureReason(new Error('Invalid USCIS OAuth response'))).toBe(
+    'invalid_oauth_response'
+  );
+  expect(internalFailureReason(new SyntaxError('Unexpected token'))).toBe('invalid_json');
+  expect(internalFailureReason(new Error('USCIS request governor unavailable'))).toBe(
+    'governor'
+  );
+  expect(internalFailureReason(new Error('USCIS credentials missing'))).toBe('config');
+  expect(internalFailureReason(new TypeError('fetch failed'))).toBe('network');
+  expect(internalFailureReason('weird')).toBe('other');
 });
 
 it('retries once with a new token when USCIS rejects a cached one (TRACKMYOPT-20)', async () => {
