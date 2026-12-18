@@ -329,7 +329,7 @@ export const optToGreenCardWithoutH1b: ResearchArticle = defineArticle({
       },
       note: 'A self-petition does not skip the line. An approved EB-2 NIW for someone born in India waits on the same EB-2 India date as a PERM case.',
       links: [
-        { label: 'December 2026 Visa Bulletin predictions', href: '/blog/december-2026-visa-bulletin-predictions' },
+        { label: 'December 2026 Visa Bulletin: official dates', href: '/blog/december-2026-visa-bulletin-predictions' },
         { label: 'November 2026 Visa Bulletin for OPT workers', href: '/blog/november-2026-visa-bulletin-predictions-opt-workers' },
       ],
       sources: [src.bulletinNov, src.charts],

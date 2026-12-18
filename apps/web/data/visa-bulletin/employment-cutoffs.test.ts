@@ -10,7 +10,12 @@ import {
   isPriorityDateCurrent,
   monthsBetween,
 } from './employment-cutoffs';
-import { novemberDatesForFiling, novemberFinalAction } from '@/data/blog-series/visa-bulletin-december-2026';
+import {
+  decemberDatesForFiling,
+  decemberFinalAction,
+  novemberDatesForFiling,
+  novemberFinalAction,
+} from '@/data/blog-series/visa-bulletin-december-2026';
 import type { ArticleTable } from '@/data/blog-series/types';
 
 const COLUMN = { row: 'All other countries', china: 'China', india: 'India' } as const;
@@ -47,6 +52,20 @@ describe('employment bulletin data', () => {
         );
         expect(formatCutoff(november.datesForFiling[category][country]).replace('Current', 'C')).toBe(
           articleCell(novemberDatesForFiling, CATEGORY_LABELS[category], COLUMN[country])
+        );
+      }
+    }
+  });
+
+  it('matches the official December 2026 tables published in the December article', () => {
+    const december = EMPLOYMENT_BULLETINS.find((b) => b.month === '2026-12')!;
+    for (const category of ALERT_CATEGORIES) {
+      for (const country of ALERT_COUNTRIES) {
+        expect(formatCutoff(december.finalAction[category][country]).replace('Current', 'C')).toBe(
+          articleCell(decemberFinalAction, CATEGORY_LABELS[category], COLUMN[country])
+        );
+        expect(formatCutoff(december.datesForFiling[category][country]).replace('Current', 'C')).toBe(
+          articleCell(decemberDatesForFiling, CATEGORY_LABELS[category], COLUMN[country])
         );
       }
     }

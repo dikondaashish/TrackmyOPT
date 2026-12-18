@@ -181,7 +181,7 @@ export const optProcessingTimeEs = defineArticle({
         'Si además tienes un proceso de residencia permanente, el Boletín de visas sigue un calendario distinto al de tu EAD. Lo explicamos en español con las tablas oficiales de octubre y noviembre.',
       ],
       links: [
-        { label: 'Boletín de visas de diciembre 2026: predicciones', href: '/blog/boletin-de-visas-diciembre-2026-predicciones' },
+        { label: 'Boletín de visas de diciembre 2026: fechas oficiales', href: '/blog/boletin-de-visas-diciembre-2026-predicciones' },
       ],
     },
   ],
@@ -232,6 +232,6 @@ export const optProcessingTimeEs = defineArticle({
     { label: 'OPT processing time 2026 (versión en inglés)', href: `/blog/${EN_SLUG}` },
     { label: 'STEM OPT processing time 2026 (en inglés)', href: '/blog/stem-opt-processing-time-2026' },
     { label: 'Estado de la tarjeta EAD (en inglés)', href: '/blog/ead-card-status-check' },
-    { label: 'Boletín de visas de diciembre 2026: predicciones', href: '/blog/boletin-de-visas-diciembre-2026-predicciones' },
+    { label: 'Boletín de visas de diciembre 2026: fechas oficiales', href: '/blog/boletin-de-visas-diciembre-2026-predicciones' },
   ],
 });
