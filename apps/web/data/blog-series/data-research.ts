@@ -1,4 +1,5 @@
 import { defineArticle, source } from './shared';
+import { communityTimelinesDecember2026 } from './community-timelines-december-2026';
 import { communityTimelinesNovember2026 } from './community-timelines-november-2026';
 
 const communitySources = [
@@ -12,6 +13,7 @@ const communitySources = [
 ];
 
 export const dataResearchArticles = [
+  communityTimelinesDecember2026,
   communityTimelinesNovember2026,
   defineArticle({
     slug: 'monthly-opt-ead-processing-times-receipt-date',

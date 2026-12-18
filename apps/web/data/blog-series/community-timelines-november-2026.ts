@@ -45,7 +45,7 @@ export const communityTimelinesNovember2026: ResearchArticle = defineArticle({
   readTime: '8 min read',
   publishedDate: '2026-11-08',
   modifiedDate: '2026-11-08',
-  hub: 'processing-times',
+  // The hub slot belongs to the newest snapshot (December 2026).
   cta: 'case-status',
   image: `/blog/${SLUG}.png`,
   imageAlt:
