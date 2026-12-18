@@ -27,7 +27,7 @@ export const h1bLotteryFy2028Guide: ResearchArticle = defineArticle({
   ],
   readTime: '6 min read',
   publishedDate: PLANNING_GUIDE_DATE,
-  modifiedDate: PLANNING_GUIDE_DATE,
+  modifiedDate: '2026-12-18',
   showContents: true,
   cta: 'sponsors',
   image: `/blog/${SLUG}.png`,
@@ -35,7 +35,7 @@ export const h1bLotteryFy2028Guide: ResearchArticle = defineArticle({
     'TrackMyOPT cover: H-1B lottery 2027 for FY2028, with a $215 fee and one to four entries by wage level.',
   imageCaption: 'Registration has run in March for the last three years.',
   statusNote:
-    'Checked November 20, 2026. USCIS has not announced FY2028 registration dates or the FY2028 registration fee. We will update this page when it does.',
+    'Checked December 18, 2026. USCIS has not announced FY2028 registration dates or the FY2028 registration fee. A Labor Department rule raises the salary needed for each wage level from February 9, 2027. We will update this page when USCIS announces the dates.',
   directAnswer:
     'The H-1B lottery in 2027 is for fiscal year 2028, with jobs starting October 1, 2027. USCIS has not announced the dates. The last three registration periods opened in the first week of March and closed about two weeks later. The fee was $215 per registration last cycle. Selection is weighted by wage level: level IV gets four entries, level III three, level II two and level I one.',
   keyTakeaways: [
@@ -71,7 +71,7 @@ export const h1bLotteryFy2028Guide: ResearchArticle = defineArticle({
       ],
       bullets: [
         'The $100,000 payment: courts have set aside the policies that collect it. Appeals are pending.',
-        'The $103,265 petition fee: proposed on August 25, 2026. No final rule as of November 20.',
+        'The $103,265 petition fee: proposed on August 25, 2026. No final rule as of December 18.',
       ],
       links: [
         { label: 'Does the $100,000 fee apply to F-1 and OPT students?', href: '/blog/h1b-100k-fee-f1-opt-students' },
@@ -144,18 +144,18 @@ export const h1bLotteryFy2028Guide: ResearchArticle = defineArticle({
     {
       heading: 'What could change before March',
       paragraphs: [
-        'Three items are open. Check each one again in January.',
+        'One item is now decided and two are open. Check each one again in January.',
       ],
       bullets: [
-        'Wage thresholds. A Labor Department rule that would raise the wage for each level is under White House review, according to Fragomen. If it takes effect first, the same salary can land at a lower level.',
+        'Wage thresholds. Decided. A Labor Department final rule published December 11, 2026 moves the four levels to the 34th, 52nd, 70th and 88th percentile from February 9, 2027. Each level will need a higher salary, so the same offer can land one level lower.',
         'The $103,265 petition fee. Still a proposal.',
         'The $100,000 payment. Blocked by courts, with appeals pending.',
       ],
       links: [
-        { label: 'Labor Department prevailing wage proposal', href: '/blog/dol-prevailing-wage-hikes-h1b-impact-2026' },
+        { label: 'Labor Department prevailing wage rule', href: '/blog/dol-prevailing-wage-hikes-h1b-impact-2026' },
         { label: 'The $100,000 payment and the $103,265 proposal compared', href: '/blog/dhs-proposes-103265-h1b-fee-2026' },
       ],
-      sources: [src.fragomenWage, src.wageProposal, src.feeProposal],
+      sources: [src.wageFinalRule, src.feeProposal],
     },
     {
       heading: 'What OPT students should do now',
@@ -229,7 +229,7 @@ export const h1bLotteryFy2028Guide: ResearchArticle = defineArticle({
     src.fy2027Dates,
     src.capReached,
     src.fragomenCap,
-    src.fragomenWage,
+    src.wageFinalRule,
     src.feeProposal,
   ],
   related: [

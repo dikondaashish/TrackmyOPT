@@ -1,6 +1,8 @@
 import {
   fixedAdmissionCourtOrder,
   fixedAdmissionLitigation,
+  fixedAdmissionVacatur,
+  uscisVacaturAlert,
 } from './editorial-refreshes';
 import { defineArticle, source, standardRelated } from './shared';
 import {
@@ -188,21 +190,21 @@ export const currentUpdateArticles = [
     slug: 'september-2026-f1-fixed-admission-rule-opt',
     hub: 'policy-news',
     title:
-      'F-1 Duration of Status Rule Paused: What OPT Students Should Do Now',
-    seoTitle: 'F-1 Duration of Status Rule Paused: OPT and Travel',
+      'F-1 Duration of Status Rule Vacated: What OPT Students Should Do Now',
+    seoTitle: 'F-1 Duration of Status Rule Vacated: OPT and Travel',
     description:
-      'The September 2026 fixed-admission rule is postponed by a court order. Understand what remains in place and how to check OPT and travel guidance before acting.',
+      'A federal court vacated the DHS fixed-admission rule on November 16, 2026. Duration of Status stays in place. See what that means for OPT filing, grace periods and travel.',
     category: 'F-1 Policy Update',
     tags: [
       'Duration of Status',
-      'F-1 rule paused',
+      'F-1 rule vacated',
       'OPT filing deadline',
       'I-94',
       'September 2026 F-1 rule',
     ],
     readTime: '6 min read',
     publishedDate: '2026-09-15',
-    modifiedDate: '2026-10-11',
+    modifiedDate: '2026-12-18',
     newsSitemapEligible: false,
     cta: 'dashboard',
     image: '/blog/september-2026-f1-fixed-admission-rule-opt.svg',
@@ -211,51 +213,70 @@ export const currentUpdateArticles = [
     imageCaption:
       'TrackMyOPT illustration: check the current court status before acting on a published rule.',
     statusNote:
-      'Checked October 11, 2026: the September 14 court order postponed the final rule. The plaintiffs’ current case page reports that it remains blocked nationwide. Litigation is ongoing; this is a dated update, not a guarantee that the order will remain unchanged.',
+      'Checked December 18, 2026: on November 16 the court vacated the final rule in full. The rule never took effect. The plaintiffs’ case page (updated December 14) says the government has not appealed that judgment but still can. This is a dated update, not a guarantee that nothing will change.',
     directAnswer:
-      'The DHS fixed-admission rule scheduled for September 15, 2026 did not take effect as planned. A September 14 court order postponed its effective date and barred implementation pending further order or resolution on the merits. The existing Duration of Status framework remains in place according to the current litigation update. Continue ordinary compliance and confirm current DSO guidance before filing or travel.',
+      'The DHS fixed-admission rule is not in effect. A federal court postponed it on September 14, 2026, one day before its start date, and vacated it in full on November 16, 2026. F-1 students are still admitted for Duration of Status, the 60-day grace period still applies, and no new extension-of-stay filing is required. DHS says it disagrees and is considering next steps, so check current guidance before you file or travel.',
     keyTakeaways: [
-      'A published final rule and a rule currently in effect are different things.',
-      'The September 14 order postponed this rule; an appeal alone does not remove that postponement.',
-      'Do not file a new extension-of-stay request solely because an old article says this postponed rule requires one.',
-      'Maintain current F-1 requirements, and check guidance before a time-sensitive decision.',
+      'The rule was vacated on November 16, 2026. It never took effect.',
+      'Duration of Status, the 60-day grace period and the usual OPT filing windows still apply.',
+      'USCIS still accepts the earlier Form I-765 and Form I-539 editions, not the 09/15/26 editions.',
+      'DHS can still appeal. Check the status again before a filing or a trip.',
     ],
     sections: [
       {
-        heading: 'What the September court order changed',
+        heading: 'What the court decided on November 16',
         paragraphs: [
-          'DHS published a final rule with a planned September 15, 2026 effective date. On September 14, the U.S. District Court for the District of Massachusetts postponed that effective date and preliminarily barred further implementation. This guidance reflects the court order, rather than treating the original schedule as proof that the rule started.',
-          'The order is preliminary. It does not permanently erase the rule or decide every issue in the lawsuit. It postpones the rule pending further court order or resolution on the merits. The distinction matters: students should not act as if the new requirements started, but also should not assume the litigation can never change.',
-          'The plaintiffs’ litigation page reports a September 30 appeal and an October 2 status conference while continuing to describe the rule as blocked nationwide. That is a status report from a party to the case. The court order is the primary authority for the postponement, and both are linked below.',
+          'DHS published the final rule on July 17, 2026, with a planned start date of September 15. On September 14, the U.S. District Court for the District of Massachusetts postponed that start date while the case continued.',
+          'On November 16, 2026, Judge F. Dennis Saylor IV granted the plaintiffs’ motion for summary judgment and vacated the rule under the Administrative Procedure Act. The order calls the rule arbitrary and capricious. It sets aside the whole rule, including the fixed admission periods and the new extension-of-stay process.',
+          'The judge declined to leave the rule in place while DHS reworked it. The order notes that the current system has existed for decades and that the new rule had not gone into effect.',
         ],
-        sources: [fixedAdmissionCourtOrder, fixedAdmissionLitigation],
+        sources: [fixedAdmissionVacatur, fixedAdmissionCourtOrder],
       },
       {
-        heading: 'What students should do while the rule is postponed',
+        heading: 'What USCIS and DHS say now',
         paragraphs: [
-          'Continue the requirements that apply to your current status: school enrollment where required, authorized employment, OPT or STEM OPT reporting, and keeping documents and address records accurate. The court order does not excuse unrelated F-1 compliance or authorize work outside the applicable rules.',
-          'Do not submit an extension-of-stay filing solely because the postponed rule would have introduced that requirement. A person can still have a separate reason to need a filing or correction. Ask the DSO or qualified immigration counsel about the actual situation rather than assuming that every I-539 question disappeared.',
-          'For OPT planning, confirm the program end date, the SEVIS recommendation date, and the current filing window with the DSO. A copied calendar from an older rule summary can be misleading when it mixes pre-rule requirements with provisions whose effective date has been postponed.',
+          'USCIS posted an alert on its Form I-765 and Form I-539 pages about the November 16 order. It says DHS strongly disagrees with the order and is contemplating next steps.',
+          'The same alert says USCIS continues to accept the 08/28/24 edition of Form I-539 and the 08/21/25 edition of Form I-765. It is not accepting the 09/15/26 editions until further notice. Check the edition date on the form before you file.',
         ],
-        sources: [fixedAdmissionCourtOrder],
+        sources: [uscisVacaturAlert],
+      },
+      {
+        heading: 'Can DHS appeal?',
+        paragraphs: [
+          'Yes. The plaintiffs’ case page, updated December 14, 2026, says the government has not yet appealed the November 16 judgment but may still do so.',
+          'An earlier appeal concerned the September 14 order. The same page says both sides told the First Circuit that this earlier appeal appears moot, and that the government is considering dismissing it. That does not stop a new appeal of the final judgment.',
+          'The case page is a status report from a party to the case. The court order and the USCIS alert are the primary sources, and all three are linked below.',
+        ],
+        sources: [fixedAdmissionLitigation],
+      },
+      {
+        heading: 'What OPT students should do now',
+        paragraphs: [
+          'Keep following the rules that apply to your status today: authorized employment, OPT or STEM OPT reporting, and accurate address and document records. The court order does not excuse any of them.',
+          'Do not file an extension of stay only because an old article says the 2026 rule requires one. You may still need a filing for a separate reason, so ask your DSO or a qualified immigration attorney about your own case.',
+          'For OPT planning, use the usual windows. USCIS must receive a post-completion OPT I-765 no later than 60 days after the program end date and within 30 days of the DSO recommendation. Confirm your dates with your DSO.',
+        ],
+        sources: [uscisVacaturAlert],
         links: [
           {
             label: 'OPT filing timing with May and December examples',
             href: '/blog/spring-graduates-opt-application-timing-2026',
           },
+          {
+            label: 'The 60-day grace period',
+            href: '/blog/60-day-grace-period-f1-students',
+          },
         ],
       },
       {
-        heading: 'Why current regulation text can be confusing',
+        heading: 'Why older articles and regulation text can mislead',
         paragraphs: [
-          'A regulation database can display codified amendments even when a court has postponed the rule that introduced them. Reading that text without the court order can make a future or blocked deadline look immediately applicable. The publication date, planned effective date, court action, and agency implementation status must be checked together.',
-          'This is particularly important for the shorter post-program OPT filing and requested-start windows described in the fixed-admission rule. Do not combine those postponed changes with the pre-rule filing system and present the result as a universal current deadline.',
-          'Use official filing guidance and your school’s current instructions, and identify which rule and court status a source is describing. When sources conflict on a time-sensitive filing, ask the DSO or qualified counsel to resolve the conflict before submission. A general blog cannot determine every student’s legal deadline.',
+          'Many articles from July to November 2026 describe the rule as upcoming, in effect or only paused. Check the date of anything you read. A published final rule and a rule in effect are different things.',
+          'Some online copies of the regulations may still show the text the rule added, including 30-day limits. That text comes from a vacated rule. Use the USCIS form pages and your school’s current instructions.',
         ],
-        sources: [fixedAdmissionCourtOrder],
         links: [
           {
-            label: 'DHS published final rule (postponed)',
+            label: 'DHS published final rule (vacated)',
             href: 'https://www.govinfo.gov/content/pkg/FR-2026-07-17/html/2026-14439.htm',
           },
         ],
@@ -263,17 +284,17 @@ export const currentUpdateArticles = [
       {
         heading: 'Example: Jordan reads an old four-year-limit headline',
         paragraphs: [
-          'Fictional example: Jordan is preparing a December graduation OPT application. An old headline says all F-1 students must immediately switch to a fixed admission period and file an extension.',
-          'Jordan checks the date and discovers that the article described the rule before the court order. Jordan asks the international office for current guidance and checks the I-94 and school records. The filing plan follows the current framework, rather than treating a postponed requirement as active.',
-          'If a later court order changes the situation, Jordan will review the plan again. A saved screenshot of today’s status is not proof that the same instructions will apply months later. The useful habit is to verify the source and date at the point of action.',
+          'Fictional example: Jordan is preparing a December graduation OPT application. An old headline says all F-1 students must switch to a fixed admission period and file an extension.',
+          'Jordan checks the date and finds the article was written before the November 16 order. Jordan asks the international office for current guidance and checks the I-94 and school records. The filing plan follows the rules in force today.',
+          'If a later court order changes the situation, Jordan will review the plan again. The useful habit is to check the source and its date at the point of action.',
         ],
       },
       {
         heading: 'Travel still needs its own document review',
         paragraphs: [
-          'The postponement is not a promise of admission after international travel. Review the passport, visa where required, I-20 and travel endorsement, employment or OPT documents, and I-94. Other travel restrictions, visa processing, or individual circumstances can matter independently of this lawsuit.',
-          'Ask the DSO about your particular stage of OPT or STEM OPT before leaving. A pending application, a missing EAD, or a change in employment can require different advice. Do not treat a court-status update as a complete travel checklist.',
-          'After entry, check the record CBP actually issued and seek a correction through the proper process if it is wrong. TrackMyOPT can help organize dates and reminders, but does not determine admissibility or change the official immigration record.',
+          'The court order is not a promise of admission after international travel. Review your passport, visa where required, I-20 travel signature, EAD or other OPT documents, and I-94. Visa processing and other travel restrictions apply independently of this case.',
+          'Ask your DSO about your stage of OPT or STEM OPT before leaving. A pending application, a missing EAD or a change in employment can change the advice.',
+          'After entry, check the I-94 record CBP issued and ask for a correction through the proper process if it is wrong. TrackMyOPT can help you organize dates and reminders. It does not decide admissibility or change the official record.',
         ],
         links: [
           {
@@ -284,47 +305,55 @@ export const currentUpdateArticles = [
       },
     ],
     checklist: [
-      'Read the dated court-status update.',
-      'Confirm current OPT and travel instructions with the DSO.',
-      'Keep I-20, I-94, EAD, and notices accurate and accessible.',
-      'Recheck guidance before a filing or international trip.',
+      'Read the dated court-status update above.',
+      'Confirm current OPT and travel instructions with your DSO.',
+      'Check the form edition date before filing Form I-765 or Form I-539.',
+      'Keep your I-20, I-94, EAD and notices accurate and easy to find.',
+      'Check the status again before a filing or an international trip.',
     ],
     mistakes: [
-      'Treating the originally scheduled effective date as proof the rule started.',
-      'Assuming a preliminary order is a permanent resolution.',
-      'Mixing a postponed requirement with ordinary OPT deadlines.',
+      'Treating the planned September 15 start date as proof the rule started.',
+      'Assuming the vacatur can never be appealed or changed.',
+      'Using the 30-day limits from the vacated rule for OPT deadlines.',
     ],
     faq: [
       {
-        question: 'Did the fixed-admission rule start on September 15, 2026?',
+        question: 'Is the F-1 fixed-admission rule in effect?',
         answer:
-          'The September 14 court order postponed its effective date and barred implementation pending further order or resolution. The current plaintiffs’ update reports that it remains blocked nationwide.',
+          'No. A federal court vacated the rule on November 16, 2026. It had already been postponed on September 14, one day before its start date, so it never took effect.',
       },
       {
-        question: 'Does the appeal mean the rule is now in effect?',
+        question: 'Is Duration of Status still valid for F-1 students?',
         answer:
-          'An appeal alone does not remove the district court’s postponement. Check for a subsequent court order and current guidance before acting.',
+          'Yes. With the rule vacated, F-1 students are still admitted for Duration of Status under the earlier regulations.',
       },
       {
-        question: 'Do I need I-539 only because of this rule?',
+        question: 'Can the government appeal the November 16 decision?',
         answer:
-          'Do not assume that the postponed rule creates a current filing requirement. Separate individual circumstances may still require advice or a filing.',
+          'Yes. As of the plaintiffs’ December 14, 2026 update, the government had not appealed the final judgment but could still do so. USCIS says DHS is contemplating next steps.',
+      },
+      {
+        question: 'Do I need Form I-539 only because of this rule?',
+        answer:
+          'No. The vacated rule creates no filing requirement. Your own circumstances may still call for a filing, so ask your DSO or an attorney.',
+      },
+      {
+        question: 'Which Form I-765 edition should I use?',
+        answer:
+          'USCIS says it continues to accept the 08/21/25 edition of Form I-765 and is not accepting the 09/15/26 edition until further notice. Check the USCIS form page on the day you file.',
       },
       {
         question:
-          'Can I stop following OPT reporting rules while the case continues?',
+          'Can I stop following OPT reporting rules now that the rule is vacated?',
         answer:
-          'No. The postponement does not waive the other requirements governing your status, employment, and reporting.',
+          'No. The order does not change the other requirements for your status, employment and reporting.',
       },
     ],
     sources: [
-      fixedAdmissionCourtOrder,
+      fixedAdmissionVacatur,
+      uscisVacaturAlert,
       fixedAdmissionLitigation,
-      {
-        label: 'University guidance following the court order',
-        publisher: 'Yale OISS',
-        url: 'https://oiss.yale.edu/news/important-update-court-action-on-the-ds-rule',
-      },
+      fixedAdmissionCourtOrder,
       source.fixedAdmissionRule,
     ],
     related: [

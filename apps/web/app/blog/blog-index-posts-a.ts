@@ -76,9 +76,9 @@ export const blogPostsPartOne = [
   {
     slug: 'september-2026-f1-fixed-admission-rule-opt',
     title:
-      'F-1 Duration of Status Rule Blocked (Oct 2026 Update): Court Order & DHS Appeal',
+      'F-1 Duration of Status Rule Vacated: What OPT Students Should Do Now',
     description:
-      'A federal court blocked DHS’s fixed-admission rule nationwide. Duration of Status remains in effect while DHS appeals. What OPT students should do now.',
+      'A federal court vacated DHS’s fixed-admission rule on November 16, 2026. Duration of Status stays in place. What changed, what did not, and what OPT students should do.',
     category: 'Visa Policy Update',
     readTime: '8 min read',
     date: 'October 5, 2026',
@@ -295,9 +295,9 @@ export const blogPostsPartOne = [
   {
     slug: 'dol-prevailing-wage-hikes-h1b-impact-2026',
     title:
-      'DOL Proposes Massive Prevailing Wage Hikes for H-1B: What It Means (2026)',
+      'DOL Final Rule Raises H-1B and PERM Prevailing Wages From February 9, 2027',
     description:
-      'The Department of Labor has proposed significant hikes to prevailing wage thresholds for H-1B, E-3, and PERM programs. Learn how this impacts international graduates.',
+      'The Labor Department finalized higher prevailing wage levels for H-1B, E-3 and PERM on December 11, 2026. See the new percentiles, who is affected and what OPT graduates should do.',
     category: 'H-1B',
     readTime: '7 min read',
     date: 'May 14, 2026',

@@ -160,7 +160,7 @@ export const optTravelSignature: ResearchArticle = defineArticle({
         'The risk is higher after your program end date. Cornell warns that if your OPT is denied while you are abroad, you cannot reenter in F-1 status to reapply. Cornell also recommends waiting until USCIS approves a pending STEM OPT extension before you travel.',
         'SEVP also says you cannot reenter during the 60-day grace period after your program or OPT ends. That period is only to prepare to leave.',
       ],
-      note: 'A DHS rule on a fixed time period of admission was postponed by a federal court on September 14, 2026. USCIS says it is applying the previous rules, including the 60-day grace period. Check with your DSO before you travel.',
+      note: 'A federal court vacated the DHS rule on a fixed time period of admission on November 16, 2026, so the previous rules, including the 60-day grace period, still apply. Check with your DSO before you travel.',
       sources: [src.sitsTravel, src.iceTravel, src.cornell, src.i765],
     },
     {

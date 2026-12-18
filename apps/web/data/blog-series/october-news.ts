@@ -40,6 +40,16 @@ const cptMemo = {
     'Plaintiffs, U.S. District Court for the District of Massachusetts',
   url: 'https://www.aau.edu/uploads/files/general/Memo-in-Support-of-PI-and-Stay-AAU-v-DHS.pdf',
 };
+const cptCourtOrder = {
+  label: 'November 17, 2026 memorandum and order granting a stay and preliminary injunction',
+  publisher: 'U.S. District Court for the District of Massachusetts',
+  url: 'https://www.presidentsalliance.org/wp-content/uploads/2026/11/0036.-11-17-2026-District-Judge-Julia-E.-Kobick-MEMORANDUM-AND-ORDER-ON-PLAINTIFFS-MOTION-FOR-A-PRELIMINARY-INJUNCT.pdf',
+};
+const cptYaleUpdate = {
+  label: 'Yale resumes CPT review for elective training after the court order',
+  publisher: 'Yale Office of International Students & Scholars',
+  url: 'https://oiss.yale.edu/news/federal-court-pauses-sevps-august-2026-cpt-guidance',
+};
 const mitCpt = {
   label: 'MIT notice on its pause in certain CPT authorizations',
   publisher: 'MIT International Students Office',
@@ -54,7 +64,7 @@ export const octoberNewsArticles = [
       'OPT Fee Proposal 2026: What the $70,000 and $30,000 Fees Would Mean',
     seoTitle: 'OPT Fee Proposal 2026: $70,000 and $30,000 Explained',
     description:
-      'DHS proposed large OPT fees on October 8. Learn who would pay, how STEM OPT could be affected, the comment deadline, and what students should do now.',
+      'DHS proposed large OPT fees on October 8. The comment period closed November 9 and no final rule exists. Learn who would pay, how STEM OPT could be affected, and what to do now.',
     category: 'Visa Policy Update',
     tags: [
       'OPT fee proposal 2026',
@@ -65,7 +75,7 @@ export const octoberNewsArticles = [
       'OPT fee comment deadline',
     ],
     publishedDate: '2026-10-11',
-    modifiedDate: '2026-10-11',
+    modifiedDate: '2026-12-18',
     newsSitemapEligible: true,
     newsPublishedAt: '2026-10-12T00:27:47Z',
     readTime: '9 min read',
@@ -77,7 +87,7 @@ export const octoberNewsArticles = [
     imageCaption:
       'AI-generated conceptual illustration. Your school’s recommendation and your USCIS application are different steps; the proposal would add a school payment before the recommendation.',
     statusNote:
-      'Verified October 11, 2026: this is a proposed rule, not an effective OPT fee requirement. The main public-comment deadline is November 9, 2026; the separate information-collection deadline is December 7. No final-rule effective date has been established by this proposal.',
+      'Checked December 18, 2026: this is still a proposed rule. No OPT fee is in effect. The public comment period closed on November 9, 2026, and the separate information-collection comment period closed on December 7. DHS has not published a final rule, so there is no effective date.',
     directAnswer:
       'DHS’s October 8 OPT fee proposal would require an SEVP-certified school to pay $70,000 before an initial OPT recommendation and $30,000 for subsequent OPT after the initial fee has been paid. The proposal includes STEM OPT. These amounts are not current student filing fees. Keep following today’s OPT rules and deadlines while checking your school’s guidance and the official rulemaking docket.',
     keyTakeaways: [
@@ -104,7 +114,7 @@ export const octoberNewsArticles = [
           steps: [
             'What happened: DHS published the proposal on October 8, 2026.',
             'What applies now: existing OPT rules and your actual filing deadlines.',
-            'What comes next: comments, agency review, and a possible final rule.',
+            'What comes next: agency review of the comments and a possible final rule.',
             'Only if finalized: check the final effective date and transition language.',
           ],
         },
@@ -170,19 +180,17 @@ export const octoberNewsArticles = [
         paragraphs: [
           'The proposal would have a final rule take effect 60 days after publication of that final rule. That is a proposed transition period, not a countdown starting on October 8. There is no confirmed implementation day to calculate from the proposal alone.',
           'Its transition language would apply the initial fee to a recommendation dated on or after the future effective date when an initial fee has not previously been paid. A prior OPT history by itself would not necessarily protect a later STEM recommendation. Ask about the date of the recommendation, the history of fee payment under the new system, and the final transition text.',
-          'Possible next steps include reviewing public comments, publishing different final provisions, or leaving the proposal unfinalized. Any later litigation would need to be assessed separately. These are possible process outcomes, not a forecast that one particular outcome will occur.',
+          'The comment period has closed. DHS now reviews the comments. It can publish a final rule with the same or different provisions, or leave the proposal unfinalized. There is no deadline for that decision. Any later litigation would need to be assessed separately. These are possible process outcomes, not a forecast that one particular outcome will occur.',
           'For a useful planning discussion, prepare two columns: obligations you have today and decisions that depend on future official action. Put current I-765 and EAD dates in the first column. Put school funding decisions and possible new fee requirements in the second.',
         ],
         sources: [optFeeProposal, optFeePdf],
       },
       {
-        heading:
-          'November 9 comment deadline: how to contribute useful feedback',
+        heading: 'The comment period closed on November 9: what happens now',
         paragraphs: [
-          'The published notice sets November 9, 2026 as the deadline for comments on the rule itself. December 7, 2026 is a separate deadline concerning the information collection under the Paperwork Reduction Act. Do not substitute the later date for the main rule-comment deadline.',
-          'If you choose to comment, open the official Federal Register notice and use its Regulations.gov link for docket ICEB-2026-0100. Explain a concrete effect and the provision you are discussing. For example, describe how a prospective recommendation requirement could affect a graduation-to-training plan, and support financial claims with figures you can substantiate.',
-          'Comments can become public. Use a generalized account of your situation and remove unnecessary identifying details, receipt numbers, passport details, and personal documents. A public comment is not a private immigration case inquiry. You can also ask your university how it plans to provide institutional feedback.',
-          'Submitting a comment does not extend your status, pause an EAD expiration, or change an OPT filing deadline. Treat it as an optional contribution to rulemaking while continuing your own application preparations.',
+          'Comments on the rule itself were due November 9, 2026. Comments on the information collection under the Paperwork Reduction Act were due December 7, 2026. Both dates have passed, and the Federal Register shows no extension or correction to the notice.',
+          'You can still read the proposal and the public comments on Regulations.gov under docket ICEB-2026-0100. Reading them will not change your case, but it shows what commenters said about the proposal.',
+          'A closed comment period is not a final rule. DHS has to review the comments before it can finalize anything, and a final rule would be published in the Federal Register with its own effective date. Until that happens, nothing about your OPT filing changes.',
         ],
         sources: [optFeeProposal],
       },
@@ -191,7 +199,7 @@ export const octoberNewsArticles = [
         paragraphs: [
           'Start with a short appointment or written request to your international student office. Include your program end date or EAD expiration, the kind of OPT you expect to request, and the month you anticipate asking for the recommendation. Ask which dates and requirements the office can confirm today.',
           'Keep a private folder with your I-20s, EAD, notices, and communications. TrackMyOPT can help you organize your existing OPT timeline and case-status milestones; it cannot promise a fee exemption or a university funding decision. The school and, when needed, qualified immigration counsel remain the right sources for your individual plan.',
-          'If a new official document appears, check its legal status and effective-date section before changing your plan. A comment extension, a press release, and a final rule are different events. The next meaningful update to this guide should identify the document, date, and practical consequence.',
+          'If a new official document appears, check its legal status and effective-date section before changing your plan. A press release, a court filing, and a final rule are different events. The next meaningful update to this guide should identify the document, date, and practical consequence.',
         ],
         links: [
           {
@@ -208,7 +216,7 @@ export const octoberNewsArticles = [
     checklist: [
       'Confirm your next DSO recommendation and I-765 filing dates using current requirements.',
       'Ask the university for written guidance about the proposal and its possible funding approach.',
-      'Record November 9 for the main comment deadline; keep December 7 separate.',
+      'Watch for a final rule in the Federal Register; the comment period has closed.',
       'Check the official notice for a future final rule and its actual transition provisions.',
       'Keep employment reporting and EAD planning current while the proposal is pending.',
     ],
@@ -223,7 +231,7 @@ export const octoberNewsArticles = [
       {
         question: 'Is the $70,000 OPT fee in effect now?',
         answer:
-          'No. As verified October 11, 2026, the October 8 notice is a proposed rule. It does not establish a current $70,000 OPT payment requirement.',
+          'No. As checked December 18, 2026, the October 8 notice is still a proposed rule and DHS has not published a final rule. There is no current $70,000 OPT payment requirement.',
       },
       {
         question: 'Who would pay the proposed OPT fees?',
@@ -241,9 +249,9 @@ export const octoberNewsArticles = [
           'The proposal says an employer change alone is not the trigger. The school’s decision to issue an OPT recommendation is the relevant event. Existing reporting requirements would still apply.',
       },
       {
-        question: 'When is the OPT fee proposal comment deadline?',
+        question: 'Is the OPT fee proposal comment period still open?',
         answer:
-          'The published rule-comment deadline is November 9, 2026. The separate information-collection deadline is December 7, 2026. Verify the official notice for any later extension.',
+          'No. Comments on the rule closed on November 9, 2026, and comments on the information collection closed on December 7, 2026. DHS now reviews the comments. No final rule has been published.',
       },
       {
         question: 'Should I delay my OPT application because of this proposal?',
@@ -273,16 +281,16 @@ export const octoberNewsArticles = [
       },
     ],
     dataNote:
-      'Sources were checked October 11, 2026. Priya, Daniel, and Mei are fictional; their examples illustrate conditional planning and do not determine eligibility or predict final policy. The cover is AI-generated conceptual art.',
+      'Sources were checked October 11, 2026 and the rule’s status was checked again on December 18, 2026. Priya, Daniel, and Mei are fictional; their examples illustrate conditional planning and do not determine eligibility or predict final policy. The cover is AI-generated conceptual art.',
   }),
   defineArticle({
     slug: 'cpt-lawsuit-october-2026-internship-rules',
     hub: 'policy-news',
     title:
-      'CPT Lawsuit October 2026: What F-1 Students Should Do About Internships',
-    seoTitle: 'CPT Lawsuit October 2026: F-1 Internship Rules Explained',
+      'CPT Lawsuit Update: Court Pauses SEVP’s August 2026 Internship Guidance',
+    seoTitle: 'CPT Lawsuit Update: Court Pauses SEVP Guidance (Nov 2026)',
     description:
-      'Universities challenged SEVP’s CPT guidance on October 5. Understand the lawsuit, internship approval, three student examples, and what to confirm with your DSO.',
+      'On November 17, 2026, a federal court paused SEVP’s August CPT guidance nationwide. See what the order does, what it does not do, and what to confirm with your DSO.',
     category: 'Visa Policy Update',
     tags: [
       'CPT lawsuit October 2026',
@@ -293,7 +301,7 @@ export const octoberNewsArticles = [
       'CPT and OPT eligibility',
     ],
     publishedDate: '2026-10-11',
-    modifiedDate: '2026-10-11',
+    modifiedDate: '2026-12-18',
     newsSitemapEligible: true,
     newsPublishedAt: '2026-10-12T00:27:47Z',
     readTime: '9 min read',
@@ -305,16 +313,29 @@ export const octoberNewsArticles = [
     imageCaption:
       'AI-generated conceptual illustration. A pending legal challenge and your school’s authorization process are separate: confirm your internship before starting work.',
     statusNote:
-      'Verified October 11, 2026: the reviewed filings document a complaint, a motion requesting a preliminary injunction and stay, and a supporting memorandum. They do not establish that the requested relief has been granted. Check your school’s current guidance and any actual court order before changing an internship plan.',
+      'Checked December 18, 2026: on November 17 the court paused SEVP’s two August broadcast messages nationwide while the case continues. This is an interim order, not a final ruling, and the government can ask an appeals court to lift it. Your school decides when and how it resumes CPT requests.',
     directAnswer:
-      'On October 5, 2026, four higher-education organizations sued over SEVP’s August CPT guidance. They asked a federal court to pause the disputed interpretation, but the filing itself does not authorize work or reverse a school’s CPT pause. F-1 students should confirm the internship’s academic basis and obtain the required DSO authorization before starting or changing employment.',
+      'On November 17, 2026, a federal court in Massachusetts paused SEVP’s August 2026 CPT guidance. The two broadcast messages cannot be enforced against any school or student nationwide while the case continues. Some universities, including Yale, have gone back to their earlier CPT standard, which allows elective internships taken for academic credit. The order does not authorize work by itself. You still need CPT authorization from your DSO on your Form I-20 before you start.',
     keyTakeaways: [
-      'A complaint explains the plaintiffs’ claims; it is not a court finding.',
+      'The court paused the August 12 and August 24 broadcast messages nationwide on November 17, 2026.',
+      'The order is interim. The lawsuit continues and the government can appeal.',
+      'You still need DSO authorization on your I-20 before you start or change an internship.',
       'The dispute concerns SEVP guidance about when training is integral to an established curriculum, including elective internships for credit.',
       'Schools may have different program requirements and current processing instructions. MIT’s announced pause is an example of one school’s response.',
       'CPT and OPT remain different authorizations. A pending CPT lawsuit does not approve an OPT application or restore OPT eligibility.',
     ],
     sections: [
+      {
+        heading: 'November 17 update: the court paused the guidance',
+        paragraphs: [
+          'On November 17, 2026, Judge Julia Kobick of the U.S. District Court for the District of Massachusetts ruled on the plaintiffs’ motion. The case is Association of American Universities et al. v. U.S. Department of Homeland Security.',
+          'The court took two actions. It stayed SEVP’s August 12 and August 24 broadcast messages, so they cannot be enforced or applied to any school or student nationwide while the case continues. It also issued a preliminary injunction that bars the government from applying that reading of the CPT regulation to the plaintiff associations, their member schools, and those schools’ students and employees.',
+          'The order says that since 1991 the government had treated training taken for academic credit as CPT, whether it was mandatory or optional for the degree. The court found that SEVP changed that position in August 2026 without acknowledging the change.',
+          'Schools have started to respond. Yale said it would again consider CPT for elective training taken for academic credit, under the standard it used before August 2026. Your school may move at a different pace, so ask your DSO what it accepts today.',
+          'The order is not a final decision. The CPT regulation itself is unchanged, and the order does not give anyone work authorization. The government can ask the First Circuit to pause the order, and SEVP could issue new guidance.',
+        ],
+        sources: [cptCourtOrder, cptYaleUpdate],
+      },
       {
         heading: 'What happened: August guidance, October lawsuit',
         paragraphs: [
@@ -333,8 +354,8 @@ export const octoberNewsArticles = [
           steps: [
             'What happened: SEVP issued guidance on August 12 and August 24.',
             'What happened next: organizations filed suit and requested relief on October 5.',
+            'November 17: the court paused the August guidance while the case continues.',
             'What applies now: confirm your school’s guidance and DSO authorization.',
-            'What comes next: read any actual court order and the school’s resulting instructions.',
           ],
         },
       },
@@ -349,14 +370,14 @@ export const octoberNewsArticles = [
         sources: [cptRegulation, cptComplaint, cptMemo],
       },
       {
-        heading: 'What the lawsuit changes today, and what remains unresolved',
+        heading: 'What the order changes today, and what remains unresolved',
         paragraphs: [
-          'The lawsuit creates a formal challenge and a request for interim relief. It does not itself approve new CPT, reactivate a paused school process, or grant permission to extend a previously authorized internship. In the materials reviewed for this guide, the requested relief remains a request; this article does not claim an injunction has been granted.',
-          'A future order might address particular messages, particular enforcement actions, or particular parties. If an order is issued, read its scope and effective timing rather than assuming that a headline applies to every school and student. Your school then needs to explain how it is implementing the development for its programs.',
+          'The November 17 order pauses the August guidance. It does not itself approve new CPT, restart a paused school process, or extend an internship that was already authorized. Each school decides how to apply the order to its own programs.',
+          'The case is not over. The court still has to decide the lawsuit on the merits, and an appeals court could change the interim order. Check the date of anything you read and ask your school for its current instructions.',
           'Keep this dispute separate from litigation over F-1 Duration of Status. A court action affecting fixed admission periods does not automatically resolve the academic requirements for CPT. Similarly, the proposed OPT fees are a separate rulemaking, not a ruling in this CPT case.',
           'The useful question today is specific: “Does my school currently authorize this exact training, for these dates and this employer, under its current instructions?” An answer to that question is more useful for next Monday’s internship than a prediction about the lawsuit’s eventual outcome.',
         ],
-        sources: [cptMotion, cptMemo],
+        sources: [cptCourtOrder, cptMotion, cptMemo],
         links: [
           {
             label: 'Read the separate Duration of Status court update',
@@ -374,7 +395,7 @@ export const octoberNewsArticles = [
         paragraphs: [
           'The following people are fictional and their cases illustrate questions to ask, not eligibility decisions or accounts of real customers. No example should be used to override your DSO’s instructions.',
           'Aisha’s engineering degree includes a co-op required for every student. She should gather the curriculum requirement, employer offer, dates, and school-requested documentation. That academic requirement may be relevant under the disputed guidance, but she still needs the school to evaluate all CPT conditions and issue authorization before starting. A mandatory co-op does not bypass the approval process.',
-          'Luis has an optional data-science internship and can earn course credit for it. This is the kind of distinction at the center of the complaint: the training may carry academic credit without being mandatory for every student in the degree. Luis should not tell the employer that the lawsuit has made him work-authorized. He should ask his DSO for a written decision and discuss a contingent start date.',
+          'Luis has an optional data-science internship and can earn course credit for it. This is the kind of training at the center of the case: it may carry academic credit without being mandatory for every student in the degree. After the November 17 order, his school may consider it again. Luis should not tell the employer that the court order has made him work-authorized. He should ask his DSO for a written decision and discuss a contingent start date.',
           'Hana already has a fall CPT authorization and wants to add a second employer or extend into winter. Her prior authorization does not automatically cover a new employer or period. She should confirm the scope of the existing I-20 authorization and whether her school requires a new review. A pending court request does not fill a gap between authorized dates.',
           'Each student should keep the academic question and the work-authorization question visible. Faculty may confirm an internship’s educational value; the DSO handles the CPT authorization process. A conversation with a professor or recruiter does not replace the required immigration documentation.',
         ],
@@ -383,7 +404,7 @@ export const octoberNewsArticles = [
       {
         heading: 'Why one university’s CPT pause is not every school’s policy',
         paragraphs: [
-          'MIT’s International Students Office announced a pause on certain new or pending requests involving experiences not required of all students in a degree program and said it would contact students already issued fall CPT authorization to discuss options. That is direct evidence of one institution’s response, not a nationwide rule that every internship was canceled.',
+          'In October, MIT’s International Students Office announced a pause on certain new or pending requests involving experiences not required of all students in a degree program. That was one institution’s response, not a nationwide rule. After the November 17 order, some schools resumed the requests they had paused. Check your own school’s current notice.',
           'Your school may have different degree structures, supporting documents, and current instructions. Ask whether its guidance affects pending requests, existing authorizations, extensions, or only certain types of training. Save the written reply and any replacement I-20; do not assume a general campus announcement resolves the facts of your own authorization.',
           'If you have already begun an internship and receive a concerning notice, promptly contact the DSO and, when appropriate, qualified immigration counsel. Explain your actual authorization dates and any employer or program changes. Avoid drawing a status conclusion from someone else’s experience on a forum.',
         ],
@@ -415,7 +436,7 @@ export const octoberNewsArticles = [
         paragraphs: [
           'Send a short request with the employer name, proposed duties, weekly hours, work location, dates, academic course or program requirement, and any existing authorization. Use the school’s secure process for personal documents. Do not upload private immigration records into a public legal-news discussion.',
           'Ask the DSO to distinguish the academic evidence it needs from the immigration authorization it can issue. If the request is paused, ask which condition is unresolved and whether the office has a written update students can share with employers. This makes the employer conversation practical without promising a court outcome.',
-          'If a court order appears, ask for a fresh school update before assuming that a prior pause ended. Save the official order or a link, the school’s interpretation, and the resulting decision for your request. TrackMyOPT can help organize your later OPT timeline and case milestones; it does not issue CPT authorization.',
+          'Now that a court order exists, ask for a fresh school update before assuming that a prior pause ended. Save a link to the order, the school’s interpretation, and the resulting decision for your request. TrackMyOPT can help organize your later OPT timeline and case milestones; it does not issue CPT authorization.',
           'Your next step should follow the document that governs your situation: current school instructions and valid authorization now, then any applicable court order and revised instructions later. Keeping those steps separate makes the news easier to understand and your internship plan easier to explain.',
         ],
         numbered: [
@@ -431,12 +452,12 @@ export const octoberNewsArticles = [
     checklist: [
       'Check your school’s current CPT notice and contact the DSO about your exact request.',
       'Gather the offer, academic requirement, dates, hours, and existing authorization.',
-      'Confirm authorization before starting or changing work; do not rely on the lawsuit filing.',
+      'Confirm authorization before starting or changing work; do not rely on the court order alone.',
       'Review cumulative full-time CPT with the DSO when planning post-completion OPT.',
-      'Recheck the case for actual orders and ask how any order applies to your school.',
+      'Ask how the November 17 order applies at your school, and check for later orders.',
     ],
     mistakes: [
-      'Reporting a requested injunction as a granted injunction.',
+      'Treating the November 17 order as a final ruling or as work authorization.',
       'Assuming course credit or a related job automatically authorizes CPT.',
       'Treating one university’s processing pause as every school’s policy.',
       'Assuming a prior CPT authorization covers new dates or a different employer.',
@@ -444,14 +465,14 @@ export const octoberNewsArticles = [
     ],
     faq: [
       {
-        question: 'Did the October 5 CPT lawsuit block SEVP’s guidance?',
+        question: 'Did the CPT lawsuit block SEVP’s guidance?',
         answer:
-          'The reviewed filings establish that the plaintiffs requested an injunction and stay. Filing that request does not itself block guidance. Check for an actual court order and your school’s current instructions.',
+          'Yes, for now. On November 17, 2026, the court stayed the August 12 and August 24 broadcast messages nationwide while the case continues. The order is interim and can be appealed, so check your school’s current instructions.',
       },
       {
-        question: 'Can I start CPT while the lawsuit is pending?',
+        question: 'Can I start CPT now that the guidance is paused?',
         answer:
-          'A lawsuit does not authorize employment. Obtain the required DSO authorization for your particular employer and training period before starting, and follow your school’s current instructions.',
+          'Only with DSO authorization. The court order does not authorize employment. Get the CPT authorization on your Form I-20 for your employer and dates before you start.',
       },
       {
         question: 'Does academic credit guarantee CPT approval?',
@@ -461,7 +482,7 @@ export const octoberNewsArticles = [
       {
         question: 'Is every university pausing CPT?',
         answer:
-          'This guide does not establish a pause at every school. MIT announced a pause in certain authorizations. Check your own school’s current policy and how it applies to your degree and request.',
+          'No. Some schools paused certain requests after the August guidance, and some resumed them after the November 17 order. Check your own school’s current policy and how it applies to your degree and request.',
       },
       {
         question: 'Does full-time CPT affect later OPT?',
@@ -475,6 +496,8 @@ export const octoberNewsArticles = [
       },
     ],
     sources: [
+      cptCourtOrder,
+      cptYaleUpdate,
       cptLawsuit,
       cptComplaint,
       cptMotion,
@@ -495,6 +518,6 @@ export const octoberNewsArticles = [
       },
     ],
     dataNote:
-      'Verified against the linked filings and institutional notices on October 11, 2026. Plaintiff arguments are identified as arguments; no granted CPT injunction is asserted. Aisha, Luis, and Hana are fictional teaching examples. No applicant data is used. The cover is AI-generated conceptual art.',
+      'Filings and school notices were checked on October 11, 2026. The November 17 order was read on December 18, 2026. Plaintiff arguments are identified as arguments. Aisha, Luis, and Hana are fictional teaching examples. No applicant data is used. The cover is AI-generated conceptual art.',
   }),
 ];

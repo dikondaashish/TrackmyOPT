@@ -38,7 +38,7 @@ test('static policy route uses the same court update and dates as the article re
     waitUntil: 'domcontentloaded',
   });
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'F-1 Duration of Status Rule Paused: What OPT Students Should Do Now'
+    'F-1 Duration of Status Rule Vacated: What OPT Students Should Do Now'
   );
   const schemas = await page
     .locator('script[type="application/ld+json"]')
@@ -48,7 +48,7 @@ test('static policy route uses the same court update and dates as the article re
     .find((value) => value['@type'] === 'BlogPosting');
   expect(article).toMatchObject({
     datePublished: '2026-09-15',
-    dateModified: '2026-10-11',
+    dateModified: '2026-12-18',
   });
 });
 

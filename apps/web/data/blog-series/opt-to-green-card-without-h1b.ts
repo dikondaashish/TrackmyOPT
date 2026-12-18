@@ -234,7 +234,7 @@ export const optToGreenCardWithoutH1b: ResearchArticle = defineArticle({
           ['I-485 filed and pending', 'Period of authorized stay (not a lawful status by itself)','Yes, once the (c)(9) EAD is approved, or on a still-valid OPT EAD'],
         ],
       },
-      note: 'After OPT ends, F-1 students generally have a 60-day grace period to leave, change status or start a new program. A September 14, 2026 federal court order postponed the DHS fixed-admission-period rule, and USCIS says it is applying the previous rules.',
+      note: 'After OPT ends, F-1 students generally have a 60-day grace period to leave, change status or start a new program. A federal court vacated the DHS fixed-admission-period rule on November 16, 2026, so these rules still apply.',
       links: [
         { label: '60-day grace period for F-1 students', href: '/blog/60-day-grace-period-f1-students' },
         { label: 'I-485 green card status tracking', href: '/blog/i-485-green-card-status-tracking' },

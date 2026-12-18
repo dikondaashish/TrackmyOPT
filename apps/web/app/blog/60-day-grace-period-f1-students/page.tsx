@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 const GRACE_PERIOD_FAQS = [
     {
         question: "How long is the OPT grace period?",
-        answer: "Generally 60 days. Under 8 CFR 214.2(f)(5)(iv), an F-1 student who completes a program and any authorized practical training gets 60 days to prepare to depart or to transfer. Study in the States says you may also apply to change status during this time if you are eligible. A DHS rule published in July 2026 that would cut this to 30 days was postponed by a federal court on September 14, 2026, and USCIS says it is proceeding under the previous rules.",
+        answer: "Generally 60 days. Under 8 CFR 214.2(f)(5)(iv), an F-1 student who completes a program and any authorized practical training gets 60 days to prepare to depart or to transfer. Study in the States says you may also apply to change status during this time if you are eligible. A DHS rule published in July 2026 that would have cut this to 30 days was vacated by a federal court on November 16, 2026, so it never took effect.",
     },
     {
         question: "Is there a grace period after graduation if I apply for OPT?",
@@ -55,7 +55,7 @@ const GRACE_PERIOD_FAQS = [
 export default function GracePeriodPage() {
     return (
         <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-            <BlogPostSchema title={metadata.title as string} description={metadata.description as string} publishedDate="2026-01-11" modifiedDate="2026-11-08" author="Vinay Kumar" canonicalUrl={metadata.alternates?.canonical as string} faqItems={GRACE_PERIOD_FAQS} />
+            <BlogPostSchema title={metadata.title as string} description={metadata.description as string} publishedDate="2026-01-11" modifiedDate="2026-12-18" author="Vinay Kumar" canonicalUrl={metadata.alternates?.canonical as string} faqItems={GRACE_PERIOD_FAQS} />
             <header className="mb-10 text-center">
                 <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white leading-tight mb-6">The OPT Grace Period: 60 Days After Graduation or After OPT Ends</h1>
                 <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">You graduated, your OPT is ending, or your OPT application is still pending. Here is how the F-1 60-day grace period works in each case.</p>
@@ -63,7 +63,7 @@ export default function GracePeriodPage() {
                     <span>Visa Rules · Grace Period</span>
                     <span>•</span>
                     <span className="flex items-center gap-1"><Clock className="w-4 h-4" /> 7 min read</span>
-                    <span>•</span><span>Updated November 8, 2026</span>
+                    <span>•</span><span>Updated December 18, 2026</span>
                 </div>
             </header>
             <div className="relative w-full h-[400px] md:h-[500px] rounded-xl overflow-hidden mb-12 border border-border shadow-card">
@@ -79,7 +79,7 @@ export default function GracePeriodPage() {
 
             <div className="bg-amber-50 dark:bg-amber-950 border-l-4 border-l-amber-500 p-5 rounded-r-xl mb-10">
                 <p className="text-amber-900 dark:text-amber-100 text-sm mb-0">
-                    <strong>Status check (November 8, 2026):</strong> DHS published a rule that would replace this 60-day period with 30 days. On September 14, 2026, a federal court postponed that rule. <a href="https://www.uscis.gov/i-539" target="_blank" rel="noopener noreferrer" className="underline">USCIS says</a> it will proceed under the previous regulations until the order changes. The rule could take effect if the order is lifted, so confirm with your DSO before you act. See our <Link href="/blog/september-2026-f1-fixed-admission-rule-opt" className="underline font-semibold">Duration of Status court update</Link>.
+                    <strong>Status check (December 18, 2026):</strong> DHS published a rule that would have replaced this 60-day period with 30 days. A federal court vacated that rule on November 16, 2026, so it never took effect and the 60-day period still applies. <a href="https://www.uscis.gov/i-539" target="_blank" rel="noopener noreferrer" className="underline">USCIS says</a> DHS disagrees with the order and is considering next steps. An appeal could change this, so confirm with your DSO before you act. See our <Link href="/blog/september-2026-f1-fixed-admission-rule-opt" className="underline font-semibold">Duration of Status court update</Link>.
                 </p>
             </div>
 

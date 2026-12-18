@@ -48,7 +48,7 @@ const src = {
   },
   cfr2142: {
     label:
-      '8 CFR 214.2(f)(10) and (f)(11): practical training and the OPT application process (current eCFR text includes the postponed 30-day change, which USCIS is not applying)',
+      '8 CFR 214.2(f)(10) and (f)(11): practical training and the OPT application process (some online copies may still show the 30-day change from the 2026 rule a court vacated on November 16, 2026)',
     publisher: 'eCFR',
     url: 'https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-214/section-214.2',
   },
@@ -249,7 +249,7 @@ export const optApprovalDenialRate: ResearchArticle = defineArticle({
       bullets: [
         'The rate is not your personal chance of approval. It mixes strong and weak filings from different months.',
         'The file has no reason field, so no one can rank denial reasons from this data.',
-        'The data stops at June 30, 2026. A DHS rule that would shorten the post-completion filing window was postponed by a court on September 14, 2026, and USCIS says it is still following the previous rules.',
+        'The data stops at June 30, 2026. A DHS rule that would have shortened the post-completion filing window was vacated by a court on November 16, 2026, so the previous rules still apply.',
       ],
       sources: [src.fy26q3, src.i765Page],
     },
@@ -258,7 +258,7 @@ export const optApprovalDenialRate: ResearchArticle = defineArticle({
       paragraphs: [
         'USCIS does not publish how often each reason appears. The regulation does require USCIS to explain a denial in writing. The reasons below come from the OPT rules and the Form I-765 instructions. They are grounds that can lead to a denial, not a ranked list.',
         'Post-completion OPT has a strict filing window. You can generally file up to 90 days before and no later than 60 days after your program end date. You must also file within 30 days of the date your DSO entered the OPT recommendation in SEVIS. The I-765 instructions say USCIS will deny a request filed after that 30-day period.',
-        'A July 2026 DHS rule would cut the program-end limit from 60 days to 30 days. On September 14, 2026, a federal court postponed that rule. USCIS says it is following the previous rules for now. The eCFR website already shows the 30-day text, but USCIS is not applying it while the court order stands. Check with your DSO before relying on either window.',
+        'A July 2026 DHS rule would have cut the program-end limit from 60 days to 30 days. A federal court vacated that rule on November 16, 2026, so the 60-day limit still applies. Some online copies of the regulations may still show the 30-day text. DHS can still appeal, so check with your DSO before you file.',
         'Eligibility gaps can also lead to a denial. Practical training generally requires one full academic year of full-time enrollment. You get 12 months of OPT per education level. Students who used one year or more of full-time CPT are not eligible for post-completion OPT.',
         'For the STEM extension, the degree must be on the STEM Designated Degree Program List, and the employer must be enrolled in E-Verify. A completed Form I-983 must go to the DSO before the recommendation. You must file within 60 days of the DSO recommendation.',
         'Process failures matter too. If you do not answer an RFE or a NOID by the deadline, USCIS may deny the case as abandoned, on the record, or both. Missing a biometrics appointment generally leads to a denial as abandoned, unless USCIS accepted a rescheduling request in time. Evidence that does not show you were eligible when you filed also leads to a denial.',
@@ -269,7 +269,7 @@ export const optApprovalDenialRate: ResearchArticle = defineArticle({
         columns: ['Ground', 'Applies to', 'Where it is written'],
         rows: [
           ['Filed more than 30 days after the DSO recommendation in SEVIS', 'Post-completion OPT', 'Form I-765 instructions; 8 CFR 214.2(f)(11)(i)(B)'],
-          ['Filed more than 60 days after the program end date', 'Post-completion OPT', 'USCIS I-765 page; 8 CFR 214.2(f)(11)(i)(B)(2) as applied before the postponed 2026 rule'],
+          ['Filed more than 60 days after the program end date', 'Post-completion OPT', 'USCIS I-765 page; 8 CFR 214.2(f)(11)(i)(B)(2) as it stands without the vacated 2026 rule'],
           ['Filed more than 60 days after the DSO recommendation', 'STEM OPT', 'Form I-765 instructions; 8 CFR 214.2(f)(11)(i)(C)'],
           ['No full academic year of full-time enrollment', 'Pre- and post-completion OPT', '8 CFR 214.2(f)(10)'],
           ['12 months of OPT already used at the same education level', 'Pre- and post-completion OPT', '8 CFR 214.2(f)(10)'],
@@ -346,7 +346,7 @@ export const optApprovalDenialRate: ResearchArticle = defineArticle({
   mistakes: [
     'Reading a 97% approval rate as a guarantee for your own case.',
     'Counting from the I-20 signature date instead of the date the DSO entered the recommendation in SEVIS.',
-    'Assuming a news headline about the 30-day rule is in force. USCIS says a court postponed it on September 14, 2026, so confirm your window with your DSO.',
+    'Assuming a news headline about the 30-day rule is in force. A court vacated it on November 16, 2026, so confirm your window with your DSO.',
     'Treating a rejected filing as a denial, or a denial as something you can appeal.',
   ],
   faq: [

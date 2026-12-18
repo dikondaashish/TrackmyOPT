@@ -120,7 +120,7 @@ export const optDeniedAfterGrace: ResearchArticle = defineArticle({
   imageCaption:
     'The status clock after an OPT denial. Generated from the USCIS Policy Manual and the Form I-290B pages.',
   statusNote:
-    'A federal court postponed the DHS "fixed time period of admission" rule on September 14, 2026. USCIS says it is proceeding under the previous rules, which this guide describes. If the court order is lifted, these rules may change.',
+    'A federal court vacated the DHS "fixed time period of admission" rule on November 16, 2026, so it never took effect. This guide describes the rules that remain in force. DHS can still appeal, so these rules may change.',
   directAnswer:
     'The USCIS Policy Manual says that if post-completion OPT is denied, F-1 status ends 60 days after the program end date or 60 days after the denial date, whichever is later. If the denial says you failed to maintain F-1 status, you must leave right away. There is no appeal for an OPT denial. You can file a motion to reopen or reconsider on Form I-290B, generally within 30 days of the decision, or 33 days if it was mailed. Your options are to depart, start a new program with a new I-20, change to another status, refile if you are still inside the filing window, or file a motion. Talk to your DSO and an immigration attorney before you choose.',
   keyTakeaways: [
@@ -134,9 +134,9 @@ export const optDeniedAfterGrace: ResearchArticle = defineArticle({
     {
       heading: 'Which rules apply right now',
       paragraphs: [
-        'In July 2026, DHS published a rule that would replace duration of status for F-1 students with a fixed admission period. It would also shorten some deadlines.',
-        'On September 14, 2026, a federal court in Massachusetts postponed that rule. USCIS says on its Form I-765 page that it will proceed under the previous regulatory provisions until the court says otherwise.',
-        'This guide describes those previous rules. They include duration of status, the 60-day F-1 grace period and the 60-days-after-program-end window to file for post-completion OPT. Some online copies of the regulations already show the postponed text, so check the date and source of anything you read.',
+        'In July 2026, DHS published a rule that would have replaced duration of status for F-1 students with a fixed admission period. It would also have shortened some deadlines.',
+        'A federal court in Massachusetts postponed that rule on September 14, 2026 and vacated it on November 16, 2026. USCIS says on its Form I-765 page that it still accepts the earlier form edition and that DHS is considering next steps.',
+        'This guide describes those previous rules. They include duration of status, the 60-day F-1 grace period and the 60-days-after-program-end window to file for post-completion OPT. Some online copies of the regulations may still show the vacated text, so check the date and source of anything you read.',
       ],
       sources: [src.i765, src.pmCh5],
     },
@@ -272,7 +272,7 @@ export const optDeniedAfterGrace: ResearchArticle = defineArticle({
     'Waiting for a motion decision without a backup plan, even though the motion does not pause the denial.',
     'Missing the 30-day motion deadline while waiting to hear from the school.',
     'Leaving the United States during the grace period and expecting to return on it. SEVP says you may not depart and return during the grace period.',
-    'Relying on online regulation text that shows the postponed 30-day rules.',
+    'Relying on online regulation text that shows the vacated 30-day rules.',
   ],
   faq: [
     {

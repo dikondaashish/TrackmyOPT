@@ -91,8 +91,8 @@ export const optStartDateGuide: ResearchArticle = defineArticle({
     {
       heading: 'The rules USCIS is applying now',
       paragraphs: [
-        'DHS published a final rule on a "fixed time period of admission" for F-1 students in July 2026. On September 14, 2026, a federal court postponed its effective date. USCIS says it will proceed under the previous regulatory provisions until further order of the court.',
-        'This guide uses those previous rules. They include the 60-day limits after the program end date. The current eCFR text already shows the postponed rule with shorter 30-day limits. Do not rely on those numbers while the postponement is in place. Check the USCIS Form I-765 page and your DSO before you file.',
+        'DHS published a final rule on a "fixed time period of admission" for F-1 students in July 2026. A federal court vacated that rule on November 16, 2026, so it never took effect. USCIS still accepts the earlier Form I-765 edition.',
+        'This guide uses those previous rules. They include the 60-day limits after the program end date. Some online copies of the regulations may still show the vacated rule with shorter 30-day limits. Do not rely on those numbers. DHS can still appeal, so check the USCIS Form I-765 page and your DSO before you file.',
       ],
       sources: [src.i765, src.cfr2142],
     },
@@ -227,7 +227,7 @@ export const optStartDateGuide: ResearchArticle = defineArticle({
     'Do not start work until the start date on your EAD.',
   ],
   mistakes: [
-    'Using the 30-day limits shown in the current eCFR text while the rule is postponed.',
+    'Using the 30-day limits from the vacated 2026 rule.',
     'Filing more than 30 days after the DSO recommendation.',
     'Assuming OPT starts on the requested date even when approval comes later.',
     'Starting work on the offer date before the EAD start date.',

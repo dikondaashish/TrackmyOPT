@@ -73,10 +73,10 @@ describe('search-intent publishing contracts', () => {
       editorialRefreshes.find((article) =>
         article.slug.includes('spring-graduates')
       )?.statusNote
-    ).toContain('postponed');
+    ).toContain('vacated');
     expect(
       researchArticleBySlug.get('september-2026-f1-fixed-admission-rule-opt')
         ?.directAnswer
-    ).toContain('did not take effect');
+    ).toContain('vacated it in full on November 16, 2026');
   });
 });
