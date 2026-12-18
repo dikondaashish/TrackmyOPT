@@ -59,7 +59,7 @@ const src = {
     url: 'https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-214/section-214.2',
   },
   uscisI765Alert: {
-    label: 'Form I-765 page: court order postponing the fixed-admission rule',
+    label: 'Form I-765 page: court order vacating the fixed-admission rule',
     publisher: 'USCIS',
     url: 'https://www.uscis.gov/i-765',
   },
@@ -189,7 +189,7 @@ export const h1bOrStemOptCandidates: ResearchArticle = defineArticle({
         'Often, yes, if your degree qualifies. You can apply for the STEM OPT extension while you are in a valid period of post-completion OPT. The degree must be on the DHS STEM Designated Degree Program List and come from an accredited U.S. school.',
         'A non-STEM degree does not qualify on its own. The extension can be based on an earlier STEM degree, with conditions. That degree must have been conferred by an accredited, SEVP-certified U.S. school within the 10 years before your DSO recommends the extension, and must be on the current STEM list.',
         'Timing matters. You can file up to 90 days before your current OPT EAD expires, and within 60 days of your DSO\'s recommendation. You must apply while your post-completion OPT is still valid, not during the 60-day grace period after it ends.',
-        'You may see articles saying STEM OPT applicants now also need an extension of stay and get only a 30-day grace period. Those changes come from a DHS rule that a federal court postponed on September 14, 2026. USCIS says it is applying the previous rules until the court says otherwise, so no extension of stay is needed today. Check the current status with your DSO before you file.',
+        'You may see articles saying STEM OPT applicants now also need an extension of stay and get only a 30-day grace period. Those changes come from a DHS rule that a federal court vacated on November 16, 2026. The rule never took effect, so no extension of stay is needed today. DHS can still appeal, so check the current status with your DSO before you file.',
         'Recruiters use the phrase differently. Some mean "already on STEM OPT." Others mean "eligible for STEM OPT." If you are on initial OPT with a qualifying degree, say so plainly and ask whether that fits.',
       ],
       numbered: [

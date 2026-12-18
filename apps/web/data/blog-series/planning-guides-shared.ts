@@ -77,6 +77,11 @@ export const planningSources = {
     publisher: 'Federal Register / GPO',
     url: 'https://www.govinfo.gov/content/pkg/FR-2026-03-27/html/2026-06017.htm',
   },
+  wageFinalRule: {
+    label: 'Final rule on prevailing wage levels, 91 FR 82032 (December 11, 2026)',
+    publisher: 'Federal Register',
+    url: 'https://www.federalregister.gov/documents/2026/12/11/2026-25225/improving-wage-protections-for-the-temporary-and-permanent-employment-of-certain-foreign-nationals',
+  },
   fragomenWage: {
     label: 'DOL Final Rule on Prevailing Wages Now Under OMB Review (November 9, 2026)',
     publisher: 'Fragomen',

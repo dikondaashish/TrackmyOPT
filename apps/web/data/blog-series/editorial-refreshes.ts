@@ -12,6 +12,16 @@ export const fixedAdmissionLitigation = {
   publisher: 'Presidents’ Alliance (plaintiff)',
   url: 'https://www.presidentsalliance.org/duration-of-status-litigation/',
 };
+export const fixedAdmissionVacatur = {
+  label: 'November 16, 2026 order vacating the D/S final rule',
+  publisher: 'U.S. District Court for the District of Massachusetts',
+  url: 'https://www.presidentsalliance.org/wp-content/uploads/2026/11/2026-11-16-District-Judge-dckt-73_0.pdf',
+};
+export const uscisVacaturAlert = {
+  label: 'Form I-765 page alert on the November 16 vacatur',
+  publisher: 'USCIS',
+  url: 'https://www.uscis.gov/i-765',
+};
 const optRule = {
   label:
     'Pre-rule OPT filing requirements (8 CFR 214.2(f), September 14, 2026)',
@@ -422,10 +432,10 @@ export const editorialRefreshes: ResearchArticle[] = [
     ],
     readTime: '6 min read',
     publishedDate: '2026-05-29',
-    modifiedDate: '2026-10-11',
+    modifiedDate: '2026-12-18',
     showContents: true,
     statusNote:
-      'Checked October 11, 2026: the September 14 court order postponed the fixed-admission rule, and the plaintiffs’ current litigation page reports that it remains blocked nationwide. The examples below use the pre-rule 60-day post-program filing window. Current codified text can show the postponed 30-day change; confirm the latest court and DSO guidance before filing.',
+      'Checked December 18, 2026: a federal court vacated the fixed-admission rule on November 16, 2026, so it never took effect. The examples below use the 60-day post-program filing window that remains in force. Some online copies of the regulations may still show the vacated 30-day text. DHS can still appeal, so confirm with your DSO before filing.',
     image: '/blog/spring-graduates-opt-application-timing-2026.png',
     imageAlt:
       'Illustration of a graduate planning an OPT application calendar.',

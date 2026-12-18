@@ -157,7 +157,7 @@ export default function H1BCapClosedPage() {
 
                 <h2>Track Your Deadlines Carefully</h2>
                 <p>
-                    With the H-1B door closed for this year, managing your remaining OPT days is more critical than ever. Under the new <Link href="/blog/september-2026-f1-fixed-admission-rule-opt">2026 fixed-admission rules</Link>, the grace period and filing steps can depend on whether you remain in the D/S transition or receive a date-specific I-94.
+                    With the H-1B door closed for this year, managing your remaining OPT days is more critical than ever. The DHS fixed-admission rule was <Link href="/blog/september-2026-f1-fixed-admission-rule-opt">vacated by a court on November 16, 2026</Link>, so the 60-day grace period and Duration of Status still apply.
                 </p>
 
                 <BlogProductCTA variant="sponsors" sourcePage="/blog/h1b-fy2027-cap-closed-no-second-lottery" placement="bottom" />

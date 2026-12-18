@@ -8,16 +8,16 @@ import { AuthorBio } from "@/components/blog/AuthorBio";
 import { BlogProductCTA } from "@/components/blog/BlogProductCTA";
 
 const PAGE_TITLE = "CPT Rules 2026: F-1 Eligibility, Limits and Risks";
-const PAGE_DESCRIPTION = "CPT rules for F-1 students in 2026: eligibility, the full-time CPT limit for OPT, SEVP's August guidance, the October lawsuit, and Day 1 CPT risks.";
+const PAGE_DESCRIPTION = "CPT rules for F-1 students in 2026: eligibility, the full-time CPT limit for OPT, SEVP's August guidance, the November court order that paused it, and Day 1 CPT risks.";
 
 const CPT_FAQS = [
     { question: "What is CPT and who is eligible?", answer: "Curricular Practical Training (CPT) is F-1 work authorization for training that is an integral part of an established curriculum, such as a required internship, co-op, or practicum. You generally must be enrolled full-time for one full academic year first. The regulation makes an exception for graduate programs that require immediate participation." },
     { question: "Does using CPT affect my OPT eligibility?", answer: "Part-time CPT (20 hours a week or less) does not trigger the OPT bar. Under 8 CFR 214.2(f)(10)(i), students who have received one year or more of full-time CPT are ineligible for post-completion OPT. Ask your DSO to review your exact CPT history." },
-    { question: "What changed for CPT in 2026?", answer: "SEVP issued broadcast messages on August 12 and August 24, 2026. They told schools that CPT must be integral to the curriculum and required for all students in that curriculum, and said SEVP is increasing its scrutiny of CPT approvals. Some schools paused certain CPT requests in response." },
-    { question: "Did the October 2026 CPT lawsuit block SEVP's guidance?", answer: "Four higher-education organizations sued on October 5, 2026, and asked the court for a preliminary injunction and stay. A request is not a ruling. The government filed its opposition on October 28, and a hearing on the motion was scheduled for November 6, 2026. As of November 8, 2026, we found no ruling on the motion. Check for a decision before relying on headlines, and follow your school's current instructions." },
+    { question: "What changed for CPT in 2026?", answer: "SEVP issued broadcast messages on August 12 and August 24, 2026. They told schools that CPT must be integral to the curriculum and required for all students in that curriculum, and said SEVP is increasing its scrutiny of CPT approvals. Some schools paused certain CPT requests in response. A federal court paused that guidance on November 17, 2026." },
+    { question: "Did the CPT lawsuit block SEVP's guidance?", answer: "Yes, for now. On November 17, 2026, a federal court in Massachusetts stayed SEVP's August 12 and August 24 broadcast messages nationwide while the case continues. It also issued a preliminary injunction for the plaintiff associations and their member schools. The order is interim and the government can appeal. It does not authorize work, so follow your school's current instructions." },
     { question: "What is Day 1 CPT and is it risky?", answer: "Day 1 CPT usually describes graduate programs that authorize CPT from the first term, relying on the regulation's exception for programs that require immediate participation. It can be lawful, but SEVP's 2026 guidance increased scrutiny of CPT approvals, and later applications such as a change of status generally depend on having maintained status." },
     { question: "Can I do CPT and OPT at the same time?", answer: "CPT is for training before your program end date on the Form I-20. Post-completion OPT is used after you complete your program. Pre-completion OPT has its own rules, so ask your DSO before combining authorizations." },
-    { question: "How long does CPT authorization take?", answer: "CPT is authorized by your DSO, not USCIS, so timing depends on your school. Some schools paused certain requests after SEVP's August 2026 guidance. Ask early, and do not start work until your updated Form I-20 shows the CPT authorization." },
+    { question: "How long does CPT authorization take?", answer: "CPT is authorized by your DSO, not USCIS, so timing depends on your school. Some schools paused certain requests after SEVP's August 2026 guidance, and some resumed them after the November 17 court order. Ask early, and do not start work until your updated Form I-20 shows the CPT authorization." },
 ] as const;
 
 export const metadata: Metadata = {
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     keywords: ["CPT rules 2026", "curricular practical training", "F-1 CPT", "CPT lawsuit 2026", "SEVP CPT guidance", "Day 1 CPT", "CPT vs OPT", "CPT eligibility", "full time CPT OPT impact"],
     openGraph: {
         title: "CPT Rules 2026: F-1 Eligibility, Limits and Risks | TrackMyOPT",
-        description: "CPT rules for F-1 students in 2026: eligibility, the full-time CPT limit for OPT, SEVP's August guidance, the October lawsuit, and Day 1 CPT risks.",
+        description: "CPT rules for F-1 students in 2026: eligibility, the full-time CPT limit for OPT, SEVP's August guidance, the November court order that paused it, and Day 1 CPT risks.",
         url: "https://www.trackmyopt.com/blog/cpt-complete-guide",
         type: "article",
         publishedTime: "2026-07-11T00:00:00.000Z",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     twitter: {
         card: "summary_large_image",
         title: "CPT Rules 2026: F-1 Eligibility, Limits and Risks | TrackMyOPT",
-        description: "CPT rules for F-1 students in 2026: eligibility, the full-time CPT limit for OPT, SEVP's August guidance, the October lawsuit, and Day 1 CPT risks.",
+        description: "CPT rules for F-1 students in 2026: eligibility, the full-time CPT limit for OPT, SEVP's August guidance, the November court order that paused it, and Day 1 CPT risks.",
         images: ["/blog/cpt-complete-guide.png"],
     },
 };
@@ -64,7 +64,7 @@ export default function CPTCompleteGuide() {
                 title={PAGE_TITLE}
                 description={PAGE_DESCRIPTION}
                 publishedDate="2026-02-02"
-                modifiedDate="2026-11-08"
+                modifiedDate="2026-12-18"
                 author="Vinay Kumar"
                 canonicalUrl="https://www.trackmyopt.com/blog/cpt-complete-guide"
                 faqItems={[...CPT_FAQS]}
@@ -93,12 +93,12 @@ export default function CPTCompleteGuide() {
                     CPT Rules 2026: Eligibility, Application and Risks for F-1 Students
                 </h1>
                 <p className="text-xl text-gray-600 dark:text-gray-300 leading-relaxed">
-                    Curricular Practical Training (CPT) lets F-1 students do required internships, co-ops, and practicums while still enrolled. The rules got stricter in practice in 2026. This guide covers eligibility, the full-time CPT limit for OPT, SEVP&apos;s August guidance, the October lawsuit, and Day 1 CPT risks.
+                    Curricular Practical Training (CPT) lets F-1 students do required internships, co-ops, and practicums while still enrolled. The rules got stricter in practice in 2026. This guide covers eligibility, the full-time CPT limit for OPT, SEVP&apos;s August guidance, the November court order that paused it, and Day 1 CPT risks.
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
                     <span>Published: February 2, 2026</span>
                     <span>•</span>
-                    <span>Updated: November 8, 2026</span>
+                    <span>Updated: December 18, 2026</span>
                     <span>•</span>
                     <span>Written by Vinay Kumar</span>
                 </div>
@@ -118,7 +118,7 @@ export default function CPTCompleteGuide() {
             <div className="border rounded-xl p-6 mb-10 border-primary-muted bg-primary-soft">
                 <p className="text-sm font-semibold text-blue-600 dark:text-blue-400 mb-2">TL;DR / Quick Answer</p>
                 <p className="text-lg text-gray-800 dark:text-gray-200 leading-relaxed font-medium">
-                    <strong>CPT is work authorization for F-1 students to do internships, co-ops, or practicums that are an integral part of an established curriculum.</strong> You generally need one full academic year of full-time enrollment first, unless your graduate program requires immediate participation. Part-time CPT does not trigger the OPT bar, but one year or more of full-time CPT makes you ineligible for post-completion OPT. In August 2026, SEVP told schools that CPT must be required for all students in the curriculum. Universities sued over that guidance on October 5, 2026. The lawsuit itself does not authorize work.
+                    <strong>CPT is work authorization for F-1 students to do internships, co-ops, or practicums that are an integral part of an established curriculum.</strong> You generally need one full academic year of full-time enrollment first, unless your graduate program requires immediate participation. Part-time CPT does not trigger the OPT bar, but one year or more of full-time CPT makes you ineligible for post-completion OPT. In August 2026, SEVP told schools that CPT must be required for all students in the curriculum. Universities sued over that guidance, and a federal court paused it on November 17, 2026 while the case continues. The court order does not authorize work by itself.
                 </p>
             </div>
 
@@ -221,7 +221,7 @@ export default function CPTCompleteGuide() {
                         2026 Update: SEVP Guidance, Lawsuit and Scrutiny
                     </h2>
                     <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
-                        The CPT regulation itself did not change in 2026. What changed is how SEVP says schools must apply it. Here is what happened, in order.
+                        The CPT regulation itself did not change in 2026. What changed is how SEVP said schools must apply it, and a court paused that guidance on November 17, 2026. Here is what happened, in order.
                     </p>
                     <div className="overflow-x-auto my-6 surface-card [&>table]:border-hidden [&>table]:my-0">
                         <table className="w-full border-collapse text-sm">
@@ -241,7 +241,8 @@ export default function CPTCompleteGuide() {
                                     ["October 28, 2026", "The government filed its opposition to the motion, after the court extended its deadline to that date."],
                                     ["November 4, 2026", "The plaintiffs filed a reply brief supporting the motion."],
                                     ["November 6, 2026", "The hearing on the preliminary injunction and stay was scheduled for this date."],
-                                    ["November 8, 2026", "We found no ruling on the motion. A decision may come soon, so check for one before relying on news headlines."],
+                                    ["November 17, 2026", "Judge Kobick stayed both August broadcast messages nationwide while the case continues. She also issued a preliminary injunction that protects the plaintiff associations, their member schools, and those schools' students."],
+                                    ["After November 17", "Some schools, including Yale, went back to their earlier CPT standard and again consider elective internships taken for academic credit. The lawsuit continues."],
                                 ].map(([date, event], i) => (
                                     <tr key={date} className={i % 2 === 1 ? "bg-surface" : ""}>
                                         <td className="p-3 border border-border text-gray-700 dark:text-gray-300 font-medium whitespace-nowrap">{date}</td>
@@ -253,10 +254,10 @@ export default function CPTCompleteGuide() {
                     </div>
                     <h3 className="text-2xl font-bold text-gray-900 dark:text-white mt-8 mb-3">What the lawsuit does and does not do</h3>
                     <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
-                        The complaint argues that the August messages unlawfully changed how CPT eligibility is interpreted. The central dispute is elective internships taken for academic credit. Those are the plaintiffs&apos; arguments, not findings by the court. A motion asks the court to act. Filing it does not pause the guidance, approve new CPT, or restart a paused school process.
+                        The complaint argues that the August messages unlawfully changed how CPT eligibility is interpreted. The central dispute is elective internships taken for academic credit. On November 17, 2026, the court paused the August messages while the case continues. The order is interim, not a final ruling, and the government can appeal. It does not approve new CPT or restart a paused school process by itself. Each school decides how it applies the order.
                     </p>
                     <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
-                        Schools responded in different ways. For example, MIT&apos;s International Students Office announced a pause on certain requests for training not required of all students in a degree program. One school&apos;s pause is not a nationwide rule. Ask your own DSO how the guidance applies to your program and request.
+                        Schools responded in different ways. For example, MIT&apos;s International Students Office announced a pause on certain requests for training not required of all students in a degree program. One school&apos;s pause is not a nationwide rule, and some schools resumed those requests after the court order. Ask your own DSO what applies to your program and request.
                     </p>
                     <h3 className="text-2xl font-bold text-gray-900 dark:text-white mt-8 mb-3">Enforcement scrutiny</h3>
                     <ul className="text-gray-700 dark:text-gray-300 space-y-2 mb-4">
@@ -266,11 +267,11 @@ export default function CPTCompleteGuide() {
                     </ul>
                     <div className="p-5 rounded-xl border mt-6 border-primary-muted bg-primary-soft">
                         <p className="text-blue-900 dark:text-blue-100 text-sm">
-                            <strong>Fictional example:</strong> Arjun is a master&apos;s student with an optional summer internship that would earn course credit. His school paused requests like his after the August guidance. He reads about the lawsuit and wants to start anyway. He should not. The lawsuit is not work authorization. Arjun asks his DSO for a written answer, tells the employer his start date depends on authorization, and asks whether pre-completion OPT could fit instead.
+                            <strong>Fictional example:</strong> Arjun is a master&apos;s student with an optional summer internship that would earn course credit. His school paused requests like his after the August guidance. He reads that a court paused the guidance and wants to start right away. He should not. The court order is not work authorization. Arjun asks his DSO for a written answer, tells the employer his start date depends on authorization, and asks whether pre-completion OPT could fit instead.
                         </p>
                     </div>
                     <p className="text-gray-700 dark:text-gray-300 leading-relaxed mt-4">
-                        Read the full breakdown in <Link href="/blog/cpt-lawsuit-october-2026-internship-rules" className="text-blue-600 dark:text-blue-400 underline">CPT Lawsuit October 2026: What F-1 Students Should Do About Internships</Link>. For the wider compliance picture, see <Link href="/blog/opt-cpt-enforcement-scrutiny-2026" className="text-blue-600 dark:text-blue-400 underline">Increased Scrutiny on OPT and CPT in 2026</Link>.
+                        Read the full breakdown in <Link href="/blog/cpt-lawsuit-october-2026-internship-rules" className="text-blue-600 dark:text-blue-400 underline">CPT Lawsuit Update: Court Pauses SEVP&apos;s August 2026 Internship Guidance</Link>. For the wider compliance picture, see <Link href="/blog/opt-cpt-enforcement-scrutiny-2026" className="text-blue-600 dark:text-blue-400 underline">Increased Scrutiny on OPT and CPT in 2026</Link>.
                     </p>
                 </section>
 
@@ -287,7 +288,7 @@ export default function CPTCompleteGuide() {
                             { title: "Valid F-1 Status", desc: "You must be in valid F-1 student status with an active SEVIS record. Any status violations disqualify you." },
                             { title: "One Academic Year of Full-Time Study", desc: "You generally must have been lawfully enrolled full-time for one full academic year at an SEVP-certified school. The regulation makes an exception for graduate studies that require immediate participation in CPT." },
                             { title: "Job Offer in Hand", desc: "You must secure the training opportunity before CPT can be authorized. Your DSO records the employer, location, dates, and whether the training is full-time or part-time. SEVP also expects a cooperative agreement or letter from the employer." },
-                            { title: "Integral to Curriculum", desc: "The training must be an integral part of an established curriculum. Since SEVP's August 2026 guidance, that generally means practical training required of all students in your program. Elective internships for credit are the main point disputed in the October lawsuit." },
+                            { title: "Integral to Curriculum", desc: "The training must be an integral part of an established curriculum. SEVP's August 2026 guidance said that means practical training required of all students in your program. A court paused that guidance on November 17, 2026, so ask your DSO whether your school again accepts elective internships taken for credit." },
                             { title: "Registered for Relevant Course", desc: "Most schools require you to be simultaneously enrolled in the internship/co-op course that corresponds to your CPT. Check with your international office." },
                         ].map((req, i) => (
                             <div key={i} className="border flex items-start gap-3 p-4 rounded-xl border-border bg-card shadow-card">
@@ -610,7 +611,7 @@ export default function CPTCompleteGuide() {
                         Sources
                     </h2>
                     <p className="text-gray-700 dark:text-gray-300 text-sm mb-3">
-                        Checked November 8, 2026. Your school&apos;s DSO authorizes CPT, and USCIS is the official record for OPT. TrackMyOPT is a tracker, not legal advice.
+                        Checked December 18, 2026. Your school&apos;s DSO authorizes CPT, and USCIS is the official record for OPT. TrackMyOPT is a tracker, not legal advice.
                     </p>
                     <ul className="text-sm space-y-1">
                         <li><a href="https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-214/subpart-A/section-214.2" target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 hover:underline">8 CFR 214.2(f)(10): practical training regulations</a></li>
@@ -618,6 +619,7 @@ export default function CPTCompleteGuide() {
                         <li><a href="https://www.ice.gov/doclib/sevis/pdf/bcm260801.pdf" target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 hover:underline">SEVP Broadcast Message 2608-01 (August 12, 2026)</a></li>
                         <li><a href="https://www.ice.gov/doclib/sevis/pdf/bcm_260802.pdf" target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 hover:underline">SEVP Broadcast Message 2608-02 (August 24, 2026)</a></li>
                         <li><a href="https://www.aau.edu/resource-library/aau-files-lawsuit-challenging-changes-to-the-curricular-practical-training-cpt-program-for-international-students" target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 hover:underline">AAU case page with the complaint, motion, and memorandum (plaintiff)</a></li>
+                        <li><a href="https://www.presidentsalliance.org/wp-content/uploads/2026/11/0036.-11-17-2026-District-Judge-Julia-E.-Kobick-MEMORANDUM-AND-ORDER-ON-PLAINTIFFS-MOTION-FOR-A-PRELIMINARY-INJUNCT.pdf" target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 hover:underline">November 17, 2026 court order granting the stay and preliminary injunction</a></li>
                         <li><a href="https://www.nafsa.org/legal-defense-CPT" target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 hover:underline">NAFSA CPT case page with the opposition, reply, and hearing date (plaintiff)</a></li>
                         <li><a href="https://www.presidentsalliance.org/cpt-litigation/" target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 hover:underline">Presidents&apos; Alliance CPT litigation page with docket filings (plaintiff)</a></li>
                         <li><a href="https://iso.mit.edu/employment/f-1-curricular-practical-training/" target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 hover:underline">MIT International Students Office: CPT notice</a></li>
@@ -630,7 +632,7 @@ export default function CPTCompleteGuide() {
             <div className="border rounded-xl border-border p-6 mt-10 bg-surface">
                 <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Related Guides</h2>
                 <div className="grid sm:grid-cols-2 gap-3">
-                    <Link href="/blog/cpt-lawsuit-october-2026-internship-rules" className="text-blue-600 dark:text-blue-400 hover:underline text-sm">→ CPT Lawsuit October 2026: Internship Rules</Link>
+                    <Link href="/blog/cpt-lawsuit-october-2026-internship-rules" className="text-blue-600 dark:text-blue-400 hover:underline text-sm">→ CPT Lawsuit Update: Court Pauses SEVP Guidance</Link>
                     <Link href="/blog/opt-cpt-enforcement-scrutiny-2026" className="text-blue-600 dark:text-blue-400 hover:underline text-sm">→ Increased Scrutiny on OPT and CPT (2026)</Link>
                     <Link href="/blog/day-1-cpt-vs-opt" className="text-blue-600 dark:text-blue-400 hover:underline text-sm">→ Day 1 CPT vs OPT: Key Differences</Link>
                     <Link href="/blog/cpt-12-month-rule-opt-eligibility" className="text-blue-600 dark:text-blue-400 hover:underline text-sm">→ Full-Time CPT and OPT Eligibility</Link>
