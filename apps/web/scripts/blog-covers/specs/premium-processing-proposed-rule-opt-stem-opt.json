@@ -1,0 +1,30 @@
+{
+  "slug": "premium-processing-proposed-rule-opt-stem-opt",
+  "chip": "PROCESSING TIMES",
+  "headline": [
+    "Premium Processing",
+    "Proposed Rule:",
+    "OPT and STEM OPT"
+  ],
+  "accentLine": 1,
+  "subtitle": [
+    "What would change if DHS",
+    "finalizes its December proposal."
+  ],
+  "stats": [
+    {
+      "value": "30 days",
+      "label": "BUSINESS DAYS, NO CHANGE"
+    },
+    {
+      "value": "Feb 16",
+      "label": "COMMENTS CLOSE 2027"
+    },
+    {
+      "value": "22%",
+      "label": "OF OPT FILERS USE PREMIUM"
+    }
+  ],
+  "footer": "6 min read  |  December 18, 2026  |  Vinay Kumar",
+  "lang": "en"
+}

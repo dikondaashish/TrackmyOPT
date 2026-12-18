@@ -1,0 +1,30 @@
+{
+  "slug": "f1-opt-h1b-rule-changes-status-tracker",
+  "chip": "STATUS TRACKER",
+  "headline": [
+    "F-1, OPT and H-1B",
+    "Rule Changes:",
+    "Where Each Stands"
+  ],
+  "accentLine": 1,
+  "subtitle": [
+    "In effect, stopped by a court,",
+    "or only proposed. December 2026."
+  ],
+  "stats": [
+    {
+      "value": "3",
+      "label": "STOPPED BY COURTS"
+    },
+    {
+      "value": "6",
+      "label": "ONLY PROPOSED"
+    },
+    {
+      "value": "Feb 9",
+      "label": "WAGE RULE STARTS 2027"
+    }
+  ],
+  "footer": "6 min read  |  December 18, 2026  |  Vinay Kumar",
+  "lang": "en"
+}

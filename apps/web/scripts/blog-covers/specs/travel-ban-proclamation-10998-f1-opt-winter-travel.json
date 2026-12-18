@@ -1,0 +1,30 @@
+{
+  "slug": "travel-ban-proclamation-10998-f1-opt-winter-travel",
+  "chip": "F-1 TRAVEL",
+  "headline": [
+    "Travel Ban and",
+    "Winter Break Travel",
+    "for F-1 and OPT"
+  ],
+  "accentLine": 1,
+  "subtitle": [
+    "Country lists, exemptions and",
+    "the DHS checklist before you leave."
+  ],
+  "stats": [
+    {
+      "value": "19",
+      "label": "COUNTRIES FULLY SUSPENDED"
+    },
+    {
+      "value": "18",
+      "label": "F, M AND J VISAS SUSPENDED"
+    },
+    {
+      "value": "1 year",
+      "label": "I-20 TRAVEL SIGNATURE"
+    }
+  ],
+  "footer": "7 min read  |  December 18, 2026  |  Vinay Kumar",
+  "lang": "en"
+}
