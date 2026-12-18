@@ -1,0 +1,30 @@
+{
+  "slug": "opt-stem-opt-timelines-reported-december-2026",
+  "chip": "COMMUNITY DATA",
+  "headline": [
+    "OPT Timelines",
+    "Reported by Users:",
+    "December 2026"
+  ],
+  "accentLine": 1,
+  "subtitle": [
+    "6,646 completed cases from partner trackers",
+    "and community threads. Not USCIS data."
+  ],
+  "stats": [
+    {
+      "value": "128 d",
+      "label": "OPT MEDIAN"
+    },
+    {
+      "value": "75 d",
+      "label": "OPT WITH PREMIUM"
+    },
+    {
+      "value": "183 d",
+      "label": "STEM MEDIAN"
+    }
+  ],
+  "footer": "6 min read  |  December 18, 2026  |  Vinay Kumar",
+  "lang": "en"
+}

@@ -26,7 +26,7 @@ const BLOG_LATEST_REDIRECTS = [
   {
     // Monthly community OPT and STEM OPT timeline snapshot.
     source: '/blog/opt-timelines-latest',
-    destination: '/blog/opt-stem-opt-timelines-reported-november-2026',
+    destination: '/blog/opt-stem-opt-timelines-reported-december-2026',
   },
 ];
 
