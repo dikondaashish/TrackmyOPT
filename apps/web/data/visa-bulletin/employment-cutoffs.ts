@@ -75,6 +75,28 @@ export const EMPLOYMENT_BULLETINS: EmploymentBulletin[] = [
       eb5: { row: 'C', china: '2021-03-01', india: '2024-05-01' },
     },
   },
+  {
+    month: '2026-12',
+    label: 'December 2026',
+    officialUrl:
+      'https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-december-2026.html',
+    blogPath: '/blog/december-2026-visa-bulletin-predictions',
+    uscisChart: 'dates_for_filing',
+    finalAction: {
+      eb1: { row: 'C', china: '2023-08-01', india: '2023-02-01' },
+      eb2: { row: '2025-04-01', china: '2021-10-01', india: '2013-11-01' },
+      eb3: { row: '2024-06-15', china: '2022-01-22', india: '2014-01-22' },
+      eb3_other: { row: '2022-06-01', china: '2019-10-01', india: '2014-01-22' },
+      eb5: { row: 'C', china: '2017-01-01', india: '2023-12-01' },
+    },
+    datesForFiling: {
+      eb1: { row: 'C', china: '2024-07-01', india: '2024-07-01' },
+      eb2: { row: '2026-03-15', china: '2023-01-01', india: '2015-01-15' },
+      eb3: { row: '2024-08-01', china: '2024-04-01', india: '2015-01-15' },
+      eb3_other: { row: '2022-07-01', china: '2020-10-01', india: '2015-01-15' },
+      eb5: { row: 'C', china: '2021-03-01', india: '2024-05-01' },
+    },
+  },
 ];
 
 export function latestBulletin(): EmploymentBulletin {

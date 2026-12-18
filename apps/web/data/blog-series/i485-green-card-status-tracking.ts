@@ -212,7 +212,7 @@ export const i485StatusGuide: ResearchArticle = defineArticle({
       },
       note: 'A filed I-485 with a priority date that is current only on the Dates for Filing chart will stay pending until the Final Action Date reaches it. That wait is when the (c)(9) EAD and advance parole matter most.',
       links: [
-        { label: 'December 2026 Visa Bulletin predictions', href: '/blog/december-2026-visa-bulletin-predictions' },
+        { label: 'December 2026 Visa Bulletin: official dates', href: '/blog/december-2026-visa-bulletin-predictions' },
         { label: 'November 2026 Visa Bulletin for OPT workers', href: '/blog/november-2026-visa-bulletin-predictions-opt-workers' },
       ],
       sources: [src.charts, src.bulletinNov, src.pmAdjudication],

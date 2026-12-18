@@ -99,7 +99,7 @@ export const currentUpdateArticles = [
         ],
         links: [
           {
-            label: 'December 2026 Visa Bulletin predictions and scenarios',
+            label: 'December 2026 Visa Bulletin: official dates',
             href: '/blog/december-2026-visa-bulletin-predictions',
           },
         ],
@@ -173,7 +173,7 @@ export const currentUpdateArticles = [
     ],
     related: [
       {
-        label: 'December 2026 Visa Bulletin predictions',
+        label: 'December 2026 Visa Bulletin: official dates',
         href: '/blog/december-2026-visa-bulletin-predictions',
       },
       {
@@ -1353,7 +1353,7 @@ export const currentUpdateArticles = [
             href: '/blog/november-2026-visa-bulletin-predictions-opt-workers',
           },
           {
-            label: 'December 2026 Visa Bulletin predictions',
+            label: 'December 2026 Visa Bulletin: official dates',
             href: '/blog/december-2026-visa-bulletin-predictions',
           },
         ],
@@ -1412,7 +1412,7 @@ export const currentUpdateArticles = [
         href: '/blog/october-2026-visa-bulletin-fiscal-year-reset',
       },
       {
-        label: 'December 2026 Visa Bulletin predictions',
+        label: 'December 2026 Visa Bulletin: official dates',
         href: '/blog/december-2026-visa-bulletin-predictions',
       },
     ],
