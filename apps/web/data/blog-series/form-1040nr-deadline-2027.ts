@@ -5,8 +5,9 @@ import type { ResearchArticle } from './types';
 // Autocomplete: "1040nr due date", "1040-nr deadline 2027", "form 8843
 // deadline", "1040nr extension". No existing post states the June 15 case,
 // the December 15 extension or the 16-month rule.
-// The IRS had not published 2026 instructions on November 20, 2026. Dates
-// follow the standing rule (15th day of the 4th or 6th month) applied to 2027.
+// Updated December 19, 2026: the IRS posted the final 2026 Form 1040-NR on
+// December 1, 2026. The draft 2026 instructions (December 10, 2026) print the
+// April 15 and June 15, 2027 dates. The instructions were still a draft.
 
 const SLUG = '1040-nr-deadline-2027';
 
@@ -26,7 +27,7 @@ export const form1040nrDeadlineGuide: ResearchArticle = defineArticle({
   ],
   readTime: '6 min read',
   publishedDate: PLANNING_GUIDE_DATE,
-  modifiedDate: PLANNING_GUIDE_DATE,
+  modifiedDate: '2026-12-19',
   showContents: true,
   cta: 'tax',
   image: `/blog/${SLUG}.png`,
@@ -34,7 +35,7 @@ export const form1040nrDeadlineGuide: ResearchArticle = defineArticle({
     'TrackMyOPT cover: Form 1040-NR is due April 15, 2027 with wages and June 15, 2027 without.',
   imageCaption: 'Two deadlines, depending on whether you had U.S. wages.',
   statusNote:
-    'Checked November 20, 2026. The IRS has posted only a draft of the 2026 Form 1040-NR and has not announced when the 2027 filing season opens. The dates here follow the standing IRS rule.',
+    'Checked December 19, 2026. The IRS posted the final 2026 Form 1040-NR on December 1, 2026. The 2026 instructions are still a draft, and the draft prints the April 15 and June 15, 2027 dates. The IRS has not announced when the 2027 filing season opens.',
   directAnswer:
     'For tax year 2026, Form 1040-NR is due Thursday, April 15, 2027 if you received wages subject to U.S. tax withholding. If you had no such wages, it is due Tuesday, June 15, 2027. Form 8843 follows the same date. Form 4868 extends the filing date by six months. It does not extend the time to pay.',
   keyTakeaways: [
@@ -113,9 +114,9 @@ export const form1040nrDeadlineGuide: ResearchArticle = defineArticle({
         'Late filing: 5% of the unpaid tax for each month or part of a month, up to 25%.',
         'More than 60 days late: the minimum penalty is $535 or the tax due, whichever is less.',
         'Late payment: 0.5% of the unpaid tax per month, up to 25%.',
-        'Interest: 7% a year in late 2026. The IRS resets the rate each quarter.',
+        'Interest: 8% a year for January to March 2027. The IRS resets the rate each quarter.',
       ],
-      sources: [src.lateFiling, src.latePayment, src.revProc],
+      sources: [src.lateFiling, src.latePayment, src.revProc, src.interestRates],
     },
     {
       heading: 'The 16-month rule for nonresidents',
@@ -134,6 +135,7 @@ export const form1040nrDeadlineGuide: ResearchArticle = defineArticle({
         'TurboTax does not support Form 1040-NR. Use software built for nonresident returns, which many schools provide free.',
       ],
       links: [
+        { label: 'Full F-1 tax guide for 2027', href: '/guides/f1-tax-filing' },
         { label: 'F-1 student tax filing guide', href: '/blog/f1-student-tax-filing-guide-2026' },
         { label: 'FICA refund with Forms 843 and 8316', href: '/blog/fica-tax-refund-f1-opt-forms-843-8316' },
         { label: 'Tax treaty benefits for Indian and Chinese students', href: '/blog/tax-treaty-indian-chinese-f1-students' },
@@ -184,10 +186,11 @@ export const form1040nrDeadlineGuide: ResearchArticle = defineArticle({
     {
       question: 'Has the IRS released the 2026 Form 1040-NR?',
       answer:
-        'Only a draft, as of November 20, 2026. The final form and instructions usually arrive before the filing season opens in late January.',
+        'Yes. The IRS posted the final 2026 Form 1040-NR on December 1, 2026. The instructions were still a draft on December 19, 2026. The form has a new question that asks whether you are authorized to work in the United States at the time you file.',
     },
   ],
   sources: [
+    src.f1040nr,
     src.i1040nr,
     src.topic851,
     src.pub519,
@@ -196,6 +199,7 @@ export const form1040nrDeadlineGuide: ResearchArticle = defineArticle({
     src.lateFiling,
     src.latePayment,
     src.revProc,
+    src.interestRates,
     src.w2Instructions,
     src.i1042s,
     src.refunds,
