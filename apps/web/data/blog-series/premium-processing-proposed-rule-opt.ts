@@ -65,6 +65,13 @@ export const premiumProposalOptGuide: ResearchArticle = defineArticle({
     },
     {
       heading: 'The biometrics change matters most for OPT',
+      figure: {
+        src: `/blog/illustrations/${SLUG}.webp`,
+        alt: 'Painted illustration of a brass hourglass, a blank desk card and a tied stack of plain envelopes on a wooden desk by a window.',
+        caption: 'A biometrics notice would stop the clock and start a new one. Illustration generated with AI.',
+        width: 1200,
+        height: 675,
+      },
       paragraphs: [
         'Today, four actions stop the premium clock: an approval, a denial, a request for evidence (RFE) and a notice of intent to deny. After an RFE, a new timeframe starts when USCIS receives your response.',
         'The proposal adds two more: a notice scheduling a biometrics appointment and a notice to appear for an interview. The clock would stop when USCIS orders the notice. A new 30 business days would start once you give your biometrics or finish the interview.',

@@ -169,6 +169,13 @@ export const ruleChangesStatusTracker: ResearchArticle = defineArticle({
     },
     {
       heading: 'How to read a status',
+      figure: {
+        src: `/blog/illustrations/${SLUG}.webp`,
+        alt: 'Painted illustration of three wooden trays of blank folders on a desk, one full, one half full and one nearly empty, beside glasses and a mug.',
+        caption: 'Proposed, final, paused and vacated mean different things. Illustration generated with AI.',
+        width: 1200,
+        height: 675,
+      },
       paragraphs: [
         'Most confusion comes from mixing up four different things.',
       ],

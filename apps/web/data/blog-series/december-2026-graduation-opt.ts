@@ -79,6 +79,13 @@ export const decemberGraduationOptGuide: ResearchArticle = defineArticle({
     },
     {
       heading: 'Choosing your start date',
+      figure: {
+        src: `/blog/illustrations/${SLUG}.webp`,
+        alt: 'Painted illustration of a graduate in a winter coat, seen from behind, walking down snowy steps of a brick campus building at dusk with a rolled diploma.',
+        caption: 'Your start date can be up to 60 days after your program ends. Illustration generated with AI.',
+        width: 1200,
+        height: 675,
+      },
       paragraphs: [
         'You pick a requested start date with your DSO. It can be any date from the day after your program ends up to 60 days later.',
         'An earlier date starts your 12 months, and your 90 days of allowed unemployment, sooner. A later date gives you more time to find a job, but only if USCIS approves in time. If the approval comes after your requested date, USCIS sets the start to the approval date, and OPT must still end within 14 months of your program end date.',

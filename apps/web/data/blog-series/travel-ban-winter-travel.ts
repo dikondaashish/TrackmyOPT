@@ -85,6 +85,13 @@ export const travelBanWinterTravelGuide: ResearchArticle = defineArticle({
     },
     {
       heading: 'What this means if you are on F-1 or OPT',
+      figure: {
+        src: `/blog/illustrations/${SLUG}.webp`,
+        alt: 'Painted illustration of a traveller in a winter coat, seen from behind, pulling a suitcase through a quiet airport hall with a snowy runway outside.',
+        caption: 'Check your visa expiration date before you leave. Illustration generated with AI.',
+        width: 1200,
+        height: 675,
+      },
       paragraphs: [
         'Being in the United States in valid F-1 status is not affected. Your status, your OPT and your STEM OPT continue under the usual rules.',
         'The risk comes at the border. Your visa is only an entry document, and it can expire while your status stays valid. If you leave with an expired visa, you need a new one to return. For a national of a listed country, that new visa may not be issued.',
