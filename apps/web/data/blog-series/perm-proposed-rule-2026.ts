@@ -65,6 +65,13 @@ export const permProposalGuide: ResearchArticle = defineArticle({
     },
     {
       heading: 'Why the layoff rules matter for tech workers',
+      figure: {
+        src: `/blog/illustrations/${SLUG}.webp`,
+        alt: 'Painted illustration of two colleagues at an office table looking at blank sheets of paper beside a closed laptop and a plant.',
+        caption: 'Employers would have to account for recent layoffs before filing. Illustration generated with AI.',
+        width: 1200,
+        height: 675,
+      },
       paragraphs: [
         'Today an employer that had layoffs must notify and consider its laid-off U.S. workers before filing. The proposal goes further. The employer would have to attest that it had no layoffs in the same or similar occupation, in the area of the job, in the two years before filing.',
         'The duty would also continue after filing. If a layoff happens before the I-140 is approved, the employer would have to tell the Labor Department within 5 business days, and USCIS too if an I-140 is pending.',

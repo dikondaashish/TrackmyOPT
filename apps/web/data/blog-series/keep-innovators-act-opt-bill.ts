@@ -88,6 +88,13 @@ export const keepInnovatorsActGuide: ResearchArticle = defineArticle({
     },
     {
       heading: 'Where the bill stands and what happens next',
+      figure: {
+        src: `/blog/illustrations/${SLUG}.webp`,
+        alt: 'Painted illustration of an empty wood-panelled committee room with leather chairs and a single closed folder on a long table.',
+        caption: 'The bill is with the Senate Judiciary Committee. Illustration generated with AI.',
+        width: 1200,
+        height: 675,
+      },
       paragraphs: [
         'Congress.gov shows one action: introduced on December 15, 2026, read twice and referred to the Senate Judiciary Committee. It has one cosponsor. The sponsors’ press release says a House version was introduced earlier in 2026 by Representatives Sam Liccardo, Jay Obernolte and Raja Krishnamoorthi.',
         'To become law, a bill must pass the Senate and the House and be signed by the President. The 119th Congress ends on January 3, 2027. Bills that have not passed by then expire, and sponsors have to introduce them again in the new Congress.',

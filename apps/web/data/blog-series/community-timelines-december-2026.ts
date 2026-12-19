@@ -112,7 +112,7 @@ export const communityTimelinesDecember2026: ResearchArticle = defineArticle({
       ],
       table: {
         caption: 'Initial OPT, completed cases by receipt month. Median days, with the middle half in brackets.',
-        columns: ['Receipt month', 'No premium', 'Cases', 'Premium', 'Cases'],
+        columns: ['Receipt month', 'No premium', 'No-premium cases', 'Premium', 'Premium cases'],
         rows: [
           ['February 2026', '78 (73 to 83)', '229', '112 (83 to 138)', '290'],
           ['March 2026', '100 (89 to 122)', '705', '105 (88 to 136)', '642'],
@@ -135,7 +135,7 @@ export const communityTimelinesDecember2026: ResearchArticle = defineArticle({
       ],
       table: {
         caption: 'STEM OPT extension, completed cases by receipt month. Median days, with the middle half in brackets.',
-        columns: ['Receipt month', 'No premium', 'Cases', 'Premium', 'Cases'],
+        columns: ['Receipt month', 'No premium', 'No-premium cases', 'Premium', 'Premium cases'],
         rows: [
           ['January 2026', '103 (96 to 107)', '26', 'Too few cases', '13'],
           ['February 2026', '110 (109 to 113)', '103', '105 (52 to 161)', '29'],
@@ -156,6 +156,13 @@ export const communityTimelinesDecember2026: ResearchArticle = defineArticle({
     },
     {
       heading: 'How to use this with your own case',
+      figure: {
+        src: `/blog/illustrations/${SLUG}.webp`,
+        alt: 'Painted illustration of a corkboard covered with rows of blank cards joined by strings, above a desk with a mug and a closed notebook.',
+        caption: 'Find the row that matches your case type, premium status and receipt month. Illustration generated with AI.',
+        width: 1200,
+        height: 675,
+      },
       paragraphs: [
         'Find the row that matches your case type, premium status and receipt month. If your case is past the upper end of the middle half, check the USCIS processing-times tool for your form and category. A case outside the posted time qualifies for an inquiry.',
         'Inside the posted time, keep your address current, watch for a biometrics or request-for-evidence notice, and do not promise an employer a start date that depends on a decision by a certain day.',
