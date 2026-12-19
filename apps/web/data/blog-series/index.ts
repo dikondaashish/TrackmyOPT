@@ -2,6 +2,7 @@ import { trackingGuides } from './tracking-guides';
 import { editorialRefreshes } from './editorial-refreshes';
 import { currentUpdateArticles } from './current-updates';
 import { decemberBulletinArticles } from './visa-bulletin-december-2026';
+import { januaryBulletinArticles } from './visa-bulletin-january-2027';
 import { sevisDsoExplainers } from './sevis-dso-explainers';
 import { week4Guides } from './week-4-guides';
 import { backlogGuidesNovember2026 } from './backlog-guides-2026-11';
@@ -21,6 +22,7 @@ export const researchArticles: ResearchArticle[] = [
   ...planningGuidesNovember2026,
   ...statusMessageGuidesNovember2026,
   ...trackingGuides,
+  ...januaryBulletinArticles,
   ...decemberBulletinArticles,
   ...sevisDsoExplainers,
   ...week4Guides,

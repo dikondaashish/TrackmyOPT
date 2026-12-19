@@ -16,12 +16,12 @@ const BLOG_LATEST_REDIRECTS = [
   {
     // Monthly Visa Bulletin outlook (English).
     source: '/blog/visa-bulletin-predictions',
-    destination: '/blog/december-2026-visa-bulletin-predictions',
+    destination: '/blog/january-2027-visa-bulletin-predictions',
   },
   {
     // Monthly Visa Bulletin outlook (Spanish).
     source: '/blog/boletin-de-visas-predicciones',
-    destination: '/blog/boletin-de-visas-diciembre-2026-predicciones',
+    destination: '/blog/boletin-de-visas-enero-2027-predicciones',
   },
   {
     // Monthly community OPT and STEM OPT timeline snapshot.
