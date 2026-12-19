@@ -676,9 +676,9 @@ export const blogPostsPartOne = [
   {
     slug: 'f1-student-tax-filing-guide-2026',
     hub: 'money-and-life',
-    title: 'F-1 Student Tax Filing Guide 2026: Forms, Deadlines & Step-by-Step',
+    title: 'F-1 Student Tax Filing Guide 2027: Forms, Deadlines & Step-by-Step',
     description:
-      'Complete guide to F-1 student tax filing in 2026. Learn which forms to file (Form 8843, 1040-NR), FICA exemptions, tax treaty benefits, and step-by-step filing instructions.',
+      'F-1 student tax filing in 2027 for tax year 2026: Form 8843, Form 1040-NR, the new work authorization question, the FICA exemption, treaty benefits and deadlines.',
     category: 'Tax & Finance',
     readTime: '12 min read',
     date: 'May 19, 2026',

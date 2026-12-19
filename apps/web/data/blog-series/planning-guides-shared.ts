@@ -149,6 +149,16 @@ export const planningSources = {
     publisher: irs,
     url: 'https://www.irs.gov/pub/irs-drop/rp-25-32.pdf',
   },
+  interestRates: {
+    label: 'Quarterly interest rates',
+    publisher: irs,
+    url: 'https://www.irs.gov/payments/quarterly-interest-rates',
+  },
+  f1040nr: {
+    label: 'Form 1040-NR (2026), U.S. Nonresident Alien Income Tax Return',
+    publisher: irs,
+    url: 'https://www.irs.gov/pub/irs-pdf/f1040nr.pdf',
+  },
   w2Instructions: {
     label: '2026 General Instructions for Forms W-2 and W-3',
     publisher: irs,
