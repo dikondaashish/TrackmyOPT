@@ -3,37 +3,100 @@ import type { ArticleSource, ArticleTable, ResearchArticle } from './types';
 import {
   ES_COUNTRY_COLUMNS,
   decemberBulletin,
-  decemberDatesForFiling,
-  decemberFamilyMovement,
-  decemberFinalAction,
   esCategory,
   esRows,
   novemberBulletin,
-  novemberToDecember,
   translate,
   uscisCharts,
 } from './visa-bulletin-december-2026';
 
-// January 2027 Visa Bulletin outlook, in English and Spanish. Written on
-// December 19, 2026, when the State Department index showed December 2026 as
-// the current bulletin and the upcoming bulletin as "Coming Soon".
-// Every January number is arithmetic on the official November and December
-// tables. Rewrite both articles with the official tables on release, and keep
-// the slugs so links and rankings stay valid.
+// January 2027 Visa Bulletin, in English and Spanish. Both articles began as a
+// pre-release outlook (December 19, 2026) and were rewritten on December 24,
+// 2026 with the official January tables (CA/VO: December 17, 2026). The slugs
+// keep the word "predictions" so existing links and rankings stay valid.
 
 const EN_SLUG = 'january-2027-visa-bulletin-predictions';
 const ES_SLUG = 'boletin-de-visas-enero-2027-predicciones';
 const ILLUSTRATION = `/blog/illustrations/${EN_SLUG}.webp`;
 
-const quarterlyLimit: ArticleSource = {
-  label: '8 U.S.C. 1151(a): worldwide level of immigration and the quarterly limit',
-  publisher: 'U.S. Government Publishing Office',
-  url: 'https://www.govinfo.gov/content/pkg/USCODE-2023-title8/html/USCODE-2023-title8-chap12-subchapII-partI-sec1151.htm',
+export const januaryBulletin: ArticleSource = {
+  label: 'Visa Bulletin for January 2027',
+  publisher: 'U.S. Department of State',
+  url: 'https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html',
 };
 
+// Official January 2027 employment-based Final Action Dates (CA/VO: December 17, 2026).
+export const januaryFinalAction: ArticleTable = {
+  caption:
+    'January 2027 Visa Bulletin, employment-based Final Action Dates (official). "C" = current.',
+  columns: ['Category', 'All other countries', 'China', 'India', 'Mexico', 'Philippines'],
+  rows: [
+    ['EB-1', 'C', 'Oct 1, 2023', 'Jun 1, 2023', 'C', 'C'],
+    ['EB-2', 'Jan 1, 2026', 'Apr 1, 2022', 'Mar 1, 2014', 'Jan 1, 2026', 'Jan 1, 2026'],
+    ['EB-3', 'Aug 15, 2024', 'Jun 22, 2023', 'May 22, 2014', 'Aug 15, 2024', 'Nov 15, 2023'],
+    ['EB-3 Other Workers', 'Jun 1, 2022', 'Oct 1, 2019', 'May 22, 2014', 'Jun 1, 2022', 'Jan 1, 2022'],
+    ['EB-4', 'Dec 15, 2022', 'Dec 15, 2022', 'Dec 15, 2022', 'Dec 15, 2022', 'Dec 15, 2022'],
+    ['EB-5 Unreserved', 'C', 'Jun 1, 2017', 'May 1, 2024', 'C', 'C'],
+  ],
+};
+
+export const decemberToJanuary: ArticleTable = {
+  caption: 'Employment-based Final Action Dates: December 2026 vs January 2027 (official).',
+  columns: ['Category', 'December 2026', 'January 2027', 'Movement'],
+  rows: [
+    ['EB-1 India', 'Feb 1, 2023', 'Jun 1, 2023', '+4 months'],
+    ['EB-2 India', 'Nov 1, 2013', 'Mar 1, 2014', '+4 months'],
+    ['EB-3 India', 'Jan 22, 2014', 'May 22, 2014', '+4 months'],
+    ['EB-1 China', 'Aug 1, 2023', 'Oct 1, 2023', '+2 months'],
+    ['EB-2 China', 'Oct 1, 2021', 'Apr 1, 2022', '+6 months'],
+    ['EB-3 China', 'Jan 22, 2022', 'Jun 22, 2023', '+17 months'],
+    ['EB-2 all other countries', 'Apr 1, 2025', 'Jan 1, 2026', '+9 months'],
+    ['EB-3 all other countries', 'Jun 15, 2024', 'Aug 15, 2024', '+2 months'],
+    ['EB-3 Philippines', 'Aug 15, 2023', 'Nov 15, 2023', '+3 months'],
+    ['EB-3 Other Workers (other countries)', 'Jun 1, 2022', 'Jun 1, 2022', 'No change'],
+    ['EB-4 all countries', 'Dec 15, 2022', 'Dec 15, 2022', 'No change'],
+    ['EB-5 China (unreserved)', 'Jan 1, 2017', 'Jun 1, 2017', '+5 months'],
+    ['EB-5 India (unreserved)', 'Dec 1, 2023', 'May 1, 2024', '+5 months'],
+  ],
+};
+
+export const januaryDatesForFiling: ArticleTable = {
+  caption:
+    'January 2027 Visa Bulletin, employment-based Dates for Filing (official). USCIS accepts this chart for January adjustment filings.',
+  columns: ['Category', 'All other countries', 'China', 'India', 'Mexico', 'Philippines'],
+  rows: [
+    ['EB-1', 'C', 'Jul 1, 2024', 'Jul 1, 2024', 'C', 'C'],
+    ['EB-2', 'Aug 15, 2026', 'Jan 1, 2023', 'Jan 15, 2015', 'Aug 15, 2026', 'Aug 15, 2026'],
+    ['EB-3', 'Nov 1, 2024', 'Apr 1, 2024', 'Jan 15, 2015', 'Nov 1, 2024', 'Jan 1, 2024'],
+    ['EB-3 Other Workers', 'Sep 1, 2022', 'Oct 1, 2020', 'Jan 15, 2015', 'Sep 1, 2022', 'Jun 1, 2022'],
+    ['EB-4', 'Jan 1, 2025', 'Jan 1, 2025', 'Jan 1, 2025', 'Jan 1, 2025', 'Jan 1, 2025'],
+    ['EB-5 Unreserved', 'C', 'Mar 1, 2021', 'May 1, 2025', 'C', 'C'],
+  ],
+};
+
+export const januaryFamilyMovement: ArticleTable = {
+  caption:
+    'Family-sponsored Final Action Dates, all other countries unless noted: December 2026 vs January 2027 (official).',
+  columns: ['Category', 'December 2026', 'January 2027', 'Movement'],
+  rows: [
+    ['F1', 'Jan 22, 2021', 'Jan 22, 2021', 'No change'],
+    ['F1 Mexico', 'Sep 22, 2008', 'Sep 22, 2008', 'No change'],
+    ['F2A', 'Nov 22, 2026', 'Dec 22, 2026', '+1 month'],
+    ['F2A Mexico', 'May 22, 2026', 'Jun 22, 2026', '+1 month'],
+    ['F2B', 'Aug 22, 2020', 'Aug 22, 2020', 'No change'],
+    ['F2B Mexico', 'May 15, 2010', 'May 15, 2010', 'No change'],
+    ['F3', 'Oct 22, 2015', 'Oct 22, 2015', 'No change'],
+    ['F3 Mexico', 'Jul 15, 2002', 'Jul 15, 2002', 'No change'],
+    ['F4', 'Oct 22, 2012', 'Oct 22, 2012', 'No change'],
+    ['F4 India', 'Feb 15, 2007', 'Feb 15, 2007', 'No change'],
+    ['F4 Mexico', 'Apr 22, 2001', 'Apr 22, 2001', 'No change'],
+  ],
+};
+
+// The scenario table as published on December 19, 2026, before the release.
 const januaryScenarios: ArticleTable = {
   caption:
-    'Scenario arithmetic only: the Final Action Date each category would reach in January 2027 if its last forward step this fiscal year repeated. Not a forecast.',
+    'Published December 19, before the release. Scenario arithmetic only: where each Final Action Date would land if its last forward step this fiscal year repeated.',
   columns: ['Category', 'December 2026 (official)', 'If the last forward step repeats', 'What to watch'],
   rows: [
     ['EB-1 India', 'Feb 1, 2023', 'Feb 1, 2023 (no step to repeat)', 'Held since the October reset. A hold is the base case'],
@@ -48,7 +111,24 @@ const januaryScenarios: ArticleTable = {
   ],
 };
 
-const ES_WATCH: Record<string, string> = {
+const januaryScenarioResults: ArticleTable = {
+  caption:
+    'The pre-release scenario arithmetic compared with the official January 2027 Final Action Dates.',
+  columns: ['Category', 'Scenario', 'January 2027 (official)', 'Result'],
+  rows: [
+    ['EB-1 India', 'Feb 1, 2023', 'Jun 1, 2023', 'Moved. The base case was a hold'],
+    ['EB-2 India', 'Nov 1, 2013', 'Mar 1, 2014', 'Moved. The base case was a hold'],
+    ['EB-3 India', 'About Feb 12, 2014', 'May 22, 2014', 'Moved further than the scenario'],
+    ['EB-1 China', 'Sep 1, 2023', 'Oct 1, 2023', 'Moved further than the scenario'],
+    ['EB-2 China', 'Oct 1, 2021', 'Apr 1, 2022', 'Moved. The scenario showed no step'],
+    ['EB-3 China', 'About Feb 5, 2022', 'Jun 22, 2023', 'Moved further than the scenario'],
+    ['EB-2 all other countries', 'Jul 1, 2025', 'Jan 1, 2026', 'Moved further than the scenario'],
+    ['EB-3 all other countries', 'Jul 15, 2024', 'Aug 15, 2024', 'Moved further than the scenario'],
+    ['EB-5 China (unreserved)', 'Feb 1, 2017', 'Jun 1, 2017', 'Moved further than the scenario'],
+  ],
+};
+
+const ES_PHRASES: Record<string, string> = {
   'Held since the October reset. A hold is the base case':
     'Sin cambio desde el reinicio de octubre. La pausa es el escenario base',
   'Held in October, November and December': 'Sin cambio en octubre, noviembre y diciembre',
@@ -57,14 +137,18 @@ const ES_WATCH: Record<string, string> = {
   'Moved 2 weeks in November, then paused': 'Avanzó 2 semanas en noviembre y luego se detuvo',
   'Moved 3 months in November, then paused': 'Avanzó 3 meses en noviembre y luego se detuvo',
   'The only category that moved in December': 'La única categoría que avanzó en diciembre',
+  'Moved. The base case was a hold': 'Avanzó. El escenario base era una pausa',
+  'Moved. The scenario showed no step': 'Avanzó. El escenario no mostraba ningún paso',
+  'Moved further than the scenario': 'Avanzó más que el escenario',
 };
 
-const esScenarioRows = esRows(januaryScenarios.rows).map((row) => [
-  esCategory(row[0]),
-  row[1],
-  row[2].replace('(no step to repeat)', '(sin paso que repetir)'),
-  ES_WATCH[row[3]] ?? row[3],
-]);
+const esCategoryRows = (table: ArticleTable) =>
+  esRows(table.rows).map((row) => [
+    esCategory(row[0]).replace('all countries', 'todos los países'),
+    row[1],
+    row[2].replace('(no step to repeat)', '(sin paso que repetir)'),
+    ES_PHRASES[row[3]] ?? row[3],
+  ]);
 
 export const januaryBulletinPredictions = defineArticle({
   slug: EN_SLUG,
@@ -72,10 +156,10 @@ export const januaryBulletinPredictions = defineArticle({
   lang: 'en',
   translations: { es: ES_SLUG },
   title:
-    'January 2027 Visa Bulletin Predictions: EB-1, EB-2 and EB-3 for India, China and Rest of World',
-  seoTitle: 'January 2027 Visa Bulletin Predictions: EB-1, EB-2, EB-3',
+    'January 2027 Visa Bulletin: Official Dates vs the Predictions for EB-1, EB-2 and EB-3',
+  seoTitle: 'January 2027 Visa Bulletin: Official Dates vs Predictions',
   description:
-    'January 2027 Visa Bulletin predictions built from the official November and December tables: what held, the retrogression warning, release timing, the USCIS chart choice, and what OPT workers should do.',
+    'The official January 2027 Visa Bulletin: EB-1, EB-2 and EB-3 India move four months. See the Final Action Dates, Dates for Filing, changes from December and the USCIS chart.',
   category: 'Green Card Outlook',
   tags: [
     'January 2027 Visa Bulletin',
@@ -85,9 +169,9 @@ export const januaryBulletinPredictions = defineArticle({
     'EB-1 India',
     'Dates for Filing',
   ],
-  readTime: '9 min read',
+  readTime: '8 min read',
   publishedDate: '2026-12-19',
-  modifiedDate: '2026-12-19',
+  modifiedDate: '2026-12-24',
   newsSitemapEligible: true,
   newsPublishedAt: '2026-12-19T17:30:00Z',
   cta: 'green-card',
@@ -95,172 +179,150 @@ export const januaryBulletinPredictions = defineArticle({
   imageAlt:
     'TrackMyOPT cover: January 2027 Visa Bulletin predictions with the December holds for EB-2 and EB-3 India.',
   imageCaption:
-    'Cover built from the official November and December 2026 tables. Scenario math, not a forecast.',
-  badgeLabel: 'Monthly outlook · updated on release',
+    'Cover from the pre-release version of this page. The tables below are the official January numbers.',
+  badgeLabel: 'Updated with the official bulletin',
   statusNote:
-    'Checked December 19, 2026: the State Department index lists December 2026 as the current bulletin and shows the upcoming bulletin as "coming soon". USCIS also lists next month’s charts as "coming soon". This page has no official January 2027 dates yet. Every January number below is arithmetic on the published tables and is labelled that way. We will rewrite this page with the official tables when the bulletin is out.',
+    'Updated December 24, 2026: the State Department has published the January 2027 bulletin (internal date December 17, 2026). USCIS says all family and employment categories must use the Dates for Filing chart in January. The tables below are the official numbers. The scenarios this page carried before the release are kept in one section.',
   directAnswer:
-    'The January 2027 Visa Bulletin was not on the State Department index on December 19, 2026. Until it is, the December dates are the latest official ones: EB-1 India at February 1, 2023, EB-2 India at November 1, 2013 and EB-3 India at January 22, 2014. December held every EB-1, EB-2 and EB-3 date and warned that retrogression may be needed in the coming months. The base case for January is another hold, and a step back is possible. USCIS accepted the Dates for Filing chart in October, November and December. It chooses again for January.',
+    'The January 2027 Visa Bulletin moves EB-1, EB-2 and EB-3 forward. India advances four months in all three: EB-1 to June 1, 2023, EB-2 to March 1, 2014 and EB-3 to May 22, 2014. EB-2 for all other countries moves nine months to January 1, 2026, and EB-3 China moves 17 months to June 22, 2023. USCIS accepts the Dates for Filing chart for January adjustment filings. The India EB-2 and EB-3 Dates for Filing stay at January 15, 2015. The bulletin repeats the warning that retrogression may be needed in the coming months.',
   keyTakeaways: [
-    'December held every EB-1, EB-2 and EB-3 Final Action Date. Only EB-5 China moved, by one month.',
-    'The December bulletin says retrogression may be necessary in the coming months. A hold is the base case for January. A step back would not be a surprise.',
-    'January 1 starts the second quarter of fiscal year 2027. The law caps each of the first three quarters at 27 percent of the year’s visas. A new quarter does not promise movement.',
-    'USCIS accepted the Dates for Filing chart in October, November and December 2026. The January choice is separate.',
+    'EB-1, EB-2 and EB-3 India each move four months in the Final Action chart.',
+    'EB-2 for all other countries moves nine months to January 1, 2026. EB-3 China moves 17 months, the largest step in the employment table.',
+    'USCIS accepts the Dates for Filing chart in January. That is the fourth month in a row.',
+    'The State Department again says retrogression may be necessary in the coming months. These dates are not guaranteed to last.',
     'None of this changes an OPT or STEM OPT EAD date. Track the I-765 and any I-140 or I-485 receipts separately.',
   ],
   sections: [
     {
-      heading: 'When the January 2027 Visa Bulletin comes out',
+      heading: 'January 2027 official Final Action Dates',
       paragraphs: [
-        'The State Department publishes each bulletin in the month before it takes effect, usually around the middle. It does not promise a date. The December 2026 bulletin carries an internal date of November 13.',
-        'On December 19, 2026, the official index listed December 2026 as the current bulletin and showed the upcoming bulletin as "coming soon". The USCIS chart page said the same about next month’s charts.',
-        'Two pages matter on release day. The State Department bulletin sets the Final Action Dates and the Dates for Filing. USCIS then says, on its own page, which chart adjustment applicants may use that month.',
+        'These are the employment-based Final Action Dates printed in the January 2027 bulletin. A priority date must be earlier than the listed cutoff. "C" means the category is current for that country.',
       ],
-      bullets: [
-        'Official bulletin index: travel.state.gov, Visa Bulletin.',
-        'USCIS chart choice: the Adjustment of Status Filing Charts page, updated after each bulletin.',
-        'If a prediction site shows January dates before the index does, they are estimates.',
+      table: januaryFinalAction,
+      note: 'The three EB-5 set-aside categories (rural, high unemployment and infrastructure) are current for every country.',
+      sources: [januaryBulletin],
+    },
+    {
+      heading: 'What changed from December to January',
+      paragraphs: [
+        'December held every EB-1, EB-2 and EB-3 date. January moves all of them that have a cutoff. No employment-based date moved back.',
+        'Other Workers moved only for India. EB-4 did not move.',
+      ],
+      table: decemberToJanuary,
+      sources: [decemberBulletin, januaryBulletin],
+    },
+    {
+      heading: 'Dates for Filing and the USCIS chart choice',
+      paragraphs: [
+        'USCIS says that for January 2027 all family-sponsored and all employment-based adjustment applicants must use the Dates for Filing chart. It used the same chart in October, November and December.',
+        'For India, EB-1 stays at July 1, 2024 and EB-2 and EB-3 stay at January 15, 2015. On this chart, the India EB-1, EB-2 and EB-3 filing cutoffs are the same as in December.',
+        'For all other countries, EB-2 moves five months to August 15, 2026, EB-3 moves three months to November 1, 2024 and Other Workers moves two months to September 1, 2022. EB-5 India moves one year to May 1, 2025. China did not change.',
+        'If your priority date is earlier than the cutoff and you are otherwise eligible, ask your attorney about filing Form I-485 in January.',
+      ],
+      table: januaryDatesForFiling,
+      sources: [januaryBulletin, decemberBulletin, uscisCharts],
+    },
+    {
+      heading: 'The retrogression warning is still there',
+      paragraphs: [
+        'The January bulletin says immigrant visa issuance rates have decreased, and that dates were advanced in recent months so that enough applicants could use the fiscal year 2027 visa numbers.',
+        'It repeats that retrogression may be necessary in the upcoming months to keep issuances within the annual limits. Categories may also become unavailable before the fiscal year ends if annual, category or per-country limits are reached.',
+        'A date that is current in January may not stay current. If yours is before the cutoff you need, talk to your employer’s attorney now.',
+        'The bulletin also says the EB-4 Certain Religious Workers category is extended through March 19, 2027.',
       ],
       figure: {
         src: ILLUSTRATION,
         alt: 'People with closed folders waiting in a line that has stopped moving in a bright hall.',
         caption:
-          'December held almost every employment-based date in place. Illustration generated with AI.',
+          'The line stood still in December and moved in January. It can stop again. Illustration generated with AI.',
         width: 1200,
         height: 675,
       },
-      sources: [source.visaBulletin, decemberBulletin, uscisCharts],
+      sources: [januaryBulletin],
     },
     {
-      heading: 'The December 2026 baseline: official Final Action Dates',
+      heading: 'The scenarios this page showed before the release',
       paragraphs: [
-        'Every January scenario starts from the December table. These are the official employment-based Final Action Dates in the December 2026 bulletin. A priority date must be earlier than the listed cutoff. "C" means the category is current for that country.',
-      ],
-      table: decemberFinalAction,
-      sources: [decemberBulletin],
-    },
-    {
-      heading: 'What December did: almost everything held',
-      paragraphs: [
-        'October opened fiscal year 2027 with a reset. November moved several categories forward. December then held all of them. The one employment-based change was EB-5 China, which advanced one month.',
-        'That leaves January with very little recent movement to build on. For most categories the last forward step was in November.',
-      ],
-      table: novemberToDecember,
-      sources: [novemberBulletin, decemberBulletin],
-    },
-    {
-      heading: 'The retrogression warning and the new quarter',
-      paragraphs: [
-        'Section B of the December bulletin explains the hold. The State Department says immigrant visa issuance rates have decreased, and that it had advanced dates in recent months so that enough applicants could use the fiscal year 2027 visa numbers.',
-        'It then warns that retrogression may be necessary in the upcoming months to keep issuances within the annual limits. It adds that categories may become unavailable before the fiscal year ends if annual, category or per-country limits are reached.',
-        'January 1 is also the start of the second quarter of fiscal year 2027. The law limits each of the first three quarters to 27 percent of the year’s family and employment visas. A new quarter gives the Department a fresh quarterly limit to work within. It does not mean dates must move.',
-        'Put together, the December text points toward caution. A hold fits it. A step back in some categories fits it too. A broad jump forward would not.',
-      ],
-      sources: [decemberBulletin, quarterlyLimit],
-    },
-    {
-      heading: 'January 2027 scenarios by category',
-      paragraphs: [
-        'No one outside the State Department knows the January dates before they are published. The honest way to "predict" them is to show where each category lands if its last forward step repeats, and then say why that may not happen.',
-        'The table does the arithmetic. In December, none of these steps repeated.',
+        'On December 19, this page showed where each category would land if its last forward step repeated. It was arithmetic, not a forecast.',
       ],
       table: januaryScenarios,
-      bullets: [
-        'EB-2 India: held at November 1, 2013 in October, November and December. A hold is the base case. After the retrogression warning, a jump of months would be a surprise.',
-        'EB-1 India: held at February 1, 2023 since the October reset. A hold is the base case here too.',
-        'EB-3 India: moved three weeks in November and paused in December. If the November step returns, January would land near February 12, 2014. Another pause is just as consistent.',
-        'EB-2 and EB-3 for all other countries: both recovered part of their October retrogression in November, then held in December at April 1, 2025 and June 15, 2024.',
-        'China: EB-1 and EB-3 took small steps in November and paused in December. EB-2 China has held at October 1, 2021 all fiscal year. EB-5 China moved one month in December.',
-      ],
-      note: 'Read these as arithmetic, not odds. The Department allocates numbers month by month against annual, quarterly and per-country limits. A category can hold for months and then jump, or advance and then retrogress.',
       sources: [novemberBulletin, decemberBulletin],
     },
     {
-      heading: 'Dates for Filing and the USCIS chart choice',
+      heading: 'How the scenarios compared with the official dates',
       paragraphs: [
-        'For adjustment of status inside the United States, the chart USCIS selects matters as much as the dates. USCIS accepted the Dates for Filing chart for all family and employment categories in October, November and December 2026.',
-        'If USCIS uses Dates for Filing again and the dates hold, the question for an India EB-2 or EB-3 applicant stays the same: is the priority date before January 15, 2015?',
-        'If USCIS switches to the Final Action Dates chart, far fewer people can file. At December’s numbers, the India EB-2 cutoff would be November 1, 2013 instead of January 15, 2015.',
-        'December’s chart applies to applications filed in December. If your priority date is already before the December Dates for Filing cutoff, ask your attorney whether to file now instead of waiting for January.',
+        'They were too cautious. All nine categories moved further than the arithmetic. This page called a hold the base case for EB-1 and EB-2 India, and said a jump of months would be a surprise for EB-2 India. Both moved four months.',
+        'The lesson is the same as in earlier months. A specific cutoff is a guess until the official index shows the bulletin.',
       ],
-      table: decemberDatesForFiling,
-      sources: [decemberBulletin, uscisCharts],
+      table: januaryScenarioResults,
+      sources: [decemberBulletin, januaryBulletin],
     },
     {
-      heading: 'Family-sponsored categories',
+      heading: 'Family-sponsored categories in January',
       paragraphs: [
-        'Family categories slowed in December after a strong November. F2A moved one month and F4 India moved two months. F1, F2B, F3 and F4 for most countries did not change.',
+        'F2A is the only family category that moved in the Final Action chart. It advances one month to December 22, 2026, and one month to June 22, 2026 for Mexico. F1, F2B, F3 and F4 did not change for any country.',
+        'F2A stays current for every country in the Dates for Filing chart, the one USCIS accepts in January.',
       ],
-      table: decemberFamilyMovement,
-      sources: [novemberBulletin, decemberBulletin],
+      table: januaryFamilyMovement,
+      sources: [decemberBulletin, januaryBulletin, uscisCharts],
     },
     {
-      heading: 'What OPT and STEM OPT workers should do before the release',
+      heading: 'What OPT and STEM OPT workers should do now',
       paragraphs: [
         'Green-card timing and F-1 work authorization run on separate clocks. A priority date becoming current does not extend an OPT or STEM OPT EAD, and an EAD expiring does not pause a priority date.',
       ],
       numbered: [
-        'Write down your category, country of chargeability and priority date from the I-140 notice. Confirm them with your employer’s attorney.',
-        'Compare your priority date with the December Dates for Filing cutoff. If it is earlier, ask the attorney about filing in December.',
-        'Save the December tables above so you can compare the January bulletin line by line.',
-        'Track the I-765 (OPT or STEM OPT), any I-140 and any I-485 or I-131 receipts separately. Keep SEVP Portal reporting current whatever the bulletin says.',
+        'Compare your priority date with the January Dates for Filing cutoff for your category and country.',
+        'If it is earlier, ask your employer’s attorney what an I-485 package would need. The retrogression warning is a reason not to wait.',
+        'Track the I-765 (OPT or STEM OPT), any I-140 and any I-485 or I-131 receipts separately. An update on one is not a decision on another.',
+        'Keep SEVP Portal reporting current whatever the bulletin says.',
       ],
       links: [
         { label: 'How to track an I-140 case', href: '/blog/i-140-case-status-tracking' },
         { label: 'I-485 and green card status tracking', href: '/blog/i-485-green-card-status-tracking' },
         { label: 'OPT to green card paths: EB-2 NIW', href: '/blog/eb2-niw-green-card-opt' },
-      ],
-    },
-    {
-      heading: 'How this page will be updated',
-      paragraphs: [
-        'When the State Department publishes the January 2027 bulletin, we will rewrite this page with the official Final Action Dates and Dates for Filing, a December-to-January comparison, and the USCIS chart selection once USCIS posts it.',
-        'The scenario table will stay below the official numbers, so you can see how the arithmetic compared with what happened.',
-      ],
-      links: [
         { label: 'December 2026 Visa Bulletin: official dates', href: '/blog/december-2026-visa-bulletin-predictions' },
-        { label: 'November 2026 Visa Bulletin: official dates vs predictions', href: '/blog/november-2026-visa-bulletin-predictions-opt-workers' },
       ],
     },
   ],
   checklist: [
     'Confirm category, chargeability and priority date from the I-140 notice.',
-    'Check the December Dates for Filing cutoff while the December window is open.',
-    'Bookmark the State Department index and the USCIS chart page.',
-    'Compare January line by line against the December tables above.',
+    'Check the January Dates for Filing cutoff, not only the Final Action Date.',
+    'If your date is before the cutoff, ask your attorney about filing in January.',
+    'Bookmark the State Department index and the USCIS chart page for February.',
     'Keep OPT and STEM OPT deadlines and SEVP reporting on their own calendar.',
   ],
   mistakes: [
-    'Sharing a scenario date as if it were an official January cutoff.',
-    'Waiting for January when your date is already inside the December filing window.',
-    'Checking the State Department bulletin but not the USCIS chart selection.',
+    'Reading the Final Action chart when USCIS accepts Dates for Filing this month.',
+    'Assuming a date that is current in January will stay current.',
+    'Filing in December against a January cutoff. The January chart applies to January filings.',
     'Assuming an I-140 approval or a current priority date authorizes work after an EAD expires.',
   ],
   faq: [
     {
-      question: 'When will the January 2027 Visa Bulletin be released?',
+      question: 'Has the January 2027 Visa Bulletin been released?',
       answer:
-        'The State Department has not announced a date. Bulletins usually appear around the middle of the month before they take effect. The January 2027 bulletin was not on the official index on December 19, 2026. Check the index, not a prediction site.',
+        'Yes. The State Department index lists the January 2027 bulletin, dated internally December 17, 2026, and USCIS has posted its January chart selection.',
     },
     {
-      question: 'Will EB-2 India move in January 2027?',
+      question: 'Did EB-2 India move in January 2027?',
       answer:
-        'It cannot be known before publication. EB-2 India held at November 1, 2013 in October, November and December. A hold fits the pattern and the retrogression warning. A jump of months does not.',
+        'Yes. The EB-2 India Final Action Date moved four months, from November 1, 2013 to March 1, 2014. Its Date for Filing stayed at January 15, 2015.',
     },
     {
-      question: 'Will EB-3 India advance in January 2027?',
+      question: 'Did EB-3 India move in January 2027?',
       answer:
-        'EB-3 India moved three weeks in November and held at January 22, 2014 in December. If the November step returns, January would land near February 12, 2014. A second pause is just as consistent.',
+        'Yes. The EB-3 India Final Action Date moved four months, from January 22, 2014 to May 22, 2014. Its Date for Filing stayed at January 15, 2015.',
     },
     {
-      question: 'Will dates retrogress in January 2027?',
+      question: 'Did any dates retrogress in January 2027?',
       answer:
-        'It is possible. The December bulletin says retrogression may be necessary in the upcoming months to stay within the annual limits. It does not name a month.',
+        'No employment-based or family-sponsored date moved back. The bulletin still says retrogression may be necessary in the upcoming months to stay within the annual limits.',
     },
     {
-      question: 'Which chart will USCIS use in January 2027?',
+      question: 'Which chart does USCIS accept for January 2027?',
       answer:
-        'USCIS has not said. It used the Dates for Filing chart for family and employment adjustment filings in October, November and December 2026. On December 19 its page listed next month’s charts as "coming soon".',
+        'USCIS says all family-sponsored and employment-based adjustment of status filings must use the Dates for Filing chart in January 2027.',
     },
     {
       question: 'Does a current priority date extend my OPT or STEM OPT?',
@@ -268,12 +330,12 @@ export const januaryBulletinPredictions = defineArticle({
         'No. OPT and STEM OPT authorization depend on the F-1 rules and the EAD dates. A pending or approved I-485 can lead to a separate EAD, but that is a different application with its own receipt.',
     },
   ],
-  sources: [decemberBulletin, novemberBulletin, uscisCharts, quarterlyLimit, source.visaBulletin],
+  sources: [januaryBulletin, decemberBulletin, novemberBulletin, uscisCharts, source.visaBulletin],
   related: [
     { label: 'December 2026 Visa Bulletin: official dates', href: '/blog/december-2026-visa-bulletin-predictions' },
     { label: 'November 2026 Visa Bulletin: official dates vs predictions', href: '/blog/november-2026-visa-bulletin-predictions-opt-workers' },
     { label: 'I-140 case status tracking', href: '/blog/i-140-case-status-tracking' },
-    { label: 'Boletín de visas de enero 2027: predicciones (en español)', href: `/blog/${ES_SLUG}` },
+    { label: 'Boletín de visas de enero 2027: fechas oficiales (en español)', href: `/blog/${ES_SLUG}` },
   ],
 });
 
@@ -283,10 +345,10 @@ export const boletinEnero2027Predicciones = defineArticle({
   lang: 'es',
   translations: { en: EN_SLUG },
   title:
-    'Boletín de visas de enero 2027: predicciones para EB-1, EB-2 y EB-3 (India, China y resto del mundo)',
-  seoTitle: 'Boletín de visas enero 2027: predicciones EB-1, EB-2, EB-3',
+    'Boletín de visas de enero 2027: fechas oficiales frente a las predicciones para EB-1, EB-2 y EB-3',
+  seoTitle: 'Boletín de visas enero 2027: fechas oficiales EB-1 a EB-3',
   description:
-    'Predicciones del Boletín de visas de enero 2027 con las tablas oficiales de noviembre y diciembre: qué se mantuvo, el aviso de retroceso, cuándo sale y qué gráfico usa USCIS.',
+    'Boletín de visas de enero 2027 oficial: EB-1, EB-2 y EB-3 India avanzan cuatro meses. Final Action Dates, Dates for Filing, cambios desde diciembre y el gráfico de USCIS.',
   category: 'Boletín de visas',
   tags: [
     'boletín de visas enero 2027',
@@ -296,9 +358,9 @@ export const boletinEnero2027Predicciones = defineArticle({
     'EB-3',
     'Dates for Filing',
   ],
-  readTime: '9 min de lectura',
+  readTime: '8 min de lectura',
   publishedDate: '2026-12-19',
-  modifiedDate: '2026-12-19',
+  modifiedDate: '2026-12-24',
   newsSitemapEligible: true,
   newsPublishedAt: '2026-12-19T17:30:00Z',
   cta: 'green-card',
@@ -306,193 +368,175 @@ export const boletinEnero2027Predicciones = defineArticle({
   imageAlt:
     'Portada de TrackMyOPT: predicciones del Boletín de visas de enero 2027 con las pausas de diciembre para EB-2 y EB-3 India.',
   imageCaption:
-    'Portada hecha con las tablas oficiales de noviembre y diciembre de 2026. Son escenarios, no un pronóstico.',
-  badgeLabel: 'Panorama mensual · se actualiza al publicarse',
+    'Portada de la versión previa a la publicación. Las tablas de abajo son las cifras oficiales de enero.',
+  badgeLabel: 'Actualizado con el boletín oficial',
   reviewLabel: 'Revisado con las tablas oficiales del Departamento de Estado',
   statusNote:
-    'Revisado el 19 de diciembre de 2026: el índice del Departamento de Estado muestra diciembre 2026 como el boletín vigente y el siguiente como "próximamente". USCIS también indica los gráficos del mes siguiente como "próximamente". Esta página todavía no tiene fechas oficiales de enero 2027. Cada cifra de enero es un cálculo sobre las tablas publicadas y está marcada así. Reescribiremos esta página con las tablas oficiales cuando salga el boletín.',
+    'Actualizado el 24 de diciembre de 2026: el Departamento de Estado publicó el boletín de enero 2027 (fecha interna del 17 de diciembre de 2026). USCIS indica que en enero todas las categorías familiares y por empleo deben usar el gráfico de Dates for Filing. Las tablas de abajo son las cifras oficiales. Los escenarios que esta página mostraba antes de la publicación se conservan en una sección.',
   directAnswer:
-    'El Boletín de visas de enero 2027 no estaba en el índice del Departamento de Estado el 19 de diciembre de 2026. Hasta que aparezca, las fechas de diciembre son las últimas oficiales: EB-1 India en el 1 de febrero de 2023, EB-2 India en el 1 de noviembre de 2013 y EB-3 India en el 22 de enero de 2014. Diciembre mantuvo todas las fechas de EB-1, EB-2 y EB-3 y advirtió que puede ser necesario un retroceso en los próximos meses. El escenario base para enero es otra pausa, y un paso atrás es posible. USCIS aceptó el gráfico de Dates for Filing en octubre, noviembre y diciembre. Para enero vuelve a elegir.',
+    'El Boletín de visas de enero 2027 adelanta EB-1, EB-2 y EB-3. India avanza cuatro meses en las tres: EB-1 hasta el 1 de junio de 2023, EB-2 hasta el 1 de marzo de 2014 y EB-3 hasta el 22 de mayo de 2014. EB-2 para el resto del mundo avanza nueve meses hasta el 1 de enero de 2026 y EB-3 China avanza 17 meses hasta el 22 de junio de 2023. USCIS acepta el gráfico de Dates for Filing para las solicitudes de ajuste de enero. Las Dates for Filing de EB-2 y EB-3 India siguen en el 15 de enero de 2015. El boletín repite el aviso de que puede ser necesario un retroceso en los próximos meses.',
   keyTakeaways: [
-    'Diciembre mantuvo todas las Final Action Dates de EB-1, EB-2 y EB-3. Solo avanzó EB-5 China, un mes.',
-    'El boletín de diciembre dice que puede ser necesario un retroceso en los próximos meses. La pausa es el escenario base para enero. Un paso atrás no sería una sorpresa.',
-    'El 1 de enero empieza el segundo trimestre del año fiscal 2027. La ley limita cada uno de los tres primeros trimestres al 27 por ciento de las visas del año. Un trimestre nuevo no promete avances.',
-    'USCIS aceptó el gráfico de Dates for Filing en octubre, noviembre y diciembre de 2026. La elección de enero es aparte.',
+    'EB-1, EB-2 y EB-3 India avanzan cuatro meses cada una en el gráfico de Final Action.',
+    'EB-2 para el resto del mundo avanza nueve meses hasta el 1 de enero de 2026. EB-3 China avanza 17 meses, el paso más grande de la tabla por empleo.',
+    'USCIS acepta el gráfico de Dates for Filing en enero. Es el cuarto mes seguido.',
+    'El Departamento de Estado vuelve a decir que puede ser necesario un retroceso en los próximos meses. No hay garantía de que estas fechas duren.',
     'Nada de esto cambia la fecha de un EAD de OPT o STEM OPT. Sigue por separado el I-765 y cualquier recibo de I-140 o I-485.',
   ],
   sections: [
     {
-      heading: 'Cuándo sale el Boletín de visas de enero 2027',
+      heading: 'Final Action Dates oficiales de enero 2027',
       paragraphs: [
-        'El Departamento de Estado publica cada boletín en el mes anterior al que corresponde, normalmente hacia la mitad. No promete una fecha. El boletín de diciembre 2026 lleva fecha interna del 13 de noviembre.',
-        'El 19 de diciembre de 2026, el índice oficial mostraba diciembre 2026 como el boletín vigente y el siguiente como "próximamente". La página de gráficos de USCIS decía lo mismo de los gráficos del mes siguiente.',
-        'El día de la publicación importan dos páginas. El boletín del Departamento de Estado fija las Final Action Dates (fechas de acción final) y las Dates for Filing (fechas para presentar). Después USCIS indica, en su propia página, qué gráfico pueden usar ese mes quienes piden el ajuste de estatus.',
+        'Estas son las Final Action Dates (fechas de acción final) por empleo del boletín de enero 2027. La fecha de prioridad debe ser anterior a la fecha indicada. "C" significa "current" (disponible para todas las fechas).',
       ],
-      bullets: [
-        'Índice oficial del boletín: travel.state.gov, Visa Bulletin.',
-        'Elección de gráfico de USCIS: la página Adjustment of Status Filing Charts, que se actualiza después de cada boletín.',
-        'Si un sitio de predicciones muestra fechas de enero antes que el índice, son estimaciones.',
+      table: translate(
+        { ...januaryFinalAction, rows: esRows(januaryFinalAction.rows) },
+        ES_COUNTRY_COLUMNS,
+        'Boletín de visas de enero 2027, Final Action Dates por empleo (oficial). "C" = current.'
+      ),
+      note: 'Las tres categorías reservadas de EB-5 (rural, alto desempleo e infraestructura) están "current" para todos los países.',
+      sources: [januaryBulletin],
+    },
+    {
+      heading: 'Qué cambió de diciembre a enero',
+      paragraphs: [
+        'Diciembre mantuvo todas las fechas de EB-1, EB-2 y EB-3. Enero adelanta todas las que tienen fecha de corte. Ninguna fecha por empleo retrocedió.',
+        'Other Workers solo avanzó para India. EB-4 no se movió.',
+      ],
+      table: translate(
+        { ...decemberToJanuary, rows: esCategoryRows(decemberToJanuary) },
+        ['Categoría', 'Diciembre 2026', 'Enero 2027', 'Movimiento'],
+        'Final Action Dates por empleo: diciembre 2026 frente a enero 2027 (oficial).'
+      ),
+      sources: [decemberBulletin, januaryBulletin],
+    },
+    {
+      heading: 'Dates for Filing y la elección de gráfico de USCIS',
+      paragraphs: [
+        'USCIS indica que en enero de 2027 todas las solicitudes de ajuste familiares y por empleo deben usar el gráfico de Dates for Filing (fechas para presentar). Usó el mismo gráfico en octubre, noviembre y diciembre.',
+        'Para India, EB-1 sigue en el 1 de julio de 2024 y EB-2 y EB-3 siguen en el 15 de enero de 2015. Con este gráfico, los cortes para presentar de EB-1, EB-2 y EB-3 India son los mismos que en diciembre.',
+        'Para el resto del mundo, EB-2 avanza cinco meses hasta el 15 de agosto de 2026, EB-3 avanza tres meses hasta el 1 de noviembre de 2024 y Other Workers avanza dos meses hasta el 1 de septiembre de 2022. EB-5 India avanza un año hasta el 1 de mayo de 2025. China no cambió.',
+        'Si tu fecha de prioridad es anterior al corte y cumples los demás requisitos, pregunta a tu abogado sobre presentar el Formulario I-485 en enero.',
+      ],
+      table: translate(
+        { ...januaryDatesForFiling, rows: esRows(januaryDatesForFiling.rows) },
+        ES_COUNTRY_COLUMNS,
+        'Boletín de visas de enero 2027, Dates for Filing por empleo (oficial). USCIS acepta este gráfico para las solicitudes de ajuste de enero.'
+      ),
+      sources: [januaryBulletin, decemberBulletin, uscisCharts],
+    },
+    {
+      heading: 'El aviso de retroceso sigue ahí',
+      paragraphs: [
+        'El boletín de enero dice que el ritmo de emisión de visas de inmigrante ha bajado y que en los últimos meses se adelantaron fechas para que suficientes solicitantes usaran los números de visa del año fiscal 2027.',
+        'Repite que puede ser necesario un retroceso en los próximos meses para mantener las emisiones dentro de los límites anuales. Algunas categorías también pueden quedar no disponibles antes de que termine el año fiscal si se alcanzan los límites anuales, por categoría o por país.',
+        'Una fecha disponible en enero puede dejar de estarlo. Si la tuya es anterior al corte que necesitas, habla ya con el abogado de tu empleador.',
+        'El boletín también dice que la categoría EB-4 de ciertos trabajadores religiosos se extiende hasta el 19 de marzo de 2027.',
       ],
       figure: {
         src: ILLUSTRATION,
         alt: 'Personas con carpetas cerradas esperan en una fila detenida en una sala luminosa.',
         caption:
-          'Diciembre mantuvo en su lugar casi todas las fechas por empleo. Ilustración generada con IA.',
+          'La fila se detuvo en diciembre y avanzó en enero. Puede volver a parar. Ilustración generada con IA.',
         width: 1200,
         height: 675,
       },
-      sources: [source.visaBulletin, decemberBulletin, uscisCharts],
+      sources: [januaryBulletin],
     },
     {
-      heading: 'El punto de partida: Final Action Dates oficiales de diciembre 2026',
+      heading: 'Los escenarios que mostraba esta página antes de la publicación',
       paragraphs: [
-        'Todos los escenarios de enero parten de la tabla de diciembre. Estas son las Final Action Dates por empleo del boletín de diciembre 2026. La fecha de prioridad debe ser anterior a la fecha indicada. "C" significa "current" (disponible para todas las fechas).',
+        'El 19 de diciembre, esta página mostraba dónde quedaría cada categoría si se repitiera su último avance. Era aritmética, no un pronóstico.',
       ],
       table: translate(
-        { ...decemberFinalAction, rows: esRows(decemberFinalAction.rows) },
-        ES_COUNTRY_COLUMNS,
-        'Boletín de visas de diciembre 2026, Final Action Dates por empleo (oficial). "C" = current.'
-      ),
-      sources: [decemberBulletin],
-    },
-    {
-      heading: 'Qué hizo diciembre: casi todo se mantuvo',
-      paragraphs: [
-        'Octubre abrió el año fiscal 2027 con un reinicio. Noviembre adelantó varias categorías. Diciembre las mantuvo todas. El único cambio por empleo fue EB-5 China, que avanzó un mes.',
-        'Por eso enero tiene muy poco movimiento reciente en que apoyarse. En la mayoría de las categorías, el último avance fue en noviembre.',
-      ],
-      table: translate(
-        { ...novemberToDecember, rows: esRows(novemberToDecember.rows).map((row) => [esCategory(row[0]), ...row.slice(1)]) },
-        ['Categoría', 'Noviembre 2026', 'Diciembre 2026', 'Movimiento'],
-        'Final Action Dates por empleo: noviembre 2026 frente a diciembre 2026 (oficial).'
-      ),
-      sources: [novemberBulletin, decemberBulletin],
-    },
-    {
-      heading: 'El aviso de retroceso y el trimestre nuevo',
-      paragraphs: [
-        'La sección B del boletín de diciembre explica la pausa. El Departamento de Estado dice que el ritmo de emisión de visas de inmigrante ha bajado y que en los últimos meses había adelantado fechas para que suficientes solicitantes usaran los números de visa del año fiscal 2027.',
-        'Después advierte que puede ser necesario un retroceso en los próximos meses para mantener las emisiones dentro de los límites anuales. Añade que algunas categorías pueden quedar no disponibles antes de que termine el año fiscal si se alcanzan los límites anuales, por categoría o por país.',
-        'El 1 de enero también empieza el segundo trimestre del año fiscal 2027. La ley limita cada uno de los tres primeros trimestres al 27 por ciento de las visas familiares y por empleo del año. Un trimestre nuevo le da al Departamento un límite trimestral nuevo. No significa que las fechas deban avanzar.',
-        'En conjunto, el texto de diciembre apunta a la cautela. Una pausa encaja. Un paso atrás en algunas categorías también. Un avance amplio no.',
-      ],
-      sources: [decemberBulletin, quarterlyLimit],
-    },
-    {
-      heading: 'Escenarios de enero 2027 por categoría',
-      paragraphs: [
-        'Nadie fuera del Departamento de Estado conoce las fechas de enero antes de que se publiquen. La forma honesta de "predecirlas" es mostrar dónde queda cada categoría si se repite su último avance, y luego explicar por qué puede no pasar.',
-        'La tabla hace el cálculo. En diciembre no se repitió ninguno de esos pasos.',
-      ],
-      table: translate(
-        { ...januaryScenarios, rows: esScenarioRows },
+        { ...januaryScenarios, rows: esCategoryRows(januaryScenarios) },
         ['Categoría', 'Diciembre 2026 (oficial)', 'Si se repite el último avance', 'Qué observar'],
-        'Solo aritmética de escenarios: la Final Action Date que alcanzaría cada categoría en enero 2027 si se repitiera su último avance de este año fiscal. No es un pronóstico.'
-      ),
-      bullets: [
-        'EB-2 India: se mantuvo en el 1 de noviembre de 2013 en octubre, noviembre y diciembre. La pausa es el escenario base. Después del aviso de retroceso, un salto de meses sería una sorpresa.',
-        'EB-1 India: sigue en el 1 de febrero de 2023 desde el reinicio de octubre. Aquí también la pausa es el escenario base.',
-        'EB-3 India: avanzó tres semanas en noviembre y se detuvo en diciembre. Si vuelve el paso de noviembre, enero quedaría cerca del 12 de febrero de 2014. Otra pausa encaja igual.',
-        'EB-2 y EB-3 para el resto del mundo: las dos recuperaron en noviembre parte del retroceso de octubre y en diciembre se mantuvieron en el 1 de abril de 2025 y el 15 de junio de 2024.',
-        'China: EB-1 y EB-3 dieron pasos pequeños en noviembre y se detuvieron en diciembre. EB-2 China lleva todo el año fiscal en el 1 de octubre de 2021. EB-5 China avanzó un mes en diciembre.',
-      ],
-      note: 'Léelo como aritmética, no como probabilidades. El Departamento asigna números mes a mes según límites anuales, trimestrales y por país. Una categoría puede quedarse quieta varios meses y luego saltar, o avanzar y luego retroceder.',
-      sources: [novemberBulletin, decemberBulletin],
-    },
-    {
-      heading: 'Dates for Filing y la elección de gráfico de USCIS',
-      paragraphs: [
-        'Para el ajuste de estatus dentro de Estados Unidos, el gráfico que elige USCIS importa tanto como las fechas. USCIS aceptó el gráfico de Dates for Filing para todas las categorías familiares y por empleo en octubre, noviembre y diciembre de 2026.',
-        'Si USCIS vuelve a usar Dates for Filing y las fechas se mantienen, la pregunta para EB-2 o EB-3 de India sigue igual: ¿la fecha de prioridad es anterior al 15 de enero de 2015?',
-        'Si USCIS cambia al gráfico de Final Action Dates, muchas menos personas pueden presentar. Con las cifras de diciembre, el corte de EB-2 India sería el 1 de noviembre de 2013 en lugar del 15 de enero de 2015.',
-        'El gráfico de diciembre vale para las solicitudes presentadas en diciembre. Si tu fecha de prioridad ya es anterior al corte de Dates for Filing de diciembre, pregunta a tu abogado si conviene presentar ahora en vez de esperar a enero.',
-      ],
-      table: translate(
-        { ...decemberDatesForFiling, rows: esRows(decemberDatesForFiling.rows) },
-        ['Categoría', 'Resto del mundo', 'China', 'India'],
-        'Boletín de visas de diciembre 2026, Dates for Filing por empleo (oficial). USCIS acepta este gráfico para las solicitudes de ajuste de diciembre.'
-      ),
-      sources: [decemberBulletin, uscisCharts],
-    },
-    {
-      heading: 'Categorías familiares',
-      paragraphs: [
-        'Las categorías familiares frenaron en diciembre después de un noviembre fuerte. F2A avanzó un mes y F4 India avanzó dos meses. F1, F2B, F3 y F4 para la mayoría de países no cambiaron.',
-      ],
-      table: translate(
-        { ...decemberFamilyMovement, rows: esRows(decemberFamilyMovement.rows).map((row) => [esCategory(row[0]), ...row.slice(1)]) },
-        ['Categoría', 'Noviembre 2026', 'Diciembre 2026', 'Movimiento'],
-        'Final Action Dates familiares, resto del mundo salvo que se indique: noviembre 2026 frente a diciembre 2026 (oficial).'
+        'Publicado el 19 de diciembre, antes del boletín. Solo aritmética de escenarios: dónde quedaría cada Final Action Date si se repitiera su último avance de este año fiscal.'
       ),
       sources: [novemberBulletin, decemberBulletin],
     },
     {
-      heading: 'Qué deben hacer quienes trabajan con OPT y STEM OPT antes de la publicación',
+      heading: 'Cómo quedaron los escenarios frente a las fechas oficiales',
+      paragraphs: [
+        'Fueron demasiado cautos. Las nueve categorías avanzaron más que el cálculo. Esta página decía que la pausa era el escenario base para EB-1 y EB-2 India, y que un salto de meses sería una sorpresa en EB-2 India. Las dos avanzaron cuatro meses.',
+        'La lección es la misma de los meses anteriores. Una fecha concreta es una estimación hasta que el índice oficial muestra el boletín.',
+      ],
+      table: translate(
+        { ...januaryScenarioResults, rows: esCategoryRows(januaryScenarioResults) },
+        ['Categoría', 'Escenario', 'Enero 2027 (oficial)', 'Resultado'],
+        'La aritmética de escenarios previa a la publicación frente a las Final Action Dates oficiales de enero 2027.'
+      ),
+      sources: [decemberBulletin, januaryBulletin],
+    },
+    {
+      heading: 'Categorías familiares en enero',
+      paragraphs: [
+        'F2A es la única categoría familiar que avanzó en el gráfico de Final Action. Avanza un mes hasta el 22 de diciembre de 2026, y un mes hasta el 22 de junio de 2026 para México. F1, F2B, F3 y F4 no cambiaron para ningún país.',
+        'F2A sigue "current" para todos los países en el gráfico de Dates for Filing, el que USCIS acepta en enero.',
+      ],
+      table: translate(
+        { ...januaryFamilyMovement, rows: esCategoryRows(januaryFamilyMovement) },
+        ['Categoría', 'Diciembre 2026', 'Enero 2027', 'Movimiento'],
+        'Final Action Dates familiares, resto del mundo salvo que se indique: diciembre 2026 frente a enero 2027 (oficial).'
+      ),
+      sources: [decemberBulletin, januaryBulletin, uscisCharts],
+    },
+    {
+      heading: 'Qué deben hacer ahora quienes trabajan con OPT y STEM OPT',
       paragraphs: [
         'El tiempo de la residencia permanente y la autorización de trabajo F-1 corren en relojes distintos. Que una fecha de prioridad quede "current" no extiende un EAD de OPT o STEM OPT, y que un EAD venza no pausa la fecha de prioridad.',
       ],
       numbered: [
-        'Anota tu categoría, país de cargo y fecha de prioridad con el aviso del I-140. Confírmalos con el abogado de tu empleador.',
-        'Compara tu fecha de prioridad con el corte de Dates for Filing de diciembre. Si es anterior, pregunta al abogado sobre presentar en diciembre.',
-        'Guarda las tablas de diciembre de arriba para comparar el boletín de enero línea por línea.',
-        'Sigue por separado los recibos del I-765 (OPT o STEM OPT), del I-140 y de cualquier I-485 o I-131. Mantén al día los reportes en el SEVP Portal diga lo que diga el boletín.',
+        'Compara tu fecha de prioridad con el corte de Dates for Filing de enero para tu categoría y país.',
+        'Si es anterior, pregunta al abogado de tu empleador qué necesitaría un paquete de I-485. El aviso de retroceso es una razón para no esperar.',
+        'Sigue por separado los recibos del I-765 (OPT o STEM OPT), del I-140 y de cualquier I-485 o I-131. Una actualización en uno no es una decisión en otro.',
+        'Mantén al día los reportes en el SEVP Portal diga lo que diga el boletín.',
       ],
       links: [
         { label: 'Cómo seguir un caso I-140 (en inglés)', href: '/blog/i-140-case-status-tracking' },
         { label: 'De OPT a la residencia: EB-2 NIW (en inglés)', href: '/blog/eb2-niw-green-card-opt' },
-      ],
-    },
-    {
-      heading: 'Cómo se actualizará esta página',
-      paragraphs: [
-        'Cuando el Departamento de Estado publique el boletín de enero 2027, reescribiremos esta página con las Final Action Dates y las Dates for Filing oficiales, una comparación de diciembre a enero y la elección de gráfico de USCIS cuando USCIS la publique.',
-        'La tabla de escenarios quedará debajo de las cifras oficiales, para que veas cómo salió el cálculo frente a lo que pasó.',
-        'La versión en inglés de esta guía contiene las mismas tablas y se actualiza al mismo tiempo.',
-      ],
-      links: [
-        { label: 'January 2027 Visa Bulletin predictions (English version)', href: `/blog/${EN_SLUG}` },
+        { label: 'January 2027 Visa Bulletin: official dates (English version)', href: `/blog/${EN_SLUG}` },
         { label: 'Boletín de visas de diciembre 2026: fechas oficiales', href: '/blog/boletin-de-visas-diciembre-2026-predicciones' },
       ],
     },
   ],
   checklist: [
     'Confirma categoría, país de cargo y fecha de prioridad con el aviso del I-140.',
-    'Revisa el corte de Dates for Filing de diciembre mientras siga abierta la ventana de diciembre.',
-    'Guarda el índice del Departamento de Estado y la página de gráficos de USCIS.',
-    'Compara enero línea por línea con las tablas de diciembre de arriba.',
+    'Revisa el corte de Dates for Filing de enero, no solo la Final Action Date.',
+    'Si tu fecha es anterior al corte, pregunta a tu abogado sobre presentar en enero.',
+    'Guarda el índice del Departamento de Estado y la página de gráficos de USCIS para febrero.',
     'Mantén los plazos de OPT y STEM OPT y los reportes SEVP en su propio calendario.',
   ],
   mistakes: [
-    'Compartir una fecha de escenario como si fuera un corte oficial de enero.',
-    'Esperar a enero cuando tu fecha ya entra en la ventana de presentación de diciembre.',
-    'Revisar el boletín del Departamento de Estado pero no la elección de gráfico de USCIS.',
+    'Leer el gráfico de Final Action cuando USCIS acepta Dates for Filing este mes.',
+    'Suponer que una fecha disponible en enero seguirá disponible.',
+    'Presentar en diciembre con un corte de enero. El gráfico de enero vale para las solicitudes de enero.',
     'Suponer que una aprobación de I-140 o una fecha de prioridad "current" autoriza a trabajar después de que vence el EAD.',
   ],
   faq: [
     {
-      question: '¿Cuándo sale el Boletín de visas de enero 2027?',
+      question: '¿Ya salió el Boletín de visas de enero 2027?',
       answer:
-        'El Departamento de Estado no ha anunciado una fecha. Los boletines suelen aparecer hacia la mitad del mes anterior al que corresponden. El boletín de enero 2027 no estaba en el índice oficial el 19 de diciembre de 2026. Revisa el índice, no un sitio de predicciones.',
+        'Sí. El índice del Departamento de Estado muestra el boletín de enero 2027, con fecha interna del 17 de diciembre de 2026, y USCIS ya publicó su elección de gráfico para enero.',
     },
     {
-      question: '¿Avanzará EB-2 India en enero 2027?',
+      question: '¿Avanzó EB-2 India en enero 2027?',
       answer:
-        'No se puede saber antes de la publicación. EB-2 India se mantuvo en el 1 de noviembre de 2013 en octubre, noviembre y diciembre. Una pausa encaja con el patrón y con el aviso de retroceso. Un salto de meses no.',
+        'Sí. La Final Action Date de EB-2 India avanzó cuatro meses, del 1 de noviembre de 2013 al 1 de marzo de 2014. Su Date for Filing siguió en el 15 de enero de 2015.',
     },
     {
-      question: '¿Avanzará EB-3 India en enero 2027?',
+      question: '¿Avanzó EB-3 India en enero 2027?',
       answer:
-        'EB-3 India avanzó tres semanas en noviembre y en diciembre se mantuvo en el 22 de enero de 2014. Si vuelve el paso de noviembre, enero quedaría cerca del 12 de febrero de 2014. Una segunda pausa encaja igual.',
+        'Sí. La Final Action Date de EB-3 India avanzó cuatro meses, del 22 de enero de 2014 al 22 de mayo de 2014. Su Date for Filing siguió en el 15 de enero de 2015.',
     },
     {
-      question: '¿Habrá un retroceso en enero 2027?',
+      question: '¿Hubo algún retroceso en enero 2027?',
       answer:
-        'Es posible. El boletín de diciembre dice que puede ser necesario un retroceso en los próximos meses para respetar los límites anuales. No dice en qué mes.',
+        'Ninguna fecha por empleo ni familiar retrocedió. El boletín sigue diciendo que puede ser necesario un retroceso en los próximos meses para respetar los límites anuales.',
     },
     {
-      question: '¿Qué gráfico usará USCIS en enero 2027?',
+      question: '¿Qué gráfico acepta USCIS en enero 2027?',
       answer:
-        'USCIS no lo ha dicho. Usó el gráfico de Dates for Filing para las solicitudes de ajuste familiares y por empleo en octubre, noviembre y diciembre de 2026. El 19 de diciembre su página indicaba los gráficos del mes siguiente como "próximamente".',
+        'USCIS indica que todas las solicitudes de ajuste de estatus familiares y por empleo deben usar el gráfico de Dates for Filing en enero de 2027.',
     },
     {
       question: '¿Una fecha de prioridad "current" extiende mi OPT o STEM OPT?',
@@ -500,9 +544,9 @@ export const boletinEnero2027Predicciones = defineArticle({
         'No. La autorización de OPT y STEM OPT depende de las reglas F-1 y de las fechas del EAD. Un I-485 pendiente o aprobado puede dar lugar a un EAD distinto, pero es otra solicitud con su propio recibo.',
     },
   ],
-  sources: [decemberBulletin, novemberBulletin, uscisCharts, quarterlyLimit, source.visaBulletin],
+  sources: [januaryBulletin, decemberBulletin, novemberBulletin, uscisCharts, source.visaBulletin],
   related: [
-    { label: 'January 2027 Visa Bulletin predictions (English)', href: `/blog/${EN_SLUG}` },
+    { label: 'January 2027 Visa Bulletin: official dates (English)', href: `/blog/${EN_SLUG}` },
     { label: 'Boletín de visas de diciembre 2026: fechas oficiales', href: '/blog/boletin-de-visas-diciembre-2026-predicciones' },
     { label: 'Cómo seguir el estado de un caso de USCIS (en inglés)', href: '/blog/uscis-case-status-tracking-guide' },
   ],

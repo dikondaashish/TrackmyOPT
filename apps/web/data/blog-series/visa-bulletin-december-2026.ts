@@ -180,7 +180,11 @@ const esMovement = (value: string) =>
     .replace('+1 month', '+1 mes')
     .replace('+2 months', '+2 meses')
     .replace('+3 months', '+3 meses')
+    .replace('+4 months', '+4 meses')
     .replace('+5 months', '+5 meses')
+    .replace('+6 months', '+6 meses')
+    .replace('+9 months', '+9 meses')
+    .replace('+17 months', '+17 meses')
     .replace('+1 year', '+1 año');
 
 const ES_MONTHS: Record<string, string> = {
@@ -320,7 +324,7 @@ export const decemberBulletinPredictions = defineArticle({
         'When it is published, compare it line by line with the December tables above. Check the USCIS chart page too, because USCIS chooses the chart separately each month.',
       ],
       links: [
-        { label: 'January 2027 Visa Bulletin predictions', href: '/blog/january-2027-visa-bulletin-predictions' },
+        { label: 'January 2027 Visa Bulletin: official dates', href: '/blog/january-2027-visa-bulletin-predictions' },
         { label: 'November 2026 Visa Bulletin: official dates vs predictions', href: '/blog/november-2026-visa-bulletin-predictions-opt-workers' },
         { label: 'October 2026 fiscal-year reset guide', href: '/blog/october-2026-visa-bulletin-fiscal-year-reset' },
       ],
@@ -372,7 +376,7 @@ export const decemberBulletinPredictions = defineArticle({
   ],
   sources: [decemberBulletin, novemberBulletin, uscisCharts, source.visaBulletin],
   related: [
-    { label: 'January 2027 Visa Bulletin predictions', href: '/blog/january-2027-visa-bulletin-predictions' },
+    { label: 'January 2027 Visa Bulletin: official dates', href: '/blog/january-2027-visa-bulletin-predictions' },
     { label: 'November 2026 Visa Bulletin: official dates vs predictions', href: '/blog/november-2026-visa-bulletin-predictions-opt-workers' },
     { label: 'October 2026 Visa Bulletin: fiscal-year reset', href: '/blog/october-2026-visa-bulletin-fiscal-year-reset' },
     { label: 'I-140 case status tracking', href: '/blog/i-140-case-status-tracking' },
@@ -387,7 +391,8 @@ export const esCategory = (value: string) =>
     .replace('all other countries', 'resto del mundo')
     .replace('Other Workers (other countries)', 'Other Workers (resto del mundo)')
     .replace('(unreserved)', '(no reservado)')
-    .replace('Mexico', 'México');
+    .replace('Mexico', 'México')
+    .replace('Philippines', 'Filipinas');
 
 const esResult = (value: string) =>
   value
@@ -534,7 +539,7 @@ export const boletinDiciembre2026Predicciones = defineArticle({
         'La versión en inglés de esta guía contiene las mismas tablas y se actualiza al mismo tiempo.',
       ],
       links: [
-        { label: 'Boletín de visas de enero 2027: predicciones', href: '/blog/boletin-de-visas-enero-2027-predicciones' },
+        { label: 'Boletín de visas de enero 2027: fechas oficiales', href: '/blog/boletin-de-visas-enero-2027-predicciones' },
         { label: 'December 2026 Visa Bulletin: official dates (English version)', href: `/blog/${EN_SLUG}` },
         { label: 'Boletín de octubre 2026: reinicio del año fiscal (en inglés)', href: '/blog/october-2026-visa-bulletin-fiscal-year-reset' },
       ],
@@ -586,7 +591,7 @@ export const boletinDiciembre2026Predicciones = defineArticle({
   ],
   sources: [decemberBulletin, novemberBulletin, uscisCharts, source.visaBulletin],
   related: [
-    { label: 'Boletín de visas de enero 2027: predicciones', href: '/blog/boletin-de-visas-enero-2027-predicciones' },
+    { label: 'Boletín de visas de enero 2027: fechas oficiales', href: '/blog/boletin-de-visas-enero-2027-predicciones' },
     { label: 'December 2026 Visa Bulletin: official dates (English)', href: `/blog/${EN_SLUG}` },
     { label: 'Boletín de noviembre 2026: fechas oficiales frente a predicciones (en inglés)', href: '/blog/november-2026-visa-bulletin-predictions-opt-workers' },
     { label: 'Cómo seguir el estado de un caso de USCIS (en inglés)', href: '/blog/uscis-case-status-tracking-guide' },
