@@ -49,7 +49,7 @@ export default function FormI765GuidePage() {
                 title={metadata.title as string}
                 description={metadata.description as string}
                 publishedDate="2026-02-21"
-                modifiedDate="2026-02-21"
+                modifiedDate="2026-12-11"
                 author="Vinay Kumar"
                 faqItems={faqItems}
             />
@@ -204,7 +204,7 @@ export default function FormI765GuidePage() {
                 <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">4. How to Fill Out Form I-765 Step by Step</h2>
                 <div className="space-y-4 mb-6">
                     {[
-                        { step: "1", title: "Download the current form from USCIS.gov", desc: "Always use the most current version. As of 2026, the edition date is 04/01/24. Download at uscis.gov/i-765. Do not use old forms saved on your computer." },
+                        { step: "1", title: "Download the current form from USCIS.gov", desc: "As of December 2026, USCIS accepts the 08/21/25 edition. It is not accepting the newer 09/15/26 edition until further notice. Download at uscis.gov/i-765 and check the edition date there before filing. Do not use old forms saved on your computer." },
                         { step: "2", title: "Part 1 — Reason for Applying", desc: "Check whether you are applying for initial EAD, renewing an existing EAD, or replacing a lost/stolen EAD." },
                         { step: "3", title: "Part 2 — Information About You", desc: "Enter your full legal name (exactly matching your passport), US mailing address, date of birth, Social Security Number (if you have one), country of citizenship, SEVIS number, and current immigration status." },
                         { step: "4", title: "Part 3 — Passport & Travel Document", desc: "Enter your passport number, country of issuance, and expiration date. For F-1 students, also enter your I-94 Admission Number." },
@@ -344,7 +344,7 @@ export default function FormI765GuidePage() {
                         { mistake: "Name doesn't match passport", fix: "Your name on I-765 must exactly match your passport. Use your full legal name including middle name if applicable." },
                         { mistake: "Missing signature or date", fix: "An unsigned form is automatically rejected. Sign Part 6 with blue or black ink before mailing." },
                         { mistake: "Wrong filing address", fix: "USCIS lockbox addresses change frequently. Always verify on uscis.gov the day you mail your packet." },
-                        { mistake: "Outdated form version", fix: "Only the current edition (04/01/24 or later) is accepted. Check the edition date at the bottom of each page." },
+                        { mistake: "Outdated form version", fix: "Use the edition uscis.gov/i-765 lists as accepted (08/21/25 as of December 2026). Every page must be from that edition. Check the date at the bottom of each page." },
                         { mistake: "Applying too late (after program end + 60 days)", fix: "The filing window closes 60 days after your program end date. After that, you lose OPT eligibility entirely." },
                         { mistake: "Not including both sides of current EAD for STEM OPT", fix: "For STEM OPT renewals, USCIS requires a copy of both the front AND back of your existing EAD card." },
                     ].map((item, i) => (
